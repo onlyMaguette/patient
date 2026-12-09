@@ -132,7 +132,7 @@ class DoctorProfileCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: ColorRes.whiteSmoke.withOpacity(0.7)),
+            color: ColorRes.whiteSmoke.withValues(alpha: 0.7)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

@@ -158,7 +158,7 @@ class AppointmentDetailScreen extends StatelessWidget {
                                               titleColor: ColorRes.irishGreen,
                                               backgroundColor: ColorRes
                                                   .irishGreen
-                                                  .withOpacity(0.2)),
+                                                  .withValues(alpha: 0.2)),
                                         ),
                                         const SizedBox(
                                           width: 10,
@@ -172,7 +172,7 @@ class AppointmentDetailScreen extends StatelessWidget {
                                               titleColor: ColorRes.bittersweet,
                                               backgroundColor: ColorRes
                                                   .bittersweet
-                                                  .withOpacity(0.2)),
+                                                  .withValues(alpha: 0.2)),
                                         ),
                                       ],
                                     ),

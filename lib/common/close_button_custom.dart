@@ -16,7 +16,7 @@ class CloseButtonCustom extends StatelessWidget {
         width: 37,
         decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: ColorRes.havelockBlue.withOpacity(0.1)),
+            color: ColorRes.havelockBlue.withValues(alpha: 0.1)),
         child: const Icon(
           Icons.close_rounded,
           color: ColorRes.charcoalGrey,

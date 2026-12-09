@@ -49,7 +49,7 @@ class LoginScreen extends StatelessWidget {
                               title: S.of(context).login,
                               titleColor: ColorRes.darkSkyBlue,
                               backgroundColor:
-                                  ColorRes.darkSkyBlue.withOpacity(0.2),
+                                  ColorRes.darkSkyBlue.withValues(alpha: 0.2),
                               bottomSafeArea: false,
                             ),
                             const SizedBox(

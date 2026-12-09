@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:502524627923:android:219901f95d70874814fd26",
         "android_client_info": {
-          "package_name": "com.retrytech.doctor_flutter"
+          "package_name": "com.docpatcare.doctor"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "502524627923-1v3s195hvtbu2vul65alsp8hqhfb6erf.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.retrytech.doctor_flutter",
+            "package_name": "com.docpatcare.doctor",
             "certificate_hash": "97c66063c42817740498d1c74e068c146bf0a0ce"
           }
         },
@@ -42,7 +42,7 @@
               "client_id": "502524627923-ehedh8tl2bqs5omk2chgpc3ckka9rsjn.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.retrytech.doctorFlutter"
+                "bundle_id": "com.docpatcare.doctor"
               }
             }
           ]
@@ -53,7 +53,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:502524627923:android:df37f6e86cbc7e9b14fd26",
         "android_client_info": {
-          "package_name": "com.retrytech.patient_flutter"
+          "package_name": "com.docpatcare.patient"
         }
       },
       "oauth_client": [
@@ -78,7 +78,7 @@
               "client_id": "502524627923-ehedh8tl2bqs5omk2chgpc3ckka9rsjn.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.retrytech.doctorFlutter"
+                "bundle_id": "com.docpatcare.doctor"
               }
             }
           ]

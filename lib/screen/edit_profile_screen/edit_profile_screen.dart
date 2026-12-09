@@ -105,7 +105,7 @@ class EditProfileScreen extends StatelessWidget {
                   return Container(
                     height: 50,
                     decoration: BoxDecoration(
-                        color: ColorRes.silverChalice.withOpacity(0.2),
+                        color: ColorRes.silverChalice.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(10)),
                     margin: const EdgeInsets.symmetric(horizontal: 15),
                     alignment: Alignment.center,

@@ -30,7 +30,7 @@ class DateBuilder extends StatelessWidget {
       child: Card(
         margin: const EdgeInsets.symmetric(horizontal: 1, vertical: 3),
         elevation: elevation,
-        shadowColor: ColorRes.black.withOpacity(0.50),
+        shadowColor: ColorRes.black.withValues(alpha: 0.50),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         child: Container(
           decoration: BoxDecoration(

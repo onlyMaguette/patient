@@ -71,7 +71,7 @@ class CenterArea extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  color: ColorRes.silverChalice.withOpacity(0.2),
+                  color: ColorRes.silverChalice.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Stack(
@@ -119,7 +119,7 @@ class CenterArea extends StatelessWidget {
                         contentPadding: const EdgeInsets.only(left: 5),
                         hintText: S.current.enterMobileNumber,
                         hintStyle: MyTextStyle.montserratMedium(
-                            color: ColorRes.battleshipGrey.withOpacity(0.5),
+                            color: ColorRes.battleshipGrey.withValues(alpha: 0.5),
                             size: 14),
                         isCollapsed: false,
                         counterText: "",

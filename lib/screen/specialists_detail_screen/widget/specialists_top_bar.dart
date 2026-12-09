@@ -31,7 +31,7 @@ class SpecialistsTopBar extends StatelessWidget {
                 height: 37,
                 width: 37,
                 decoration: BoxDecoration(
-                    color: ColorRes.white.withOpacity(0.10),
+                    color: ColorRes.white.withValues(alpha: 0.10),
                     shape: BoxShape.circle),
                 child: const Icon(
                   Icons.arrow_back_rounded,
@@ -52,7 +52,7 @@ class SpecialistsTopBar extends StatelessWidget {
                 height: 37,
                 width: 37,
                 decoration: BoxDecoration(
-                    color: ColorRes.white.withOpacity(0.10),
+                    color: ColorRes.white.withValues(alpha: 0.10),
                     shape: BoxShape.circle),
                 child: const Icon(
                   Icons.filter_list,

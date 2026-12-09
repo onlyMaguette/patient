@@ -12,7 +12,7 @@ class BottomButtonArea extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 15),
-      color: ColorRes.darkJungleGreen.withOpacity(0.2),
+      color: ColorRes.darkJungleGreen.withValues(alpha: 0.2),
       child: SafeArea(
         top: false,
         child: Row(

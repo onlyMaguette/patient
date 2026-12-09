@@ -37,7 +37,7 @@ class AuthScreen extends StatelessWidget {
             onPressed: () => Get.to(() => const RegistrationScreen()),
             title: S.of(context).register,
             titleColor: ColorRes.darkSkyBlue,
-            backgroundColor: ColorRes.darkSkyBlue.withOpacity(0.20),
+            backgroundColor: ColorRes.darkSkyBlue.withValues(alpha: 0.20),
           ),
           const Spacer(),
           RichText(

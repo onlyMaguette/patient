@@ -53,7 +53,7 @@ class MessageCenterArea extends StatelessWidget {
       },
       child: Container(
         foregroundDecoration:
-            BoxDecoration(color: selected ? ColorRes.iceberg.withOpacity(0.5) : ColorRes.transparent),
+            BoxDecoration(color: selected ? ColorRes.iceberg.withValues(alpha: 0.5) : ColorRes.transparent),
         padding: const EdgeInsets.only(left: 10, right: 10, bottom: 2),
         child: Column(
           crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,

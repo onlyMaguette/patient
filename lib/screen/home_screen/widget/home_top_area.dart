@@ -57,7 +57,7 @@ class HomeTopArea extends StatelessWidget {
                     height: 45,
                     width: 45,
                     decoration: BoxDecoration(
-                        color: ColorRes.white.withOpacity(0.10),
+                        color: ColorRes.white.withValues(alpha: 0.10),
                         shape: BoxShape.circle),
                     child: const Icon(
                       Icons.notifications_rounded,
@@ -76,15 +76,15 @@ class HomeTopArea extends StatelessWidget {
                 height: 50,
                 padding: const EdgeInsets.symmetric(horizontal: 15),
                 decoration: BoxDecoration(
-                    color: ColorRes.white.withOpacity(0.20),
+                    color: ColorRes.white.withValues(alpha: 0.20),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                        color: ColorRes.white.withOpacity(0.30), width: 2.5)),
+                        color: ColorRes.white.withValues(alpha: 0.30), width: 2.5)),
                 child: Row(
                   children: [
                     Icon(
                       Icons.search_rounded,
-                      color: ColorRes.white.withOpacity(0.75),
+                      color: ColorRes.white.withValues(alpha: 0.75),
                     ),
                     const SizedBox(
                       width: 15,
@@ -94,7 +94,7 @@ class HomeTopArea extends StatelessWidget {
                         S.current.searchForDoctorEtc,
                         style: MyTextStyle.montserratSemiBold(
                           size: 15,
-                          color: ColorRes.white.withOpacity(0.75),
+                          color: ColorRes.white.withValues(alpha: 0.75),
                         ),
                       ),
                     )

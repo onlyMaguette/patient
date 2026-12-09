@@ -72,7 +72,7 @@ class SpecialistsFilterList extends StatelessWidget {
       height: 38,
       margin: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
       decoration: BoxDecoration(
-          color: ColorRes.havelockBlue.withOpacity(0.10),
+          color: ColorRes.havelockBlue.withValues(alpha: 0.10),
           borderRadius: BorderRadius.circular(30)),
       padding: const EdgeInsets.only(left: 10, right: 5),
       child: Row(
@@ -92,7 +92,7 @@ class SpecialistsFilterList extends StatelessWidget {
               width: 25,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: ColorRes.crystalBlue.withOpacity(0.20),
+                color: ColorRes.crystalBlue.withValues(alpha: 0.20),
               ),
               child: const Icon(
                 Icons.close_rounded,

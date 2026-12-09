@@ -21,7 +21,7 @@ class AppointmentBookedScreen extends StatelessWidget {
             height: Get.height / 2.6,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: ColorRes.havelockBlue.withOpacity(0.1),
+              color: ColorRes.havelockBlue.withValues(alpha: 0.1),
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(25)),
             ),

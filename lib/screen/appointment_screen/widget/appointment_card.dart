@@ -103,7 +103,7 @@ class AppointmentCard extends StatelessWidget {
                     width: 47,
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: ColorRes.silver.withOpacity(0.20),
+                      color: ColorRes.silver.withValues(alpha: 0.20),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -121,14 +121,14 @@ class AppointmentCard extends StatelessWidget {
           width: double.infinity,
           decoration: BoxDecoration(
             color: appointmentData?.status == 0
-                ? ColorRes.havelockBlue.withOpacity(0.2)
+                ? ColorRes.havelockBlue.withValues(alpha: 0.2)
                 : appointmentData?.status == 1
-                    ? ColorRes.mangoOrange.withOpacity(0.2)
+                    ? ColorRes.mangoOrange.withValues(alpha: 0.2)
                     : appointmentData?.status == 2
-                        ? ColorRes.mediumGreen.withOpacity(0.2)
+                        ? ColorRes.mediumGreen.withValues(alpha: 0.2)
                         : appointmentData?.status == 3
-                            ? ColorRes.charcoalGrey.withOpacity(0.2)
-                            : ColorRes.lightRed.withOpacity(0.2),
+                            ? ColorRes.charcoalGrey.withValues(alpha: 0.2)
+                            : ColorRes.lightRed.withValues(alpha: 0.2),
             borderRadius:
                 const BorderRadius.vertical(bottom: Radius.circular(15)),
           ),

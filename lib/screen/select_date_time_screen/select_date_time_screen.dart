@@ -413,7 +413,7 @@ class SelectDateTimeScreen extends StatelessWidget {
                                 hintText: S.current.enterHere,
                                 hintStyle: MyTextStyle.montserratMedium(
                                   size: 15,
-                                  color: ColorRes.grey.withOpacity(0.7),
+                                  color: ColorRes.grey.withValues(alpha: 0.7),
                                 ),
                               ),
                               cursorColor: ColorRes.battleshipGrey,

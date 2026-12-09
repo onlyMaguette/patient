@@ -43,7 +43,7 @@ android {
 
     defaultConfig {
         applicationId "com.retrytech.patient_flutter"
-        minSdkVersion 23
+        minSdkVersion flutter.minSdkVersion
         multiDexEnabled true
         targetSdkVersion 34
         versionCode 5

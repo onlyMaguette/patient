@@ -86,7 +86,7 @@ class RegistrationScreen extends StatelessWidget {
                               title: S.of(context).register,
                               titleColor: ColorRes.darkSkyBlue,
                               backgroundColor:
-                                  ColorRes.darkSkyBlue.withOpacity(0.2)),
+                                  ColorRes.darkSkyBlue.withValues(alpha: 0.2)),
                           const SizedBox(
                             height: 20,
                           ),

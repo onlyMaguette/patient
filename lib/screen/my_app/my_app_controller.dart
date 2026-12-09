@@ -47,7 +47,7 @@ class MyAppController extends GetxController {
         requestAlertPermission: true, requestSoundPermission: true, requestBadgePermission: false);
     var initializationSettings =
         InitializationSettings(android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
-    flutterLocalNotificationsPlugin.initialize(initializationSettings);
+    flutterLocalNotificationsPlugin.initialize(settings: initializationSettings);
 
     FirebaseMessaging.onMessage.listen(
       (RemoteMessage message) async {
@@ -76,10 +76,10 @@ class MyAppController extends GetxController {
 
   void showNotification({Map<String, dynamic>? notification, required AndroidNotificationChannel channel}) {
     flutterLocalNotificationsPlugin.show(
-      1,
-      notification?[nTitle],
-      notification?[nBody],
-      NotificationDetails(
+      id: 1,
+      title: notification?[nTitle],
+      body: notification?[nBody],
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(channel.id, channel.name,
             channelShowBadge: channel.showBadge, importance: channel.importance),
         iOS: const DarwinNotificationDetails(presentSound: true, presentAlert: true, presentBadge: false),

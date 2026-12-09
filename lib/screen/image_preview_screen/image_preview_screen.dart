@@ -29,7 +29,7 @@ class ImagePreviewScreen extends StatelessWidget {
                 height: 38,
                 margin: const EdgeInsets.only(left: 20, top: 10),
                 decoration: BoxDecoration(
-                  color: ColorRes.havelockBlue.withOpacity(0.5),
+                  color: ColorRes.havelockBlue.withValues(alpha: 0.5),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(

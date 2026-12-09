@@ -92,7 +92,7 @@ class DoctorProfileScreen extends StatelessWidget {
                                       height: 28,
                                       width: 70,
                                       decoration: BoxDecoration(
-                                        color: ColorRes.mangoOrange.withOpacity(0.15),
+                                        color: ColorRes.mangoOrange.withValues(alpha: 0.15),
                                         borderRadius: BorderRadius.circular(15),
                                       ),
                                       child: Row(
@@ -260,7 +260,7 @@ class DoctorProfileScreen extends StatelessWidget {
                     child: Container(
                       height: 50,
                       decoration: BoxDecoration(
-                          color: ColorRes.white.withOpacity(0.15), borderRadius: BorderRadius.circular(10)),
+                          color: ColorRes.white.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.all(10),
                       alignment: Alignment.center,
                       child: GetBuilder(
@@ -292,7 +292,7 @@ class DoctorProfileScreen extends StatelessWidget {
                     height: 50,
                     width: 50,
                     decoration: BoxDecoration(
-                        color: ColorRes.white.withOpacity(0.15), borderRadius: BorderRadius.circular(10)),
+                        color: ColorRes.white.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10)),
                     padding: const EdgeInsets.all(14),
                     child: Image.asset(
                       AssetRes.icChat,
@@ -311,7 +311,7 @@ class DoctorProfileScreen extends StatelessWidget {
                       height: 50,
                       width: 50,
                       decoration: BoxDecoration(
-                        color: ColorRes.white.withOpacity(0.15),
+                        color: ColorRes.white.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       padding: const EdgeInsets.all(14),

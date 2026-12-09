@@ -65,7 +65,7 @@ class RemotePlaceHolder extends StatelessWidget {
         Container(
           width: double.infinity,
           height: double.infinity,
-          color: ColorRes.black.withOpacity(0.5),
+          color: ColorRes.black.withValues(alpha: 0.5),
         ),
         widget
       ],

@@ -105,7 +105,7 @@ class ProfileScreen extends StatelessWidget {
                                         horizontal: 20, vertical: 10),
                                     decoration: BoxDecoration(
                                         color: ColorRes.battleshipGrey
-                                            .withOpacity(0.1),
+                                            .withValues(alpha: 0.1),
                                         borderRadius:
                                             BorderRadius.circular(30)),
                                     child: Text(
@@ -213,7 +213,7 @@ class ProfileScreen extends StatelessWidget {
                           ),
                           ProfileCard(
                             title: S.current.logout,
-                            cardColor: ColorRes.mangoOrange.withOpacity(0.15),
+                            cardColor: ColorRes.mangoOrange.withValues(alpha: 0.15),
                             textColor: ColorRes.mangoOrange,
                             onTap: () {
                               Get.bottomSheet(
@@ -228,7 +228,7 @@ class ProfileScreen extends StatelessWidget {
                           ),
                           ProfileCard(
                             title: S.current.deleteMyAccount,
-                            cardColor: ColorRes.bittersweet.withOpacity(0.15),
+                            cardColor: ColorRes.bittersweet.withValues(alpha: 0.15),
                             textColor: ColorRes.bittersweet,
                             onTap: () {
                               Get.bottomSheet(

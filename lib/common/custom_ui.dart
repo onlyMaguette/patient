@@ -67,7 +67,7 @@ class CustomUi {
       width: height,
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: ColorRes.grey.withOpacity(0.5),
+        color: ColorRes.grey.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Image.asset(
@@ -99,7 +99,7 @@ class CustomUi {
       height: height,
       width: height,
       decoration: BoxDecoration(
-        color: ColorRes.grey.withOpacity(0.5),
+        color: ColorRes.grey.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(radius),
       ),
       child: Image.asset(

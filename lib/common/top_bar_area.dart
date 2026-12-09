@@ -74,7 +74,7 @@ class TopBarArea extends StatelessWidget {
                             ? 0
                             : 10),
                     decoration: BoxDecoration(
-                        color: ColorRes.silver.withOpacity(0.21),
+                        color: ColorRes.silver.withValues(alpha: 0.21),
                         shape: BoxShape.circle),
                     child: const Icon(
                       Icons.qr_code_2,

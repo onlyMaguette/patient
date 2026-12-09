@@ -78,7 +78,7 @@ class VideoCallCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: data.videoCall?.isStarted == true
                     ? ColorRes.davyGrey
-                    : ColorRes.davyGrey.withOpacity(0.3),
+                    : ColorRes.davyGrey.withValues(alpha: 0.3),
                 borderRadius: const BorderRadius.vertical(
                   bottom: Radius.circular(15),
                 ),

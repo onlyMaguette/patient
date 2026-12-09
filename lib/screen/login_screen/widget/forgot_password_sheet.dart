@@ -56,7 +56,7 @@ class ForgotPasswordSheet extends StatelessWidget {
                 onPressed: onPressed,
                 title: S.of(context).send,
                 titleColor: ColorRes.darkSkyBlue,
-                backgroundColor: ColorRes.darkSkyBlue.withOpacity(0.2),
+                backgroundColor: ColorRes.darkSkyBlue.withValues(alpha: 0.2),
               ),
               const SizedBox(
                 height: 20,

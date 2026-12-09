@@ -15,7 +15,7 @@ class TopBarNameCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
       decoration: BoxDecoration(
-          color: ColorRes.darkJungleGreen.withOpacity(0.20),
+          color: ColorRes.darkJungleGreen.withValues(alpha: 0.20),
           borderRadius: BorderRadius.circular(10)),
       margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
       child: Row(

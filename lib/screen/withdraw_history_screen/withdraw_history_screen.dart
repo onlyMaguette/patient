@@ -98,7 +98,7 @@ class WithdrawHistoryScreen extends StatelessWidget {
                                                     : data?.status == 1
                                                         ? ColorRes.irishGreen
                                                         : ColorRes.lightRed)
-                                                .withOpacity(0.2),
+                                                .withValues(alpha: 0.2),
                                             borderRadius:
                                                 BorderRadius.circular(5)),
                                         child: Text(

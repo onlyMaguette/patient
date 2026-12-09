@@ -108,7 +108,7 @@ class TodayAppointment extends StatelessWidget {
                                           horizontal: 15, vertical: 5),
                                       decoration: BoxDecoration(
                                           color:
-                                              ColorRes.white.withOpacity(0.10),
+                                              ColorRes.white.withValues(alpha: 0.10),
                                           borderRadius:
                                               BorderRadius.circular(30)),
                                       child: Text(

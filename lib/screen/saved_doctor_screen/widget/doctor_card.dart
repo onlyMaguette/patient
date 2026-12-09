@@ -83,7 +83,7 @@ class DoctorCard extends StatelessWidget {
                                 horizontal: 10, vertical: 5),
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(30),
-                                color: ColorRes.pastelOrange.withOpacity(0.1)),
+                                color: ColorRes.pastelOrange.withValues(alpha: 0.1)),
                             child: Row(
                               children: [
                                 Text(
