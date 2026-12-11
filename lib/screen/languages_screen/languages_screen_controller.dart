@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:get/get.dart';
 import 'package:patient_flutter/main.dart';
@@ -77,7 +76,11 @@ class LanguagesScreenController extends GetxController {
     'vi',
   ];
 
-  static String selectedLanguage = Platform.localeName.split('_')[0];
+  /// Langue utilisée tant que l'utilisateur n'en a pas choisi une autre
+  /// dans l'écran Langues (même comportement que l'application Doctor).
+  static const String defaultLanguage = 'fr';
+
+  static String selectedLanguage = defaultLanguage;
   PrefService prefService = PrefService();
 
   @override
@@ -97,8 +100,8 @@ class LanguagesScreenController extends GetxController {
 
   void prefData() async {
     await prefService.init();
-    selectedLanguage = prefService.getString(key: kLanguage) ??
-        Platform.localeName.split('_')[0];
+    selectedLanguage =
+        prefService.getString(key: kLanguage) ?? defaultLanguage;
     value = languageCode.indexOf(selectedLanguage);
     update();
   }

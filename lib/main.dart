@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -35,7 +34,8 @@ Future<void> main() async {
   await AppTheme.applySystemUi();
   await prefService.init();
   LanguagesScreenController.selectedLanguage =
-      prefService.getString(key: kLanguage) ?? Platform.localeName.split('_')[0];
+      prefService.getString(key: kLanguage) ??
+          LanguagesScreenController.defaultLanguage;
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
