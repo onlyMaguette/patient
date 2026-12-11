@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/utils/color_res.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 import 'package:get/get.dart';
 
 class MsgTextCard extends StatelessWidget {
@@ -19,14 +21,16 @@ class MsgTextCard extends StatelessWidget {
       constraints: BoxConstraints(
         maxWidth: Get.width / 1.3,
       ),
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(15),
+        color: cardColor == ColorRes.havelockBlue ? null : cardColor,
+        gradient: cardColor == ColorRes.havelockBlue ? StyleRes.linearGradient : null,
+        border: cardColor == ColorRes.havelockBlue ? null : Border.all(color: ColorRes.border),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Text(
         msg,
-        style: TextStyle(color: textColor, fontSize: 14),
+        style: TextStyle(color: textColor == ColorRes.davyGrey ? ColorRes.textPrimary : textColor, fontSize: 14.5, height: 1.4),
       ),
     );
   }

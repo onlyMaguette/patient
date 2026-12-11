@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
@@ -16,32 +17,33 @@ class ListOfCategory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 48,
-      margin: const EdgeInsets.symmetric(vertical: 5),
+    return SizedBox(
+      height: 44,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         itemCount: categories.length,
         itemBuilder: (context, index) {
-          return InkWell(
+          final bool selected = selectedCategoryIndex == index;
+          return GestureDetector(
             onTap: () => onCategoryChange(index),
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 18),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: selectedCategoryIndex == index
-                    ? ColorRes.tuftsBlue
-                    : ColorRes.whiteSmoke,
+                gradient: selected ? StyleRes.linearGradient : null,
+                color: selected ? null : ColorRes.white,
+                border: selected ? null : Border.all(color: ColorRes.border),
+                boxShadow: selected ? StyleRes.primaryShadow : null,
                 borderRadius: BorderRadius.circular(30),
               ),
               child: Text(
                 categories[index],
                 style: MyTextStyle.montserratSemiBold(
                   size: 14,
-                  color: selectedCategoryIndex == index
-                      ? ColorRes.white
-                      : ColorRes.grey,
+                  color: selected ? ColorRes.white : ColorRes.textSecondary,
                 ),
               ),
             ),

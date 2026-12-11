@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/utils/color_res.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/common/top_bar_area.dart';
@@ -14,6 +15,7 @@ class HelpAndFaqScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(HelpAndFaqScreenController());
     return Scaffold(
+      backgroundColor: ColorRes.background,
       body: GetBuilder(
         init: controller,
         builder: (context) {

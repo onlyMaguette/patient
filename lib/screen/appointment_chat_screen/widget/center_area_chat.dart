@@ -17,11 +17,7 @@ class CenterAreaChat extends StatelessWidget {
   final Function(AppointmentChat data) onJoinMeeting;
 
   const CenterAreaChat(
-      {Key? key,
-      required this.scrollController,
-      required this.chatData,
-      this.user,
-      required this.onJoinMeeting})
+      {Key? key, required this.scrollController, required this.chatData, this.user, required this.onJoinMeeting})
       : super(key: key);
 
   @override
@@ -59,20 +55,17 @@ class CenterAreaChat extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         data.msgType == FirebaseRes.text
-            ? MsgTextCard(
-                msg: data.msg ?? '',
-                cardColor: ColorRes.whiteSmoke,
-                textColor: ColorRes.davyGrey)
+            ? MsgTextCard(msg: data.msg ?? '', cardColor: ColorRes.havelockBlue, textColor: ColorRes.white)
             : data.msgType == FirebaseRes.image
                 ? ChatImageCard(
                     imageUrl: data.image,
                     time: data.id,
-                    imageCardColor: ColorRes.whiteSmoke,
+                    imageCardColor: ColorRes.havelockBlue,
                     margin: EdgeInsets.only(
                       left: Get.width / 2.3,
                     ),
                     msg: data.msg,
-                    imageTextColor: ColorRes.davyGrey)
+                    imageTextColor: ColorRes.white)
                 : ChatVideoCard(
                     imageUrl: data.image,
                     time: data.id,
@@ -81,8 +74,8 @@ class CenterAreaChat extends StatelessWidget {
                     ),
                     msg: data.msg,
                     videoUrl: data.video,
-                    imageCardColor: ColorRes.whiteSmoke,
-                    imageTextColor: ColorRes.davyGrey),
+                    imageCardColor: ColorRes.havelockBlue,
+                    imageTextColor: ColorRes.white),
         ChatDateFormat(time: data.id ?? '')
       ],
     );
@@ -95,20 +88,17 @@ class CenterAreaChat extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         data.msgType == FirebaseRes.text
-            ? MsgTextCard(
-                msg: data.msg ?? '',
-                cardColor: ColorRes.havelockBlue,
-                textColor: ColorRes.white)
+            ? MsgTextCard(msg: data.msg ?? '', cardColor: ColorRes.whiteSmoke, textColor: ColorRes.textPrimary)
             : data.msgType == FirebaseRes.image
                 ? ChatImageCard(
                     imageUrl: data.image,
                     time: data.id,
                     msg: data.msg,
-                    imageCardColor: ColorRes.havelockBlue,
+                    imageCardColor: ColorRes.whiteSmoke,
                     margin: EdgeInsets.only(
                       right: Get.width / 2.3,
                     ),
-                    imageTextColor: ColorRes.white)
+                    imageTextColor: ColorRes.textPrimary)
                 : data.msgType == FirebaseRes.video
                     ? ChatVideoCard(
                         imageUrl: data.image,
@@ -118,8 +108,8 @@ class CenterAreaChat extends StatelessWidget {
                           right: Get.width / 2.3,
                         ),
                         videoUrl: data.video,
-                        imageCardColor: ColorRes.havelockBlue,
-                        imageTextColor: ColorRes.white)
+                        imageCardColor: ColorRes.whiteSmoke,
+                        imageTextColor: ColorRes.textPrimary)
                     : VideoCallCard(data: data, onJoinMeeting: onJoinMeeting),
         ChatDateFormat(time: data.id ?? '')
       ],
@@ -129,8 +119,7 @@ class CenterAreaChat extends StatelessWidget {
 
 class MyBehavior extends ScrollBehavior {
   @override
-  Widget buildOverscrollIndicator(
-      BuildContext context, Widget child, ScrollableDetails details) {
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) {
     return child;
   }
 }

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:patient_flutter/common/text_button_custom.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
+import 'package:patient_flutter/common/safe_area_res.dart';
 import 'package:patient_flutter/generated/l10n.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
@@ -11,84 +11,65 @@ class TransactionCompleteSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      children: [
-        Container(
-          decoration: const BoxDecoration(
-            color: ColorRes.white,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(25),
+    return SheetSafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 16),
+            FadeSlideIn(
+              child: Container(
+                width: 104,
+                height: 104,
+                decoration: const BoxDecoration(
+                  color: ColorRes.successSoft,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: Container(
+                  width: 72,
+                  height: 72,
+                  decoration: const BoxDecoration(
+                    color: ColorRes.success,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.check_rounded,
+                      size: 42, color: ColorRes.white),
+                ),
+              ),
             ),
-          ),
-          margin: EdgeInsets.only(top: AppBar().preferredSize.height * 2),
-          child: Column(
-            children: [
-              Container(
-                height: Get.height / 3,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: ColorRes.havelockBlue.withValues(alpha: 0.1),
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(25)),
-                ),
-                child: Column(
-                  children: [
-                    const Spacer(),
-                    Text(
-                      S.current.transactionSuccessful,
-                      style: MyTextStyle.montserratBold(
-                          size: 17, color: ColorRes.havelockBlue),
-                    ),
-                    const SizedBox(
-                      height: 30,
-                    ),
-                    Image.asset(
-                      AssetRes.icRoundVerifiedBig,
-                      width: Get.width / 4,
-                      height: Get.width / 4,
-                    ),
-                    const Spacer(),
-                  ],
-                ),
-              ),
-              const SizedBox(
-                height: 50,
-              ),
-              Text(
-                S.current.fundsHaveBeenAddedEtc,
-                textAlign: TextAlign.center,
-                style: MyTextStyle.montserratBold(
-                    size: 18, color: ColorRes.davyGrey),
-              ),
-              const SizedBox(
-                height: 30,
-              ),
-              Text(
-                S.current.nowYouCanBookAppointmentsEtc,
-                textAlign: TextAlign.center,
-                style: MyTextStyle.montserratRegular(
-                    color: ColorRes.battleshipGrey),
-              ),
-              const SizedBox(
-                height: 80,
-              ),
-              SafeArea(
-                top: false,
-                child: TextButtonCustom(
-                    onPressed: () {
-                      Get.back();
-                    },
-                    title: S.current.continueText,
-                    titleColor: ColorRes.white,
-                    backgroundColor: ColorRes.darkSkyBlue),
-              ),
-              const SizedBox(
-                height: 30,
-              ),
-            ],
-          ),
-        )
-      ],
+            const SizedBox(height: 20),
+            Text(
+              S.current.transactionSuccessful,
+              textAlign: TextAlign.center,
+              style: MyTextStyle.montserratExtraBold(
+                  size: 20, color: ColorRes.ink),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              S.current.fundsHaveBeenAddedEtc,
+              textAlign: TextAlign.center,
+              style: MyTextStyle.montserratSemiBold(
+                  size: 15, color: ColorRes.textPrimary),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              S.current.nowYouCanBookAppointmentsEtc,
+              textAlign: TextAlign.center,
+              style: MyTextStyle.montserratRegular(
+                  size: 13.5, color: ColorRes.textSecondary),
+            ),
+            const SizedBox(height: 28),
+            AppPrimaryButton(
+              onTap: () {
+                Get.back();
+              },
+              title: S.current.continueText,
+            ),
+            const SizedBox(height: 4),
+          ],
+        ),
+      ),
     );
   }
 }

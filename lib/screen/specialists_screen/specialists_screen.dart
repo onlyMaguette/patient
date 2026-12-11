@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/utils/color_res.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/common/category_card.dart';
 import 'package:patient_flutter/common/dashboard_top_bar_title.dart';
@@ -12,7 +13,9 @@ class SpecialistsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(SpecialistsScreenController());
-    return Column(
+    return Container(
+      color: ColorRes.background,
+      child: Column(
       children: [
         DashboardTopBarTitle(
           title: S.current.specialists,
@@ -23,10 +26,12 @@ class SpecialistsScreen extends StatelessWidget {
             return Expanded(
               child: GridView.builder(
                 itemCount: controller.categories?.length,
-                padding: const EdgeInsets.all(7),
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  childAspectRatio: 1.7,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 1.45,
                 ),
                 itemBuilder: (context, index) {
                   return CategoryCard(
@@ -44,6 +49,7 @@ class SpecialistsScreen extends StatelessWidget {
           },
         ),
       ],
+    ),
     );
   }
 }

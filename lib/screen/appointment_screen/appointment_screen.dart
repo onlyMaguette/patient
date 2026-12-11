@@ -12,7 +12,7 @@ class AppointmentScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = AppointmentScreenController();
     return Scaffold(
-      backgroundColor: ColorRes.white,
+      backgroundColor: ColorRes.background,
       body: Column(
         children: [
           DashboardTopBarTitle(title: S.current.appointments),

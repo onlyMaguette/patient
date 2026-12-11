@@ -17,7 +17,7 @@ import 'package:patient_flutter/services/api_service.dart';
 import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/firebase_res.dart';
 import 'package:patient_flutter/utils/update_res.dart';
-import 'package:video_thumbnail/video_thumbnail.dart';
+import 'package:patient_flutter/utils/video_thumbnail_helper.dart';
 
 class AppointmentChatScreenController extends GetxController {
   TextEditingController msgController = TextEditingController();
@@ -162,7 +162,7 @@ class AppointmentChatScreenController extends GetxController {
         ApiService.instance.uploadFileGivePath(File(video.path)).then((value) {
           videoUrl = value.path;
         });
-        VideoThumbnail.thumbnailFile(video: video.path).then((value) {
+        generateVideoThumbnail(video.path).then((value) {
           ApiService.instance.uploadFileGivePath(File(value ?? '')).then((value) {
             imageUrl = value.path;
           });

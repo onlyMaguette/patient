@@ -1,15 +1,16 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:patient_flutter/common/brand.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
 import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/appointment/fetch_appointment.dart';
 import 'package:patient_flutter/model/doctor/fetch_doctor.dart';
 import 'package:patient_flutter/screen/appointment_screen/widget/qr_code_screen.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/extention.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/utils/update_res.dart';
 
 class AppointmentCard extends StatelessWidget {
@@ -20,45 +21,56 @@ class AppointmentCard extends StatelessWidget {
     this.appointmentData,
   }) : super(key: key);
 
+  Color get _statusColor {
+    switch (appointmentData?.status) {
+      case 0:
+        return ColorRes.havelockBlue;
+      case 1:
+        return ColorRes.mangoOrange;
+      case 2:
+        return ColorRes.mediumGreen;
+      case 3:
+        return ColorRes.charcoalGrey;
+      default:
+        return ColorRes.lightRed;
+    }
+  }
+
+  String get _statusText {
+    switch (appointmentData?.status) {
+      case 0:
+        return S.current.waitingForConfirmation;
+      case 1:
+        return S.current.accepted;
+      case 2:
+        return S.current.completed;
+      case 3:
+        return S.current.declined;
+      default:
+        return S.current.cancelled;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     Doctor? doctor = appointmentData?.doctor;
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(7),
-          margin: const EdgeInsets.only(
-            top: 5,
-            left: 15,
-            right: 15,
-          ),
-          decoration: const BoxDecoration(
-            color: ColorRes.whiteSmoke,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(15),
-            ),
-          ),
-          child: Row(
+    final bool showQr =
+        appointmentData?.status == 0 || appointmentData?.status == 1;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(20, 6, 20, 6),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: ColorRes.white,
+        borderRadius: BorderRadius.circular(StyleRes.radiusL),
+        border: Border.all(color: ColorRes.border),
+        boxShadow: StyleRes.cardShadow,
+      ),
+      child: Column(
+        children: [
+          Row(
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: doctor?.image == null || doctor!.image!.isEmpty
-                    ? CustomUi.userPlaceHolder(
-                        gender: doctor?.gender ?? 0, height: 80)
-                    : CachedNetworkImage(
-                        imageUrl: '${ConstRes.itemBaseURL}${doctor.image}',
-                        width: 80,
-                        height: 80,
-                        fit: BoxFit.cover,
-                        errorWidget: (context, error, stackTrace) {
-                          return CustomUi.userPlaceHolder(
-                              gender: doctor.gender ?? 0, height: 80);
-                        },
-                      ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
+              AppAvatar(name: doctor?.name, image: doctor?.image, size: 56, radius: 18),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,103 +79,98 @@ class AppointmentCard extends StatelessWidget {
                       doctor?.name ?? S.current.unKnown,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: MyTextStyle.montserratExtraBold(
-                          size: 16, color: ColorRes.charcoalGrey),
+                      style: MyTextStyle.montserratBold(
+                          size: 15, color: ColorRes.textPrimary),
                     ),
-                    const SizedBox(
-                      height: 3,
-                    ),
+                    const SizedBox(height: 3),
                     Text(
                       doctor?.designation ?? '',
-                      style: MyTextStyle.montserratRegular(
-                          size: 13, color: ColorRes.havelockBlue),
-                    ),
-                    const SizedBox(
-                      height: 3,
-                    ),
-                    Text(
-                      '${(appointmentData?.date ?? createdDate).dateParse(eeeMmmDdYyyy)} : ${CustomUi.convert24HoursInto12Hours(appointmentData?.time)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: MyTextStyle.montserratMedium(
-                          size: 13, color: ColorRes.battleshipGrey),
+                          size: 13, color: ColorRes.primary),
+                    ),
+                    const SizedBox(height: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 9, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: _statusColor.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            height: 6,
+                            width: 6,
+                            decoration: BoxDecoration(
+                                color: _statusColor, shape: BoxShape.circle),
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              _statusText,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: MyTextStyle.montserratSemiBold(
+                                  size: 11.5, color: _statusColor),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
-              Visibility(
-                visible: appointmentData?.status == 0 ||
-                    appointmentData?.status == 1,
-                child: InkWell(
+              if (showQr)
+                AppCircleButton(
+                  icon: Icons.qr_code_2_rounded,
+                  size: 42,
+                  iconSize: 22,
+                  background: ColorRes.primarySoft,
+                  iconColor: ColorRes.primary,
                   onTap: () {
                     Get.bottomSheet(
                         QrCodeSheet(appointmentId: appointmentData?.id),
                         isScrollControlled: true);
                   },
-                  child: Container(
-                    height: 47,
-                    width: 47,
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: ColorRes.silver.withValues(alpha: 0.20),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.qr_code_2,
-                      color: ColorRes.black,
-                    ),
-                  ),
                 ),
-              )
             ],
           ),
-        ),
-        Container(
-          height: 40,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: appointmentData?.status == 0
-                ? ColorRes.havelockBlue.withValues(alpha: 0.2)
-                : appointmentData?.status == 1
-                    ? ColorRes.mangoOrange.withValues(alpha: 0.2)
-                    : appointmentData?.status == 2
-                        ? ColorRes.mediumGreen.withValues(alpha: 0.2)
-                        : appointmentData?.status == 3
-                            ? ColorRes.charcoalGrey.withValues(alpha: 0.2)
-                            : ColorRes.lightRed.withValues(alpha: 0.2),
-            borderRadius:
-                const BorderRadius.vertical(bottom: Radius.circular(15)),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: ColorRes.background,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.event_rounded,
+                          size: 16, color: ColorRes.primary),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          '${(appointmentData?.date ?? createdDate).dateParse(eeeMmmDdYyyy)} : ${CustomUi.convert24HoursInto12Hours(appointmentData?.time)}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: MyTextStyle.montserratMedium(
+                              size: 12, color: ColorRes.textSecondary),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-          padding: const EdgeInsets.only(right: 15),
-          margin: const EdgeInsets.only(
-            bottom: 5,
-            left: 15,
-            right: 15,
-          ),
-          alignment: Alignment.centerRight,
-          child: Text(
-            appointmentData?.status == 0
-                ? S.current.waitingForConfirmation
-                : appointmentData?.status == 1
-                    ? S.current.accepted
-                    : appointmentData?.status == 2
-                        ? S.current.completed
-                        : appointmentData?.status == 3
-                            ? S.current.declined
-                            : S.current.cancelled,
-            style: MyTextStyle.montserratMedium(
-              color: appointmentData?.status == 0
-                  ? ColorRes.havelockBlue
-                  : appointmentData?.status == 1
-                      ? ColorRes.mangoOrange
-                      : appointmentData?.status == 2
-                          ? ColorRes.mediumGreen
-                          : appointmentData?.status == 3
-                              ? ColorRes.charcoalGrey
-                              : ColorRes.lightRed,
-              size: 13,
-            ),
-          ),
-        )
-      ],
+        ],
+      ),
     );
   }
 }

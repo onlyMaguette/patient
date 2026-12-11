@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/extention.dart';
 import 'package:patient_flutter/utils/font_res.dart';
 import 'package:patient_flutter/utils/update_res.dart';
+import 'package:flutter/material.dart';
 
 class ChatDateFormat extends StatelessWidget {
   final String? time;
@@ -12,13 +12,13 @@ class ChatDateFormat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 5),
+      padding: const EdgeInsets.only(top: 4, bottom: 12, left: 4, right: 4),
       child: Text(
         (time ?? milliDate).dateMilliFormat(ddMmmYyyyHhMmA),
         style: const TextStyle(
-          fontFamily: FontRes.light,
-          fontSize: 12,
-          color: ColorRes.davyGrey,
+          fontFamily: FontRes.medium,
+          fontSize: 10.5,
+          color: ColorRes.textMuted,
         ),
       ),
     );

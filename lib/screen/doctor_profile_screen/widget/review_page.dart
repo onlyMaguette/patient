@@ -1,12 +1,12 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/common/brand.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/common/common_fun.dart';
 import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/doctor/doctor_review.dart';
 import 'package:patient_flutter/screen/doctor_profile_screen/doctor_profile_screen_controller.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 import 'package:patient_flutter/utils/update_res.dart';
 
@@ -20,15 +20,18 @@ class ReviewPage extends StatelessWidget {
     return Column(
       children: [
         Container(
-          color: ColorRes.snowDrift,
           width: double.infinity,
-          padding: const EdgeInsets.all(15),
+          margin: SectionStyle.margin,
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: ColorRes.warningSoft,
+          ),
           child: Column(
             children: [
               Text(
                 '${controller.doctorData?.rating.toString().replaceAll('0.0', '0') ?? 0}',
-                style: MyTextStyle.montserratLight(
-                    size: 29, color: ColorRes.davyGrey),
+                style: MyTextStyle.montserratExtraBold(size: 34, color: ColorRes.ink),
               ),
               const SizedBox(
                 height: 5,
@@ -40,14 +43,10 @@ class ReviewPage extends StatelessWidget {
               ),
               Text(
                 '${controller.review?.length ?? 0} ${S.current.ratings}',
-                style: MyTextStyle.montserratLight(
-                    size: 14, color: ColorRes.smokeyGrey),
+                style: MyTextStyle.montserratMedium(size: 13.5, color: ColorRes.textSecondary),
               ),
             ],
           ),
-        ),
-        const SizedBox(
-          height: 10,
         ),
         ListView.builder(
           primary: false,
@@ -57,26 +56,15 @@ class ReviewPage extends StatelessWidget {
           itemBuilder: (context, index) {
             DoctorReviewData? review = controller.review?[index];
             return Container(
-              padding: const EdgeInsets.only(left: 15, right: 15, top: 7),
+              margin: SectionStyle.margin,
+              padding: const EdgeInsets.all(14),
+              decoration: SectionStyle.decoration,
               child: Column(
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ClipOval(
-                        child: CachedNetworkImage(
-                          imageUrl:
-                              '${ConstRes.itemBaseURL}${review?.user?.profileImage}',
-                          width: 55,
-                          height: 55,
-                          fit: BoxFit.cover,
-                          errorWidget: (context, error, stackTrace) {
-                            return CustomUi.doctorPlaceHolder(
-                                height: 55,
-                                gender: controller.doctorData?.gender);
-                          },
-                        ),
-                      ),
+                      AppAvatar(name: review?.user?.fullname, image: review?.user?.profileImage, size: 46, radius: 15),
                       const SizedBox(
                         width: 10,
                       ),
@@ -91,9 +79,9 @@ class ReviewPage extends StatelessWidget {
                                     review?.user?.fullname ?? S.current.unKnown,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: MyTextStyle.montserratSemiBold(
-                                      size: 16,
-                                      color: ColorRes.davyGrey,
+                                    style: MyTextStyle.montserratBold(
+                                      size: 14.5,
+                                      color: ColorRes.ink,
                                     ),
                                   ),
                                 ),
@@ -101,7 +89,7 @@ class ReviewPage extends StatelessWidget {
                                   CommonFun.timeAgo(DateTime.parse(
                                       review?.createdAt ?? createdDate)),
                                   style: MyTextStyle.montserratMedium(
-                                      size: 13, color: ColorRes.silverChalice),
+                                      size: 12, color: ColorRes.textMuted),
                                 )
                               ],
                             ),
@@ -110,26 +98,20 @@ class ReviewPage extends StatelessWidget {
                             ),
                             CustomUi.ratingIndicator(
                                 rating: review?.rating?.toDouble() ?? 0,
-                                ratingSize: 20),
+                                ratingSize: 17),
                             const SizedBox(
                               height: 3,
                             ),
                             Text(
                               review?.comment ?? '',
                               style: MyTextStyle.montserratRegular(
-                                  size: 14, color: ColorRes.battleshipGrey),
+                                  size: 13.5, color: ColorRes.textSecondary).copyWith(height: 1.45),
                             )
                           ],
                         ),
                       )
                     ],
                   ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  const Divider(
-                    thickness: 1,
-                  )
                 ],
               ),
             );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 
 class ProblemCard extends StatelessWidget {
   final String title;
@@ -11,29 +12,23 @@ class ProblemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(15),
-          child: Text(
-            title,
-            style: MyTextStyle.montserratRegular(
-                color: ColorRes.battleshipGrey, size: 15),
-          ),
-        ),
-        Container(
-          width: double.infinity,
-          color: ColorRes.snowDrift,
-          padding: const EdgeInsets.all(15),
-          margin: const EdgeInsets.only(bottom: 10),
-          child: Text(
+    return Container(
+      width: double.infinity,
+      margin: SectionStyle.margin,
+      padding: const EdgeInsets.all(16),
+      decoration: SectionStyle.decoration,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: SectionStyle.title),
+          const SizedBox(height: 8),
+          Text(
             description,
             style: MyTextStyle.montserratMedium(
-                size: 15, color: ColorRes.battleshipGrey),
+                size: 14, color: ColorRes.textSecondary),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

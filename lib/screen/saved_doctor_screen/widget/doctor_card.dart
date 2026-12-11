@@ -1,12 +1,11 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:patient_flutter/common/custom_ui.dart';
+import 'package:patient_flutter/common/brand.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/doctor/fetch_doctor.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/extention.dart';
-import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/font_res.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/utils/update_res.dart';
 
 class DoctorCard extends StatelessWidget {
@@ -31,152 +30,121 @@ class DoctorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        color: color,
-        margin: const EdgeInsets.symmetric(vertical: 5),
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: doctors?.image == null || doctors!.image!.isEmpty
-                  ? CustomUi.userPlaceHolder(
-                      gender: doctors?.gender == 0 ? 0 : 1, height: 80)
-                  : CachedNetworkImage(
-                      imageUrl:
-                          '${ConstRes.itemBaseURL}${doctors?.image ?? ''}',
-                      height: 80,
-                      width: 80,
-                      fit: BoxFit.cover,
-                      errorWidget: (context, url, error) {
-                        return CustomUi.doctorPlaceHolder(
-                            height: 80, gender: doctors?.gender);
-                      },
-                    ),
-            ),
-            const SizedBox(
-              width: 10,
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+    return Container(
+      margin: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+      decoration: BoxDecoration(
+        color: ColorRes.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: ColorRes.border),
+        boxShadow: StyleRes.cardShadow,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                AppAvatar(name: doctors?.name, image: doctors?.image, size: 64, radius: 20),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Text(
-                          doctors?.name ?? S.current.unKnown,
-                          style: MyTextStyle.montserratExtraBold(
-                              size: 16, color: ColorRes.charcoalGrey),
-                        ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              doctors?.name ?? S.current.unKnown,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontFamily: FontRes.extraBold, fontSize: 15.5, color: ColorRes.ink),
+                            ),
+                          ),
+                          if (!(doctors?.rating == null || doctors?.rating == 0.0))
+                            Container(
+                              margin: const EdgeInsetsDirectional.only(start: 6),
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(30), color: ColorRes.warningSoft),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.star_rounded, color: ColorRes.warning, size: 15),
+                                  const SizedBox(width: 2),
+                                  Text(
+                                    doctors?.rating?.toStringAsFixed(1).toString().replaceAll('0.0', '0') ?? '0',
+                                    style: const TextStyle(
+                                        fontFamily: FontRes.bold, fontSize: 12, color: ColorRes.ink),
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
                       ),
-                      Visibility(
-                        visible:
-                            doctors?.rating == null || doctors?.rating == 0.0
-                                ? false
-                                : true,
-                        child: FittedBox(
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 5),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(30),
-                                color: ColorRes.pastelOrange.withValues(alpha: 0.1)),
-                            child: Row(
+                      const SizedBox(height: 3),
+                      Text(
+                        doctors?.designation ?? '',
+                        maxLines: 1,
+                        style: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 13, color: ColorRes.primary),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
                               children: [
-                                Text(
-                                  doctors?.rating
-                                          ?.toStringAsFixed(1)
-                                          .toString()
-                                          .replaceAll('0.0', '0') ??
-                                      '0',
-                                  style: MyTextStyle.montserratMedium(
-                                      size: 14, color: ColorRes.pastelOrange),
-                                ),
-                                const SizedBox(
-                                  width: 3,
-                                ),
-                                const Icon(
-                                  Icons.star_rounded,
-                                  color: ColorRes.pastelOrange,
-                                  size: 20,
-                                )
+                                _chip(Icons.workspace_premium_rounded,
+                                    '${S.current.expShort} ${doctors?.experienceYear ?? 0} ${S.current.years}'),
+                                _chip(Icons.payments_outlined,
+                                    '$dollar${(doctors?.consultationFee ?? 0).numFormat}'),
                               ],
                             ),
                           ),
-                        ),
+                          Visibility(
+                            visible: isBookMarkVisible,
+                            child: IconButton(
+                              onPressed: () => onBookMarkTap(doctors?.id),
+                              visualDensity: VisualDensity.compact,
+                              icon: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 250),
+                                transitionBuilder: (Widget child, Animation<double> animation) {
+                                  return ScaleTransition(scale: animation, child: child);
+                                },
+                                child: const Icon(Icons.bookmark_rounded, size: 22, color: ColorRes.primary),
+                              ),
+                            ),
+                          )
+                        ],
                       ),
                     ],
                   ),
-                  Text(
-                    doctors?.designation ?? '',
-                    style: MyTextStyle.montserratRegular(
-                        size: 13, color: ColorRes.havelockBlue),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  Visibility(
-                    visible: !isBookMarkVisible,
-                    child: const SizedBox(
-                      height: 3,
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: RichText(
-                          text: TextSpan(
-                            text: "${S.current.expShort} :",
-                            style: MyTextStyle.montserratRegular(
-                                size: 13, color: ColorRes.battleshipGrey),
-                            children: [
-                              TextSpan(
-                                text:
-                                    ' ${doctors?.experienceYear ?? 0} ${S.current.years}  ',
-                                style: MyTextStyle.montserratSemiBold(
-                                    size: 13, color: ColorRes.battleshipGrey),
-                              ),
-                              TextSpan(
-                                text: '${S.current.fees} :',
-                                style: MyTextStyle.montserratRegular(
-                                    size: 13, color: ColorRes.battleshipGrey),
-                              ),
-                              TextSpan(
-                                text:
-                                    ' $dollar${(doctors?.consultationFee ?? 0).numFormat}',
-                                style: MyTextStyle.montserratSemiBold(
-                                    size: 13, color: ColorRes.battleshipGrey),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Visibility(
-                        visible: isBookMarkVisible,
-                        child: InkWell(
-                          onTap: () => onBookMarkTap(doctors?.id),
-                          child: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 250),
-                            transitionBuilder:
-                                (Widget child, Animation<double> animation) {
-                              return ScaleTransition(
-                                  scale: animation, child: child);
-                            },
-                            child: const Icon(Icons.bookmark,
-                                // key: ValueKey<bool>(isBookMark!),
-                                size: 20,
-                                color: ColorRes.havelockBlue),
-                          ),
-                        ),
-                      )
-                    ],
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget _chip(IconData icon, String text) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(color: ColorRes.aquaHaze, borderRadius: BorderRadius.circular(20)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: ColorRes.textSecondary),
+          const SizedBox(width: 4),
+          Text(text, style: const TextStyle(fontSize: 11.5, fontFamily: FontRes.semiBold, color: ColorRes.textSecondary)),
+        ],
       ),
     );
   }

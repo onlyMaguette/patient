@@ -14,14 +14,12 @@ class AppointmentsProfileScreen extends StatelessWidget {
     final controller = Get.put(AppointmentScreenController());
     controller.onInit();
     return Scaffold(
-      backgroundColor: ColorRes.white,
+      backgroundColor: ColorRes.background,
       body: Column(
         children: [
           TopBarArea(title: S.current.appointments),
           Appointments(controller: controller),
-          SizedBox(
-            height: AppBar().preferredSize.height,
-          )
+          SizedBox(height: MediaQuery.paddingOf(context).bottom)
         ],
       ),
     );

@@ -1,93 +1,88 @@
-import 'package:flutter/material.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/font_res.dart';
+import 'package:patient_flutter/utils/style_res.dart';
+import 'package:flutter/material.dart';
 
 class ChatBottomTextFiled extends StatelessWidget {
   final TextEditingController msgController;
   final VoidCallback onSendTap;
   final VoidCallback onTextFiledTap;
 
-  const ChatBottomTextFiled({
-    Key? key,
-    required this.msgController,
-    required this.onSendTap,
-    required this.onTextFiledTap,
-  }) : super(key: key);
+  const ChatBottomTextFiled(
+      {Key? key,
+      required this.msgController,
+      required this.onSendTap,
+      required this.onTextFiledTap})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Container(
-          width: double.infinity,
-          color: ColorRes.snowDrift,
-          padding:
-              const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
-          alignment: Alignment.center,
-          child: SafeArea(
-            top: false,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    height: 43,
-                    alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(vertical: 2),
-                    decoration: BoxDecoration(
-                        color: ColorRes.dawnPink,
-                        borderRadius: BorderRadius.circular(30)),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: msgController,
-                            onTap: onTextFiledTap,
-                            decoration: const InputDecoration(
-                              border: InputBorder.none,
-                              contentPadding:
-                                  EdgeInsets.symmetric(horizontal: 10),
-                              isDense: true,
-                            ),
-                            style: MyTextStyle.montserratRegular(
-                                size: 14, color: ColorRes.davyGrey),
-                            cursorHeight: 14,
-                            cursorColor: ColorRes.davyGrey,
-                            textCapitalization: TextCapitalization.sentences,
-                          ),
+    // Barre de saisie fixée en bas : gère la zone de sécurité basse (Home
+    // Indicator / barre de navigation) et se cale au-dessus du clavier.
+    // L'emplacement réservé à droite accueille le bouton de pièces jointes.
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        color: ColorRes.white,
+        border: Border(top: BorderSide(color: ColorRes.border)),
+      ),
+      padding: const EdgeInsetsDirectional.only(start: 14, end: 6, top: 10, bottom: 10),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            Expanded(
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 44),
+                alignment: Alignment.center,
+                padding: const EdgeInsetsDirectional.only(start: 4, end: 3),
+                decoration: BoxDecoration(color: ColorRes.whiteSmoke, borderRadius: BorderRadius.circular(24)),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: msgController,
+                        onTap: onTextFiledTap,
+                        minLines: 1,
+                        maxLines: 4,
+                        decoration: const InputDecoration(
+                          filled: false,
+                          border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                          isDense: true,
                         ),
-                        InkWell(
-                          onTap: onSendTap,
-                          child: Container(
-                            height: 47,
-                            width: 47,
-                            padding: const EdgeInsets.only(left: 10, right: 5),
-                            decoration: const BoxDecoration(
-                              gradient: MyTextStyle.linearTopGradient,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.send_rounded,
-                              color: ColorRes.white,
-                            ),
-                          ),
-                        ),
-                      ],
+                        style: const TextStyle(fontSize: 14.5, fontFamily: FontRes.regular, color: ColorRes.textPrimary),
+                        cursorColor: ColorRes.primary,
+                        textCapitalization: TextCapitalization.sentences,
+                      ),
                     ),
-                  ),
+                    Material(
+                      color: Colors.transparent,
+                      shape: const CircleBorder(),
+                      clipBehavior: Clip.antiAlias,
+                      child: Ink(
+                        decoration: const BoxDecoration(gradient: StyleRes.linearGradient, shape: BoxShape.circle),
+                        child: InkWell(
+                          onTap: onSendTap,
+                          child: const SizedBox(
+                            height: 38,
+                            width: 38,
+                            child: Icon(Icons.send_rounded, color: ColorRes.white, size: 18),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(
-                  width: 7,
-                ),
-                const SizedBox(
-                  height: 38,
-                  width: 38,
-                )
-              ],
+              ),
             ),
-          ),
+            const SizedBox(width: 8),
+            const SizedBox(height: 38, width: 38)
+          ],
         ),
-      ],
+      ),
     );
   }
 }

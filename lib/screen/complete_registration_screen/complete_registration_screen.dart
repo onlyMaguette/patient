@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:patient_flutter/common/drop_down_menu.dart';
-import 'package:patient_flutter/common/text_button_custom.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
+import 'package:patient_flutter/common/safe_area_res.dart';
 import 'package:patient_flutter/common/top_bar_area.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/screen/complete_registration_screen/complete_registration_screen_controller.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 import 'package:patient_flutter/utils/update_res.dart';
@@ -22,22 +22,18 @@ class CompleteRegistrationScreen extends StatelessWidget {
     final controller =
         Get.put(CompleteRegistrationScreenController(screenType));
     return Scaffold(
+      backgroundColor: ColorRes.white,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TopBarArea(title: S.current.completeRegistration),
           CenterArea(controller: controller),
-          SafeArea(
-            top: false,
-            child: TextButtonCustom(
-                onPressed: controller.onSubmitBtnClick,
-                title: S.current.submit,
-                titleColor: ColorRes.white,
-                backgroundColor: ColorRes.darkSkyBlue),
+          SafeBottomArea(
+            child: AppPrimaryButton(
+              onTap: controller.onSubmitBtnClick,
+              title: S.current.submit,
+            ),
           ),
-          SizedBox(
-            height: AppBar().preferredSize.height,
-          )
         ],
       ),
     );
@@ -49,192 +45,150 @@ class CenterArea extends StatelessWidget {
 
   const CenterArea({Key? key, required this.controller}) : super(key: key);
 
+  Widget _label(String text) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 2, bottom: 8, top: 18),
+      child: Text(
+        text,
+        style: MyTextStyle.montserratSemiBold(
+            size: 14, color: ColorRes.textPrimary),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: SingleChildScrollView(
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 15),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(
-                height: 15,
+        padding: const EdgeInsets.fromLTRB(20, 6, 20, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _label(S.of(context).mobileNumber),
+            Container(
+              height: 54,
+              padding: const EdgeInsetsDirectional.only(start: 6, end: 10),
+              decoration: BoxDecoration(
+                color: ColorRes.aquaHaze,
+                borderRadius: BorderRadius.circular(14),
               ),
-              Text(
-                S.of(context).mobileNumber,
-                style: MyTextStyle.montserratRegular(
-                    size: 15, color: ColorRes.battleshipGrey),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              Container(
-                decoration: BoxDecoration(
-                  color: ColorRes.silverChalice.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(10),
+              alignment: Alignment.center,
+              child: InternationalPhoneNumberInput(
+                onInputChanged: (PhoneNumber number) {
+                  controller.phoneNumber = number;
+                },
+                countrySelectorScrollControlled: true,
+                selectorConfig: const SelectorConfig(
+                  selectorType: PhoneInputSelectorType.DIALOG,
+                  leadingPadding: 7,
+                  trailingSpace: true,
+                  showFlags: true,
+                  useEmoji: true,
                 ),
-                child: Stack(
-                  children: [
-                    Container(
-                      width: Get.width / 4,
-                      height: 50,
-                      decoration: const BoxDecoration(
-                        color: ColorRes.charcoalGrey,
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(10),
-                          bottomLeft: Radius.circular(10),
-                        ),
-                      ),
-                    ),
-                    InternationalPhoneNumberInput(
-                      onInputChanged: (PhoneNumber number) {
-                        controller.phoneNumber = number;
-                      },
-                      countrySelectorScrollControlled: true,
-                      selectorConfig: const SelectorConfig(
-                        selectorType: PhoneInputSelectorType.DIALOG,
-                        leadingPadding: 7,
-                        trailingSpace: true,
-                        showFlags: true,
-                        useEmoji: true,
-                      ),
-                      selectorTextStyle: MyTextStyle.montserratSemiBold(
-                              color: ColorRes.white, size: 18)
-                          .copyWith(
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      textStyle: MyTextStyle.montserratBold(
-                        color: ColorRes.charcoalGrey,
-                      ),
-                      cursorColor: ColorRes.battleshipGrey,
-                      keyboardAction: TextInputAction.done,
-                      initialValue: PhoneNumber(isoCode: "IN"),
-                      formatInput: true,
-                      keyboardType:
-                          const TextInputType.numberWithOptions(signed: false),
-                      inputDecoration: InputDecoration(
-                        border: InputBorder.none,
-                        isDense: true,
-                        contentPadding: const EdgeInsets.only(left: 5),
-                        hintText: S.current.enterMobileNumber,
-                        hintStyle: MyTextStyle.montserratMedium(
-                            color: ColorRes.battleshipGrey.withValues(alpha: 0.5),
-                            size: 14),
-                        isCollapsed: false,
-                        counterText: "",
-                      ),
-                    ),
-                  ],
+                selectorTextStyle:
+                    MyTextStyle.montserratBold(color: ColorRes.ink, size: 15)
+                        .copyWith(
+                  overflow: TextOverflow.ellipsis,
+                ),
+                textStyle: MyTextStyle.montserratSemiBold(
+                  size: 15,
+                  color: ColorRes.textPrimary,
+                ),
+                cursorColor: ColorRes.primary,
+                keyboardAction: TextInputAction.done,
+                initialValue: PhoneNumber(isoCode: "IN"),
+                formatInput: true,
+                keyboardType:
+                    const TextInputType.numberWithOptions(signed: false),
+                inputDecoration: InputDecoration(
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  isDense: true,
+                  contentPadding: const EdgeInsets.only(left: 5),
+                  hintText: S.current.enterMobileNumber,
+                  hintStyle: MyTextStyle.montserratMedium(
+                      color: ColorRes.textMuted, size: 14),
+                  isCollapsed: false,
+                  counterText: "",
                 ),
               ),
-              const SizedBox(
-                height: 25,
-              ),
-              Text(
-                S.current.selectCountry,
-                style: MyTextStyle.montserratRegular(
-                    size: 15, color: ColorRes.battleshipGrey),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              GetBuilder(
+            ),
+            _label(S.current.selectCountry),
+            GetBuilder(
+              init: controller,
+              builder: (_) {
+                return _selectTile(
+                  onTap: controller.countryBottomSheet,
+                  icon: Icons.public_rounded,
+                  text: controller.countryName,
+                  trailing: const Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    color: ColorRes.textMuted,
+                    size: 26,
+                  ),
+                );
+              },
+            ),
+            _label(S.current.selectGender),
+            GetBuilder(
+              init: controller,
+              builder: (controller) => DropDownMenu(
+                  items: controller.genders,
+                  initialValue: controller.selectGender,
+                  onChange: controller.onGenderChange),
+            ),
+            _label(S.current.dateOfBirth),
+            GetBuilder(
+                id: kChangeDate,
                 init: controller,
-                builder: (context) {
-                  return InkWell(
-                    onTap: controller.countryBottomSheet,
-                    child: Container(
-                      height: 45,
-                      width: double.infinity,
-                      alignment: Alignment.centerLeft,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      decoration: BoxDecoration(
-                        color: ColorRes.whiteSmoke,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Row(
-                        children: [
-                          Text(
-                            controller.countryName,
-                            style: MyTextStyle.montserratBold(
-                                size: 15, color: ColorRes.charcoalGrey),
-                          ),
-                          const Spacer(),
-                          const Icon(
-                            Icons.arrow_drop_down,
-                            color: ColorRes.charcoalGrey,
-                            size: 30,
-                          )
-                        ],
-                      ),
+                builder: (_) {
+                  return _selectTile(
+                    onTap: () => controller.selectDate(Get.context!),
+                    icon: Icons.cake_rounded,
+                    text: controller.dateController.text,
+                    trailing: const Icon(
+                      Icons.calendar_month_rounded,
+                      color: ColorRes.primary,
+                      size: 21,
                     ),
                   );
-                },
-              ),
-              const SizedBox(
-                height: 25,
-              ),
-              Text(
-                S.current.selectGender,
-                style: MyTextStyle.montserratRegular(
-                    size: 15, color: ColorRes.battleshipGrey),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              GetBuilder(
-                init: controller,
-                builder: (controller) => DropDownMenu(
-                    items: controller.genders,
-                    initialValue: controller.selectGender,
-                    onChange: controller.onGenderChange),
-              ),
-              const SizedBox(
-                height: 25,
-              ),
-              Text(
-                S.current.dateOfBirth,
-                style: MyTextStyle.montserratRegular(
-                    size: 15, color: ColorRes.battleshipGrey),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              InkWell(
-                onTap: () => controller.selectDate(Get.context!),
-                child: Container(
-                  height: 47,
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  decoration: BoxDecoration(
-                      color: ColorRes.whiteSmoke,
-                      borderRadius: BorderRadius.circular(10)),
-                  child: Row(
-                    children: [
-                      GetBuilder(
-                          id: kChangeDate,
-                          init: controller,
-                          builder: (context) {
-                            return Expanded(
-                              child: Text(
-                                controller.dateController.text,
-                                style: MyTextStyle.montserratBold(
-                                    size: 17, color: ColorRes.charcoalGrey),
-                              ),
-                            );
-                          }),
-                      Image.asset(
-                        AssetRes.calender,
-                        width: 20,
-                      )
-                    ],
-                  ),
+                }),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _selectTile(
+      {required VoidCallback onTap,
+      required IconData icon,
+      required String text,
+      required Widget trailing}) {
+    return Material(
+      color: ColorRes.aquaHaze,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          height: 54,
+          padding: const EdgeInsetsDirectional.only(start: 16, end: 12),
+          child: Row(
+            children: [
+              Icon(icon, color: ColorRes.textMuted, size: 20),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: MyTextStyle.montserratSemiBold(
+                      size: 14.5, color: ColorRes.textPrimary),
                 ),
               ),
-              const SizedBox(
-                height: 20,
-              ),
+              trailing,
             ],
           ),
         ),

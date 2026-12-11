@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/font_res.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class BottomSelectedItemBar extends StatelessWidget {
   final VoidCallback onBackTap;
@@ -19,9 +20,8 @@ class BottomSelectedItemBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
       width: Get.width,
-      decoration: const BoxDecoration(color: ColorRes.whiteSmoke),
+      color: ColorRes.white,
       child: SafeArea(
         bottom: false,
         child: Stack(
@@ -31,12 +31,9 @@ class BottomSelectedItemBar extends StatelessWidget {
               alignment: Directionality.of(context) == TextDirection.rtl
                   ? Alignment.centerRight
                   : Alignment.centerLeft,
-              child: InkWell(
+              child: AppCircleButton(
+                icon: Icons.close_rounded,
                 onTap: onBackTap,
-                child: const Icon(
-                  Icons.arrow_back_rounded,
-                  color: ColorRes.charcoalGrey,
-                ),
               ),
             ),
             Row(
@@ -54,7 +51,7 @@ class BottomSelectedItemBar extends StatelessWidget {
                     style: const TextStyle(
                       fontFamily: FontRes.semiBold,
                       fontSize: 15,
-                      color: ColorRes.grey,
+                      color: ColorRes.ink,
                     ),
                   ),
                 ),
@@ -62,7 +59,7 @@ class BottomSelectedItemBar extends StatelessWidget {
                   S.current.selectMsg,
                   style: const TextStyle(
                       fontSize: 15,
-                      color: ColorRes.grey,
+                      color: ColorRes.ink,
                       fontFamily: FontRes.semiBold),
                 ),
               ],
@@ -71,12 +68,11 @@ class BottomSelectedItemBar extends StatelessWidget {
               alignment: Directionality.of(context) == TextDirection.rtl
                   ? Alignment.centerLeft
                   : Alignment.centerRight,
-              child: InkWell(
+              child: AppCircleButton(
+                icon: Icons.delete_outline_rounded,
+                background: ColorRes.dangerSoft,
+                iconColor: ColorRes.danger,
                 onTap: onItemDelete,
-                child: const Icon(
-                  Icons.delete,
-                  color: ColorRes.havelockBlue,
-                ),
               ),
             ),
           ],

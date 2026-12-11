@@ -46,7 +46,7 @@ dependencies:
   http: ^1.6.0
   shared_preferences: ^2.5.3
   image_picker: ^1.2.0
-  video_thumbnail: ^0.5.6
+  fc_native_video_thumbnail: ^3.0.1
   get: ^4.7.2
   intl: ^0.20.2
   video_player: ^2.10.0
@@ -74,7 +74,7 @@ dependencies:
 
   #------------  Notification ------------#
   flutter_local_notifications: ^23.0.4
-  flutter_app_badger: ^1.5.0
+  app_badge_plus: ^1.4.0
 
   #------------  Pdf Download ------------#
   syncfusion_flutter_pdf: ^35.1.43

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/model/global/fetch_faqs.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
@@ -18,22 +19,24 @@ class ListOfCategory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 45,
-      margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 10),
+      height: 44,
+      margin: const EdgeInsets.symmetric(vertical: 14),
       child: ListView.builder(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         scrollDirection: Axis.horizontal,
         itemCount: faqs.length,
         itemBuilder: (context, index) {
           return InkWell(
             onTap: () => onCategoryChange(index),
             child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 1.5, vertical: 5),
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 18),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                gradient: selectedCategory == index
-                    ? MyTextStyle.linearTopGradient
-                    : MyTextStyle.linearGreyGradient,
+                gradient: selectedCategory == index ? StyleRes.linearGradient : null,
+                color: selectedCategory == index ? null : ColorRes.white,
+                border: selectedCategory == index ? null : Border.all(color: ColorRes.border),
+                boxShadow: selectedCategory == index ? StyleRes.primaryShadow : null,
                 borderRadius: BorderRadius.circular(30),
               ),
               child: Text(
@@ -42,7 +45,7 @@ class ListOfCategory extends StatelessWidget {
                   size: 14,
                   color: selectedCategory == index
                       ? ColorRes.white
-                      : ColorRes.grey,
+                      : ColorRes.textSecondary,
                 ),
               ),
             ),

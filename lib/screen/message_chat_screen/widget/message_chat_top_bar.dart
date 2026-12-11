@@ -1,12 +1,12 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/common/brand.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/common/confirmation_dialog.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/chat/chat.dart';
 import 'package:patient_flutter/screen/message_chat_screen/message_chat_screen_controller.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
 import 'bottom_selected_item_bar.dart';
@@ -21,8 +21,11 @@ class MessageChatTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: ColorRes.whiteSmoke,
-      padding: const EdgeInsets.all(10),
+      decoration: const BoxDecoration(
+        color: ColorRes.white,
+        border: Border(bottom: BorderSide(color: ColorRes.border)),
+      ),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       child: SafeArea(
         bottom: false,
         child: Stack(
@@ -32,39 +35,18 @@ class MessageChatTopBar extends StatelessWidget {
               duration: const Duration(milliseconds: 500),
               child: Row(
                 children: [
-                  InkWell(
+                  AppCircleButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    iconSize: 18,
+                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                     onTap: () {
                       Get.back();
                     },
-                    child: const Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      size: 25,
-                      color: ColorRes.davyGrey,
-                    ),
                   ),
                   const SizedBox(
                     width: 10,
                   ),
-                  Container(
-                    height: 50,
-                    width: 50,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: ColorRes.tuftsBlue, width: 2.5),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(30),
-                      child: CachedNetworkImage(
-                        imageUrl: '${ConstRes.itemBaseURL}${conversation?.user?.image}',
-                        fit: BoxFit.cover,
-                        errorWidget: (context, url, error) {
-                          return Container(
-                            color: ColorRes.iceberg,
-                          );
-                        },
-                      ),
-                    ),
-                  ),
+                  AppAvatar(name: conversation?.user?.username, image: conversation?.user?.image, size: 46, radius: 15),
                   const SizedBox(
                     width: 10,
                   ),
@@ -74,15 +56,15 @@ class MessageChatTopBar extends StatelessWidget {
                       children: [
                         Text(
                           conversation?.user?.username ?? S.current.unKnown,
-                          style: MyTextStyle.montserratExtraBold(
-                            size: 17,
-                            color: ColorRes.davyGrey,
+                          style: MyTextStyle.montserratBold(
+                            size: 16,
+                            color: ColorRes.ink,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(
-                          width: 5,
+                          height: 2,
                         ),
                         Text(
                           conversation?.user?.designation ?? '',
@@ -112,6 +94,7 @@ class MessageChatTopBar extends StatelessWidget {
                             ? '${S.current.deleteMessage}?'
                             : '${S.current.delete} ${controller.timeStamp.length} ${S.current.messages}?',
                         positiveText: S.current.deleteForMe,
+                        positiveTextColor: ColorRes.danger,
                       ),
                     );
                   },

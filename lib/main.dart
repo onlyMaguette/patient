@@ -8,6 +8,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:patient_flutter/screen/languages_screen/languages_screen_controller.dart';
 import 'package:patient_flutter/screen/my_app/my_app.dart';
 import 'package:patient_flutter/services/pref_service.dart';
+import 'package:patient_flutter/utils/app_theme.dart';
 import 'package:patient_flutter/utils/update_res.dart';
 
 import 'screen/my_app/my_app_controller.dart';
@@ -31,6 +32,7 @@ Future<void> main() async {
   await Firebase.initializeApp();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
+  await AppTheme.applySystemUi();
   await prefService.init();
   LanguagesScreenController.selectedLanguage =
       prefService.getString(key: kLanguage) ?? Platform.localeName.split('_')[0];

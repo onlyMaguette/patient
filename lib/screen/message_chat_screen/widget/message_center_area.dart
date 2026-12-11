@@ -33,7 +33,7 @@ class MessageCenterArea extends StatelessWidget {
         controller: scrollController,
         itemCount: chatData.length,
         reverse: true,
-        padding: EdgeInsets.zero,
+        padding: const EdgeInsets.symmetric(vertical: 8),
         itemBuilder: (context, index) {
           ChatMessage? data = chatData[index];
           return _yourMsg(data, data.senderUser?.userIdentity == CommonFun.setPatientId(patientId: userData?.id));
@@ -54,7 +54,7 @@ class MessageCenterArea extends StatelessWidget {
       child: Container(
         foregroundDecoration:
             BoxDecoration(color: selected ? ColorRes.iceberg.withValues(alpha: 0.5) : ColorRes.transparent),
-        padding: const EdgeInsets.only(left: 10, right: 10, bottom: 2),
+        padding: const EdgeInsets.only(left: 14, right: 14, bottom: 4),
         child: Column(
           crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
           children: [
@@ -62,7 +62,7 @@ class MessageCenterArea extends StatelessWidget {
                 ? MsgTextCard(
                     msg: data.msg ?? '',
                     cardColor: isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
-                    textColor: isMe ? ColorRes.white : ColorRes.davyGrey)
+                    textColor: isMe ? ColorRes.white : ColorRes.textPrimary)
                 : data.msgType == FirebaseRes.image
                     ? ChatImageCard(
                         imageUrl: data.image,
@@ -71,7 +71,7 @@ class MessageCenterArea extends StatelessWidget {
                         imageCardColor: isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
                         margin:
                             EdgeInsets.only(left: isMe ? Get.width / 2.3 : 0, right: isMe ? 0 : Get.width / 2.3),
-                        imageTextColor: isMe ? ColorRes.white : ColorRes.davyGrey)
+                        imageTextColor: isMe ? ColorRes.white : ColorRes.textPrimary)
                     : ChatVideoCard(
                         imageUrl: data.image,
                         time: data.id,
@@ -80,7 +80,7 @@ class MessageCenterArea extends StatelessWidget {
                         margin:
                             EdgeInsets.only(left: isMe ? Get.width / 2.3 : 0, right: isMe ? 0 : Get.width / 2.3),
                         imageCardColor: isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
-                        imageTextColor: isMe ? ColorRes.white : ColorRes.davyGrey),
+                        imageTextColor: isMe ? ColorRes.white : ColorRes.textPrimary),
             ChatDateFormat(time: data.id ?? '')
           ],
         ),

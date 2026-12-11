@@ -7,19 +7,15 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class SpecialistsFilterList extends StatelessWidget {
   final SpecialistsDetailScreenController controller;
 
-  const SpecialistsFilterList({Key? key, required this.controller})
-      : super(key: key);
+  const SpecialistsFilterList({Key? key, required this.controller}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Visibility(
-      visible: (controller.selectedGender == null &&
-              controller.selectedSortBy == null)
-          ? false
-          : true,
+      visible: (controller.selectedGender == null && controller.selectedSortBy == null) ? false : true,
       child: Container(
-        height: 37,
-        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+        height: 40,
+        margin: const EdgeInsets.fromLTRB(16, 12, 8, 6),
         child: Row(
           children: [
             Expanded(
@@ -53,12 +49,11 @@ class SpecialistsFilterList extends StatelessWidget {
                 ),
               ),
             ),
-            InkWell(
-              onTap: controller.onClearAllTap,
+            TextButton(
+              onPressed: controller.onClearAllTap,
               child: Text(
                 S.current.clearAll,
-                style: MyTextStyle.montserratSemiBold(
-                    size: 15, color: ColorRes.tuftsBlue),
+                style: MyTextStyle.montserratBold(size: 13.5, color: ColorRes.primary),
               ),
             )
           ],
@@ -69,18 +64,18 @@ class SpecialistsFilterList extends StatelessWidget {
 
   Container filterTab({required String title, required VoidCallback onTap}) {
     return Container(
-      height: 38,
-      margin: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
+      height: 36,
+      margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
       decoration: BoxDecoration(
-          color: ColorRes.havelockBlue.withValues(alpha: 0.10),
+          color: ColorRes.primarySoft,
+          border: Border.all(color: ColorRes.iceberg),
           borderRadius: BorderRadius.circular(30)),
-      padding: const EdgeInsets.only(left: 10, right: 5),
+      padding: const EdgeInsetsDirectional.only(start: 12, end: 5),
       child: Row(
         children: [
           Text(
             title,
-            style: MyTextStyle.montserratSemiBold(
-                color: ColorRes.havelockBlue, size: 11),
+            style: MyTextStyle.montserratSemiBold(color: ColorRes.primaryDark, size: 12),
           ),
           const SizedBox(
             width: 10,
@@ -92,7 +87,7 @@ class SpecialistsFilterList extends StatelessWidget {
               width: 25,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: ColorRes.crystalBlue.withValues(alpha: 0.20),
+                color: ColorRes.white,
               ),
               child: const Icon(
                 Icons.close_rounded,

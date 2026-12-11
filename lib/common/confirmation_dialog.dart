@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/font_res.dart';
 
+/// Dialogue de confirmation : icône, titre de marque, message, deux actions.
+/// Une couleur positive rouge rend l'action principale « destructive ».
 class ConfirmationDialog extends StatelessWidget {
   final VoidCallback onPositiveBtn;
   final String title;
@@ -26,71 +28,88 @@ class ConfirmationDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BackdropFilter(
-      filter: const ColorFilter.srgbToLinearGamma(),
-      child: Dialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 50),
-        child: AspectRatio(
-          aspectRatio: aspectRatio,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 15,
+    final bool destructive = positiveTextColor == ColorRes.danger ||
+        positiveTextColor == ColorRes.lightRed ||
+        positiveTextColor == ColorRes.bittersweet ||
+        positiveTextColor == ColorRes.ferrariRed;
+    final Color accent = destructive ? ColorRes.danger : ColorRes.primary;
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 26, 24, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              height: 60,
+              width: 60,
+              decoration: BoxDecoration(color: accent.withValues(alpha: 0.1), shape: BoxShape.circle),
+              child: Icon(
+                destructive ? Icons.warning_amber_rounded : Icons.help_outline_rounded,
+                color: accent,
+                size: 28,
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            const SizedBox(height: 14),
+            Text(
+              S.current.doctorIo,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: ColorRes.ink, fontSize: 19, fontFamily: FontRes.extraBold),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                  color: ColorRes.textPrimary, fontSize: 15, height: 1.4, fontFamily: FontRes.medium),
+            ),
+            if ((title2 ?? '').isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(
+                title2!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: ColorRes.textSecondary, fontSize: 13.5, height: 1.45),
+              ),
+            ],
+            const SizedBox(height: 24),
+            Row(
               children: [
-                const Spacer(),
-                Text(
-                  S.current.doctorIo,
-                  style: MyTextStyle.montserratBlack(
-                      color: ColorRes.charcoalGrey, size: 24),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                RichText(
-                  text: TextSpan(
-                      text: title,
-                      style: MyTextStyle.montserratMedium(
-                          color: ColorRes.davyGrey, size: 16),
-                      children: [
-                        TextSpan(
-                            text: '\n${title2 ?? ''}',
-                            style: MyTextStyle.montserratRegular(
-                                color: ColorRes.battleshipGrey, size: 13)),
-                      ]),
-                ),
-                const Spacer(),
-                Row(
-                  children: [
-                    const Spacer(),
-                    InkWell(
-                      onTap: () {
-                        Get.back();
-                      },
-                      child: Text(
-                        negativeText ?? S.current.cancel,
-                        style: MyTextStyle.montserratMedium(
-                            color: ColorRes.havelockBlue, size: 13),
-                      ),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () {
+                      Get.back();
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(0, 50),
+                      foregroundColor: ColorRes.textSecondary,
                     ),
-                    const SizedBox(
-                      width: 20,
+                    child: Text(
+                      negativeText ?? S.current.cancel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 14.5, fontFamily: FontRes.semiBold),
                     ),
-                    InkWell(
-                      onTap: onPositiveBtn,
-                      child: Text(
-                        positiveText,
-                        style: MyTextStyle.montserratMedium(
-                            color: positiveTextColor, size: 13),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-                const Spacer(flex: 2),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: onPositiveBtn,
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 50),
+                      backgroundColor: destructive ? ColorRes.danger : ColorRes.primary,
+                    ),
+                    child: Text(
+                      positiveText,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 14.5, fontFamily: FontRes.semiBold),
+                    ),
+                  ),
+                ),
               ],
             ),
-          ),
+          ],
         ),
       ),
     );

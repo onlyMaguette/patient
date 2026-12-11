@@ -32,8 +32,8 @@ class AppointmentPaymentFiled extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: color,
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+      color: color == ColorRes.aquaHaze ? Colors.transparent : color,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -41,15 +41,17 @@ class AppointmentPaymentFiled extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: MyTextStyle.montserratMedium(color: titleColor),
+                style: MyTextStyle.montserratMedium(
+                    size: 14.5, color: titleColor == ColorRes.davyGrey ? ColorRes.textSecondary : titleColor),
               ),
+              const SizedBox(width: 10),
               const Spacer(),
               Text(
                 '${isCouponCodeVisible == true ? '-' : ''}$dollar${int.parse('$amount').numFormat}',
                 style: TextStyle(
                     fontFamily: FontRes.bold,
-                    fontSize: 17,
-                    color: discountColor),
+                    fontSize: 16,
+                    color: discountColor == ColorRes.tuftsBlue ? ColorRes.ink : discountColor),
               )
             ],
           ),
@@ -64,8 +66,9 @@ class AppointmentPaymentFiled extends StatelessWidget {
             child: FittedBox(
               child: Container(
                 decoration: BoxDecoration(
-                    color: ColorRes.dawnPink,
-                    borderRadius: BorderRadius.circular(6)),
+                    color: ColorRes.successSoft,
+                    border: Border.all(color: ColorRes.success.withValues(alpha: 0.3)),
+                    borderRadius: BorderRadius.circular(10)),
                 child: Row(
                   children: [
                     Container(
@@ -75,8 +78,9 @@ class AppointmentPaymentFiled extends StatelessWidget {
                       child: Text(
                         '$couponCode'.toUpperCase(),
                         style: const TextStyle(
-                            color: ColorRes.tuftsBlue,
+                            color: ColorRes.success,
                             fontFamily: FontRes.bold,
+                            letterSpacing: 0.6,
                             fontSize: 13),
                       ),
                     ),
@@ -87,15 +91,10 @@ class AppointmentPaymentFiled extends StatelessWidget {
                         child: Container(
                           height: 30,
                           width: 28,
-                          decoration: const BoxDecoration(
-                              color: ColorRes.lightGrey,
-                              borderRadius: BorderRadius.only(
-                                  topRight: Radius.circular(6),
-                                  bottomRight: Radius.circular(6))),
                           child: const Icon(
                             Icons.close_rounded,
-                            size: 18,
-                            color: ColorRes.davyGrey,
+                            size: 16,
+                            color: ColorRes.success,
                           ),
                         ),
                       ),

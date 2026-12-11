@@ -23,7 +23,7 @@ class AppointmentShimmer extends StatelessWidget {
               height: 80,
               width: 80,
               shapeBorder: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(14),
               ),
             ),
             const SizedBox(
@@ -42,7 +42,7 @@ class AppointmentShimmer extends StatelessWidget {
                             height: 16,
                             width: Get.width / 2.7,
                             shapeBorder: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5)),
+                                borderRadius: BorderRadius.circular(8)),
                           ),
                           const SizedBox(
                             height: 5,
@@ -51,7 +51,7 @@ class AppointmentShimmer extends StatelessWidget {
                             height: 16,
                             width: Get.width / 2.7,
                             shapeBorder: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5)),
+                                borderRadius: BorderRadius.circular(8)),
                           ),
                         ],
                       ),
@@ -70,7 +70,7 @@ class AppointmentShimmer extends StatelessWidget {
                     height: 16,
                     width: Get.width / 1.6,
                     shapeBorder: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5)),
+                        borderRadius: BorderRadius.circular(8)),
                   ),
                 ],
               ),

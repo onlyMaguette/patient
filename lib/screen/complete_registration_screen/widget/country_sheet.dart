@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
+import 'package:patient_flutter/common/safe_area_res.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/custom/countries.dart';
 import 'package:patient_flutter/utils/color_res.dart';
@@ -20,68 +22,63 @@ class CountrySheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: 0.8,
-      child: Container(
-        margin: EdgeInsets.only(top: AppBar().preferredSize.height),
-        decoration: const BoxDecoration(
-            color: ColorRes.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
-        padding: const EdgeInsets.all(15),
+    return SheetSafeArea(
+      child: SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.72,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              S.current.selectCountry,
-              style: MyTextStyle.montserratBold(
-                color: ColorRes.charcoalGrey,
-                size: 19,
-              ),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
+            AppSheetHeader(title: S.current.selectCountry),
             Container(
+              height: 50,
               decoration: BoxDecoration(
-                color: ColorRes.whiteSmoke,
-                borderRadius: BorderRadius.circular(10),
+                color: ColorRes.aquaHaze,
+                borderRadius: BorderRadius.circular(14),
               ),
+              alignment: Alignment.center,
               child: TextField(
                 controller: controller,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
+                    filled: false,
                     border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    isDense: true,
+                    prefixIcon: const Icon(Icons.search_rounded,
+                        color: ColorRes.textMuted, size: 21),
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 20,
+                      horizontal: 16,
                     ),
                     hintText: 'Search country name',
-                    hintStyle: MyTextStyle.montserratSemiBold(
-                        size: 14, color: ColorRes.nobel)),
+                    hintStyle: MyTextStyle.montserratMedium(
+                        size: 14, color: ColorRes.textMuted)),
                 style: MyTextStyle.montserratMedium(
-                    size: 14, color: ColorRes.charcoalGrey),
+                    size: 14, color: ColorRes.textPrimary),
+                cursorColor: ColorRes.primary,
                 onChanged: onCountryChange,
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 8),
             Expanded(
-              child: ListView.builder(
+              child: ListView.separated(
                 primary: false,
-                shrinkWrap: true,
                 itemCount: country.length,
-                padding: EdgeInsets.zero,
+                padding: const EdgeInsets.only(bottom: 8),
+                separatorBuilder: (_, __) =>
+                    const Divider(height: 1, color: ColorRes.border),
                 itemBuilder: (context, index) {
                   Country c = country[index];
                   return InkWell(
                     onTap: () => onCountryTap(c),
+                    borderRadius: BorderRadius.circular(10),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8.0, vertical: 10),
+                          horizontal: 6, vertical: 14),
                       child: Text(
                         c.countryName ?? '',
                         style: MyTextStyle.montserratSemiBold(
-                            color: ColorRes.charcoalGrey, size: 14),
+                            color: ColorRes.textPrimary, size: 14),
                       ),
                     ),
                   );

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
+import 'package:patient_flutter/common/safe_area_res.dart';
 import 'package:patient_flutter/common/top_bar_area.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/custom/categories.dart';
 import 'package:patient_flutter/screen/medical_prescription_screen/medical_prescription_screen_controller.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 
 class MedicalPrescriptionScreen extends StatelessWidget {
   const MedicalPrescriptionScreen({
@@ -16,16 +19,14 @@ class MedicalPrescriptionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(MedicalPrescriptionScreenController());
     return Scaffold(
-      backgroundColor: ColorRes.white,
+      backgroundColor: ColorRes.background,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TopBarArea(title: S.current.medicalPrescription),
-          const SizedBox(
-            height: 8,
-          ),
           Expanded(
             child: SingleChildScrollView(
+              padding: const EdgeInsets.only(top: 16, bottom: 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -39,17 +40,21 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                     itemBuilder: (context, index) {
                       AddMedicine? data =
                           controller.medicalPrescription?.addMedicine?[index];
+                      final bool hasNotes =
+                          !(data?.notes == null || data!.notes!.isEmpty);
                       return Container(
-                        color: index % 2 != 0
-                            ? ColorRes.snowDrift
-                            : ColorRes.whiteSmoke,
-                        padding: const EdgeInsets.all(15),
+                        margin: SectionStyle.margin,
+                        padding: const EdgeInsets.all(14),
+                        decoration: SectionStyle.decoration,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                const AppIconBadge(
+                                    icon: Icons.medication_rounded),
+                                const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -57,122 +62,131 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                                     children: [
                                       Text(
                                         data?.title ?? '',
-                                        style: MyTextStyle.montserratSemiBold(
-                                            size: 15,
-                                            color: ColorRes.charcoalGrey),
+                                        style: MyTextStyle.montserratBold(
+                                            size: 15, color: ColorRes.ink),
                                       ),
-                                      const SizedBox(
-                                        height: 3,
-                                      ),
-                                      Text(
-                                        data?.mealTime == 0
-                                            ? S.current.afterMeal
-                                            : S.current.beforeMeal,
-                                        style: MyTextStyle.montserratSemiBold(
-                                            size: 13,
-                                            color: ColorRes.battleshipGrey),
-                                      ),
-                                      const SizedBox(
-                                        height: 3,
-                                      ),
-                                      Text(
-                                        data?.dosage ?? '',
-                                        style: MyTextStyle.montserratRegular(
-                                            size: 13,
-                                            color: ColorRes.battleshipGrey),
+                                      const SizedBox(height: 6),
+                                      Wrap(
+                                        spacing: 6,
+                                        runSpacing: 6,
+                                        children: [
+                                          _chip(
+                                            data?.mealTime == 0
+                                                ? S.current.afterMeal
+                                                : S.current.beforeMeal,
+                                            Icons.restaurant_rounded,
+                                          ),
+                                          if ((data?.dosage ?? '').isNotEmpty)
+                                            _chip(data?.dosage ?? '',
+                                                Icons.schedule_rounded),
+                                        ],
                                       ),
                                     ],
                                   ),
                                 ),
-                                Row(
-                                  children: [
-                                    Text(
-                                      '${data?.quantity ?? 0}',
-                                      style: MyTextStyle.montserratBold(
-                                          size: 24,
-                                          color: ColorRes.charcoalGrey),
-                                    ),
-                                  ],
+                                const SizedBox(width: 8),
+                                Container(
+                                  constraints:
+                                      const BoxConstraints(minWidth: 44),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10, vertical: 8),
+                                  decoration: BoxDecoration(
+                                    color: ColorRes.primarySoft,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    '${data?.quantity ?? 0}',
+                                    style: MyTextStyle.montserratExtraBold(
+                                        size: 18, color: ColorRes.primary),
+                                  ),
                                 ),
                               ],
                             ),
-                            Visibility(
-                              visible:
-                                  (data?.notes == null || data!.notes!.isEmpty)
-                                      ? false
-                                      : true,
-                              child: Container(
-                                margin: const EdgeInsets.only(top: 8),
-                                child: Text(
-                                  data?.notes == null
-                                      ? ''
-                                      : '${S.current.notes} :- ${data?.notes}',
-                                  style: MyTextStyle.montserratRegular(
-                                      size: 13, color: ColorRes.tuftsBlue),
+                            if (hasNotes)
+                              Container(
+                                width: double.infinity,
+                                margin: const EdgeInsets.only(top: 12),
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: ColorRes.background,
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
-                              ),
-                            )
+                                child: Text(
+                                  '${S.current.notes} : ${data.notes}',
+                                  style: MyTextStyle.montserratMedium(
+                                      size: 12.5,
+                                      color: ColorRes.textSecondary),
+                                ),
+                              )
                           ],
                         ),
                       );
                     },
                   ),
-                  Visibility(
-                    visible: (controller.medicalPrescription?.notes == null ||
-                            controller.medicalPrescription!.notes!.isEmpty)
-                        ? false
-                        : true,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(15),
-                          child: Text(
-                            S.current.notes,
-                            style: MyTextStyle.montserratSemiBold(
-                                size: 15, color: ColorRes.charcoalGrey),
-                          ),
-                        ),
-                        Container(
-                          color: ColorRes.snowDrift,
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(10),
-                          child: Text(
+                  if (!(controller.medicalPrescription?.notes == null ||
+                      controller.medicalPrescription!.notes!.isEmpty))
+                    Container(
+                      width: double.infinity,
+                      margin: SectionStyle.margin,
+                      padding: const EdgeInsets.all(16),
+                      decoration: SectionStyle.decoration,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(S.current.notes, style: SectionStyle.title),
+                          const SizedBox(height: 8),
+                          Text(
                             controller.medicalPrescription?.notes ?? '',
                             style: MyTextStyle.montserratMedium(
-                              color: ColorRes.nobel,
+                              size: 14,
+                              color: ColorRes.textSecondary,
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  )
                 ],
               ),
             ),
           ),
           GetBuilder(
               init: controller,
-              builder: (context) {
-                return InkWell(
-                  onTap: controller.createPdf,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 15, horizontal: 10),
-                    decoration: const BoxDecoration(
-                        gradient: MyTextStyle.linearTopGradient),
-                    alignment: Alignment.center,
-                    child: SafeArea(
-                      top: false,
-                      child: Text(
-                        S.current.downloadPrescription,
-                        style: MyTextStyle.montserratSemiBold(
-                            size: 17, color: ColorRes.white),
-                      ),
-                    ),
+              builder: (_) {
+                return SafeBottomArea(
+                  color: ColorRes.white,
+                  showShadow: true,
+                  child: AppPrimaryButton(
+                    title: S.current.downloadPrescription,
+                    icon: Icons.download_rounded,
+                    onTap: controller.createPdf,
                   ),
                 );
               })
+        ],
+      ),
+    );
+  }
+
+  Widget _chip(String text, IconData icon) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: ColorRes.background,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: ColorRes.textMuted),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              text,
+              style: MyTextStyle.montserratSemiBold(
+                  size: 11.5, color: ColorRes.textSecondary),
+            ),
+          ),
         ],
       ),
     );

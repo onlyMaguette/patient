@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/screen/languages_screen/languages_screen_controller.dart';
 import 'package:patient_flutter/screen/my_app/my_app_controller.dart';
 import 'package:patient_flutter/screen/splash_screen/splash_screen.dart';
-import 'package:patient_flutter/utils/font_res.dart';
+import 'package:patient_flutter/utils/app_theme.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
@@ -24,17 +25,21 @@ class MyApp extends StatelessWidget {
       locale: Locale(LanguagesScreenController.selectedLanguage),
       supportedLocales: S.delegate.supportedLocales,
       builder: (context, child) {
-        return ScrollConfiguration(
-          behavior: MyScrollBehavior(),
-          child: child!,
+        // Bornes de mise à l'échelle du texte : l'accessibilité est respectée
+        // sans que les écrans ne deviennent illisibles ou ne débordent.
+        final mq = MediaQuery.of(context);
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: AppTheme.darkIcons,
+          child: MediaQuery(
+            data: mq.copyWith(textScaler: mq.textScaler.clamp(minScaleFactor: 0.9, maxScaleFactor: 1.25)),
+            child: ScrollConfiguration(
+              behavior: MyScrollBehavior(),
+              child: child!,
+            ),
+          ),
         );
       },
-      theme: ThemeData(
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        primarySwatch: Colors.blue,
-        fontFamily: FontRes.regular,
-      ),
+      theme: AppTheme.light,
       home: const SplashScreen(),
     );
   }

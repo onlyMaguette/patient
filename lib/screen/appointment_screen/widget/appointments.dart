@@ -21,14 +21,15 @@ class Appointments extends StatelessWidget {
               ? CustomUi.loaderWidget()
               : controller.appointmentData == null ||
                       controller.appointmentData!.isEmpty
-                  ? CustomUi.noData(title: S.current.noAppointmentsAvailable)
+                  ? CustomUi.noData(title: S.current.noAppointmentsAvailable, icon: Icons.event_available_rounded)
                   : ListView.builder(
                       itemCount: controller.appointmentData?.length ?? 0,
-                      padding: EdgeInsets.zero,
+                      padding: const EdgeInsets.only(top: 4, bottom: 16),
                       itemBuilder: (context, index) {
                         AppointmentData? data =
                             controller.appointmentData?[index];
-                        return InkWell(
+                        return GestureDetector(
+                          behavior: HitTestBehavior.opaque,
                           onTap: () => controller.onAppointmentCardTap(data),
                           child: AppointmentCard(appointmentData: data),
                         );

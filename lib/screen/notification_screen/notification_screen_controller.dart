@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app_badger/flutter_app_badger.dart';
+import 'package:app_badge_plus/app_badge_plus.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/model/notification/notification.dart';
 import 'package:patient_flutter/services/api_service.dart';
@@ -46,7 +46,7 @@ class NotificationScreenController extends GetxController {
 
   @override
   void onClose() {
-    FlutterAppBadger.removeBadge();
+    AppBadgePlus.updateBadge(0);
     super.onClose();
   }
 }

@@ -24,27 +24,31 @@ class DropDownMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 20,
-      ),
+      height: 52,
+      padding: const EdgeInsetsDirectional.only(start: 16, end: 10),
       decoration: BoxDecoration(
-          color: ColorRes.whiteSmoke,
-          borderRadius: BorderRadius.circular(radius)),
+          color: ColorRes.aquaHaze,
+          borderRadius: BorderRadius.circular(radius < 14 ? 14 : radius)),
       child: DropdownButton<String>(
         value: initialValue,
         isExpanded: true,
-        alignment: Alignment.center,
+        alignment: AlignmentDirectional.centerStart,
+        borderRadius: BorderRadius.circular(16),
+        dropdownColor: ColorRes.white,
         onChanged: onChange,
-        iconEnabledColor: iconColor,
-        iconSize: 30,
+        icon: Icon(Icons.keyboard_arrow_down_rounded,
+            color: iconColor == ColorRes.charcoalGrey
+                ? ColorRes.textMuted
+                : iconColor,
+            size: 26),
         items: items
             .map<DropdownMenuItem<String>>((String value) =>
                 DropdownMenuItem<String>(
                   value: value,
                   child: Text(
                     value,
-                    style:
-                        MyTextStyle.montserratBold(size: 15, color: textColor),
+                    style: MyTextStyle.montserratSemiBold(
+                        size: 14.5, color: textColor),
                   ),
                 ))
             .toList(),

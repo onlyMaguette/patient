@@ -5,8 +5,8 @@ import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/appointment/fetch_appointment.dart';
 import 'package:patient_flutter/screen/image_preview_screen/image_preview_screen.dart';
-import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/const_res.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 
 class AttachmentCard extends StatelessWidget {
   final List<Documents>? doc;
@@ -15,54 +15,52 @@ class AttachmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(15),
-          child: Text(
-            S.current.attachments,
-            style:
-                const TextStyle(color: ColorRes.battleshipGrey, fontSize: 15),
+    return Container(
+      width: double.infinity,
+      margin: SectionStyle.margin,
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      decoration: SectionStyle.decoration,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(S.current.attachments, style: SectionStyle.title),
           ),
-        ),
-        Container(
-          height: 105,
-          margin: const EdgeInsets.symmetric(horizontal: 10),
-          child: ListView.builder(
-              itemCount: doc?.length ?? 0,
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) {
-                return InkWell(
-                  onTap: () {
-                    Get.to(
-                      ImagePreviewScreen(imageUrl: '${doc?[index].image}'),
-                    );
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 2),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 92,
+            child: ListView.separated(
+                itemCount: doc?.length ?? 0,
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                separatorBuilder: (_, __) => const SizedBox(width: 10),
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                    onTap: () {
+                      Get.to(
+                        ImagePreviewScreen(imageUrl: '${doc?[index].image}'),
+                      );
+                    },
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(16),
                       child: CachedNetworkImage(
                         imageUrl: '${ConstRes.itemBaseURL}${doc?[index].image}',
-                        height: 100,
-                        width: 100,
+                        height: 92,
+                        width: 92,
                         fit: BoxFit.cover,
                         errorWidget: (context, error, stackTrace) {
                           return CustomUi.userPlaceHolder(
-                            height: 100,
+                            height: 92,
                           );
                         },
                       ),
                     ),
-                  ),
-                );
-              }),
-        ),
-        const SizedBox(
-          height: 15,
-        ),
-      ],
+                  );
+                }),
+          ),
+        ],
+      ),
     );
   }
 }

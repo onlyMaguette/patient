@@ -36,66 +36,69 @@ class PatientTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          color: ColorRes.white,
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(
-                height: 10,
-              ),
-              Text(title, style: titleTextStyle),
-              const SizedBox(
-                height: 10,
-              ),
-            ],
-          ),
-        ),
-        Container(
-          height: textFieldHeight,
-          decoration: BoxDecoration(
-              color: errorColor,
-              border:
-                  Border.all(color: isValid ? Colors.red : Colors.transparent),
-              borderRadius: BorderRadius.circular(10)),
-          margin: const EdgeInsets.only(left: 15, right: 15, bottom: 10),
-          alignment: Alignment.center,
-          child: TextField(
-            controller: controller,
-            focusNode: focusNode,
-            expands: isExpand,
-            minLines: isExpand ? null : 1,
-            maxLines: isExpand ? null : 1,
-            textAlignVertical:
-                isExpand ? TextAlignVertical.top : TextAlignVertical.center,
-            keyboardType: textInputType,
-            textInputAction: TextInputAction.next,
-            decoration: InputDecoration(
-              isDense: true,
-              contentPadding: EdgeInsets.symmetric(
-                  horizontal: 10, vertical: isExpand ? 10 : 0),
-              counterText: "",
-              border: InputBorder.none,
-              hintText: hintTitle,
-              hintStyle: const TextStyle(
-                fontFamily: FontRes.medium,
-                color: ColorRes.silverChalice,
+    // Erreur : soit [isValid] (bordure rouge), soit une couleur d'erreur différente du fond neutre.
+    final bool hasError = isValid || errorColor != ColorRes.whiteSmoke;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 2),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 2, bottom: 8),
+            child: Text(
+              title,
+              style: titleTextStyle.copyWith(
+                fontFamily: FontRes.semiBold,
+                fontSize: 14,
+                color: hasError ? ColorRes.danger : ColorRes.textPrimary,
               ),
             ),
-            style: TextStyle(
-                fontFamily: textFieldFontFamily,
-                color: textFieldColor,
-                fontSize: 15),
-            cursorHeight: 15,
-            cursorColor: ColorRes.charcoalGrey,
-            textCapitalization: TextCapitalization.sentences,
           ),
-        ),
-      ],
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            height: textFieldHeight < 52 && !isExpand ? 52 : textFieldHeight,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: hasError ? ColorRes.dangerSoft.withValues(alpha: 0.6) : ColorRes.aquaHaze,
+              border: Border.all(color: hasError ? ColorRes.danger.withValues(alpha: 0.6) : Colors.transparent),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            alignment: Alignment.center,
+            child: TextField(
+              controller: controller,
+              focusNode: focusNode,
+              expands: isExpand,
+              minLines: isExpand ? null : 1,
+              maxLines: isExpand ? null : 1,
+              textAlignVertical: isExpand ? TextAlignVertical.top : TextAlignVertical.center,
+              keyboardType: textInputType,
+              textInputAction: TextInputAction.next,
+              decoration: InputDecoration(
+                isDense: true,
+                filled: false,
+                contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: isExpand ? 14 : 0),
+                counterText: "",
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                hintText: hintTitle,
+                hintStyle: const TextStyle(
+                  fontFamily: FontRes.regular,
+                  fontSize: 14.5,
+                  color: ColorRes.textMuted,
+                ),
+              ),
+              style: TextStyle(
+                  fontFamily: textFieldFontFamily,
+                  color: textFieldColor == ColorRes.charcoalGrey ? ColorRes.textPrimary : textFieldColor,
+                  height: isExpand ? 1.45 : null,
+                  fontSize: 15),
+              cursorColor: ColorRes.primary,
+              textCapitalization: TextCapitalization.sentences,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

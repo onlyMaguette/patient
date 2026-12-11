@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter_app_badger/flutter_app_badger.dart';
+import 'package:app_badge_plus/app_badge_plus.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/screen/appointment_chat_screen/appointment_chat_screen_controller.dart';
@@ -18,7 +18,7 @@ class MyAppController extends GetxController {
   void onInit() {
     log('onInit');
     saveTokenUpdate();
-    FlutterAppBadger.removeBadge();
+    AppBadgePlus.updateBadge(0);
     super.onInit();
   }
 

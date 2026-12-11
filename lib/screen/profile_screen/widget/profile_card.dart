@@ -1,37 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/common/list_tiles.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/my_text_style.dart';
 
+/// Ligne du menu profil (icône + libellé + chevron), à placer dans un [ListTilesGroup].
 class ProfileCard extends StatelessWidget {
   final String title;
-  final Color cardColor;
+  final IconData? icon;
   final Color textColor;
   final VoidCallback onTap;
 
   const ProfileCard(
       {Key? key,
       required this.title,
-      this.cardColor = ColorRes.whiteSmoke,
-      this.textColor = ColorRes.davyGrey,
+      this.icon,
+      this.textColor = ColorRes.charcoalGrey,
       required this.onTap})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return ListTiles(
       onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.only(top: 3),
-        padding: const EdgeInsets.all(15),
-        alignment: Directionality.of(context) == TextDirection.rtl
-            ? Alignment.centerRight
-            : Alignment.centerLeft,
-        color: cardColor,
-        child: Text(
-          title,
-          style: MyTextStyle.montserratRegular(size: 15, color: textColor),
-        ),
-      ),
+      title: title,
+      leading: icon,
+      textColor: textColor,
+      iconColor: textColor == ColorRes.charcoalGrey ? ColorRes.tuftsBlue : textColor,
     );
   }
 }

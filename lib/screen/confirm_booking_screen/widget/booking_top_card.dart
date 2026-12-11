@@ -19,17 +19,14 @@ class BookingTopCard extends StatelessWidget {
       children: [
         Text(
           title,
-          style: const TextStyle(fontSize: 15, color: ColorRes.battleshipGrey),
+          style: const TextStyle(fontSize: 12.5, fontFamily: FontRes.medium, color: ColorRes.textMuted),
         ),
         const SizedBox(
-          height: 5,
+          height: 4,
         ),
         Text(
           value,
-          style: const TextStyle(
-              fontSize: 16,
-              color: ColorRes.tuftsBlue,
-              fontFamily: FontRes.semiBold),
+          style: const TextStyle(fontSize: 14.5, color: ColorRes.ink, fontFamily: FontRes.bold),
         ),
       ],
     );

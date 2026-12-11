@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/common/custom_ui.dart';
+import 'package:patient_flutter/utils/color_res.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/common/dashboard_top_bar_title.dart';
 import 'package:patient_flutter/generated/l10n.dart';
@@ -11,16 +13,19 @@ class MessageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(MessageScreenController());
-    return Column(
+    return Container(
+      color: ColorRes.background,
+      child: Column(
       children: [
         DashboardTopBarTitle(title: S.current.messages),
-        const SizedBox(height: 3),
         GetBuilder(
           init: controller,
           builder: (c) => Expanded(
-            child: ListView.builder(
+            child: controller.userList.isEmpty
+                ? CustomUi.noData(icon: Icons.forum_rounded)
+                : ListView.builder(
               itemCount: controller.userList.length,
-              padding: EdgeInsets.zero,
+              padding: const EdgeInsets.fromLTRB(0, 4, 0, 16),
               itemBuilder: (context, index) {
                 return MessageCard(
                   conversation: controller.userList[index],
@@ -32,6 +37,7 @@ class MessageScreen extends StatelessWidget {
           ),
         )
       ],
+    ),
     );
   }
 }

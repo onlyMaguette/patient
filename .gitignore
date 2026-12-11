@@ -43,3 +43,18 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Dossiers de build et caches (ne jamais les versionner : ils font des centaines de Mo)
+**/build/
+android/.gradle/
+android/.kotlin/
+android/app/.cxx/
+android/local.properties
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/ephemeral/
+
+# FVM
+.fvm/

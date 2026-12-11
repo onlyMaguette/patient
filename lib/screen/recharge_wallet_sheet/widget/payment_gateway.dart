@@ -205,19 +205,21 @@ class _PaystackCheckoutPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: ColorRes.white,
       appBar: AppBar(
-        backgroundColor: ColorRes.whiteSmoke,
+        backgroundColor: ColorRes.white,
+        surfaceTintColor: ColorRes.white,
         elevation: 0,
+        scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.close, color: ColorRes.charcoalGrey),
+          icon: const Icon(Icons.close_rounded, color: ColorRes.ink),
           onPressed: () => Get.back(result: false),
         ),
         title: Text(
           'Paystack',
-          style: MyTextStyle.montserratBold(
-              size: 17, color: ColorRes.charcoalGrey),
+          style: MyTextStyle.montserratBold(size: 17, color: ColorRes.ink),
         ),
       ),
       body: SafeArea(
+        top: false,
         child: InAppWebView(
           initialUrlRequest: URLRequest(url: WebUri(authorizationUrl)),
           initialSettings: InAppWebViewSettings(

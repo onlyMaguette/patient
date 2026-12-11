@@ -11,7 +11,7 @@ import 'package:patient_flutter/screen/specialists_screen/specialists_screen.dar
 import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 
-const bottomSheetStyle = TextStyle(fontSize: 12);
+const bottomSheetStyle = TextStyle(fontSize: 12, fontFamily: 'semiBold');
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({Key? key}) : super(key: key);
@@ -23,71 +23,59 @@ class DashboardScreen extends StatelessWidget {
       init: controller,
       builder: (context) {
         return Scaffold(
-          backgroundColor: ColorRes.white,
+          backgroundColor: ColorRes.background,
           bottomNavigationBar: _buildBottomBar(controller),
-          body: controller.currentIndex == 0
-              ? const HomeScreen()
-              : controller.currentIndex == 1
-                  ? const SpecialistsScreen()
-                  : controller.currentIndex == 2
-                      ? const AppointmentScreen()
-                      : controller.currentIndex == 3
-                          ? const MessageScreen()
-                          : const ProfileScreen(),
+          body: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 260),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            child: KeyedSubtree(
+              key: ValueKey(controller.currentIndex),
+              child: controller.currentIndex == 0
+                  ? const HomeScreen()
+                  : controller.currentIndex == 1
+                      ? const SpecialistsScreen()
+                      : controller.currentIndex == 2
+                          ? const AppointmentScreen()
+                          : controller.currentIndex == 3
+                              ? const MessageScreen()
+                              : const ProfileScreen(),
+            ),
+          ),
         );
       },
     );
   }
 
+  Color _iconColor(DashboardScreenController controller, int index) =>
+      controller.currentIndex == index ? ColorRes.primary : ColorRes.textMuted;
+
   Widget _buildBottomBar(DashboardScreenController controller) {
     return CustomAnimatedBottomBar(
-      containerHeight: 60,
+      containerHeight: 56,
       selectedIndex: controller.currentIndex,
       showElevation: true,
-      curve: Curves.easeIn,
+      curve: Curves.easeOutCubic,
       onItemSelected: controller.onItemSelected,
       items: [
         BottomNavyBarItem(
-          image: Icon(
-            Icons.home,
-            color:
-                controller.currentIndex == 0 ? ColorRes.white : ColorRes.grey,
-          ),
+          image: Icon(Icons.home_rounded, size: 25, color: _iconColor(controller, 0)),
           title: Text(S.current.home, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
-          image: Icon(
-            Icons.medical_services_rounded,
-            color:
-                controller.currentIndex == 1 ? ColorRes.white : ColorRes.grey,
-          ),
+          image: Icon(Icons.medical_services_rounded, size: 23, color: _iconColor(controller, 1)),
           title: Text(S.current.specialists, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
-          image: Icon(
-            Icons.playlist_add_check,
-            size: 30,
-            color:
-                controller.currentIndex == 2 ? ColorRes.white : ColorRes.grey,
-          ),
+          image: Icon(Icons.event_available_rounded, size: 24, color: _iconColor(controller, 2)),
           title: Text(S.current.appointments, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
-          image: Image.asset(
-            AssetRes.icQuote,
-            width: 20,
-            color:
-                controller.currentIndex == 3 ? ColorRes.white : ColorRes.grey,
-          ),
+          image: Image.asset(AssetRes.icQuote, width: 20, color: _iconColor(controller, 3)),
           title: Text(S.current.messages, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
-          image: Icon(
-            Icons.person,
-            size: 28,
-            color:
-                controller.currentIndex == 4 ? ColorRes.white : ColorRes.grey,
-          ),
+          image: Icon(Icons.person_rounded, size: 25, color: _iconColor(controller, 4)),
           title: Text(S.current.profile, style: bottomSheetStyle),
         ),
       ],

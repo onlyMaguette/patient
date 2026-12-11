@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:patient_flutter/screen/image_preview_screen/image_preview_screen.dart';
 import 'package:patient_flutter/utils/const_res.dart';
-import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/font_res.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class ChatImageCard extends StatelessWidget {
   final String? imageUrl;
@@ -29,7 +29,7 @@ class ChatImageCard extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: imageCardColor,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(20),
       ),
       margin: margin,
       child: Column(
@@ -45,11 +45,11 @@ class ChatImageCard extends StatelessWidget {
                 maxHeight: Get.width / 1.6,
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(16),
                 child: CachedNetworkImage(
                   imageUrl: '${ConstRes.itemBaseURL}$imageUrl',
                   fit: BoxFit.cover,
-                  errorWidget: (context, url, error) {
+                  errorWidget: (context, error, stackTrace) {
                     return Container();
                   },
                 ),
@@ -66,8 +66,10 @@ class ChatImageCard extends StatelessWidget {
               ),
               child: Text(
                 msg ?? '',
-                style: MyTextStyle.montserratRegular(
-                    size: 14, color: imageTextColor),
+                style: TextStyle(
+                    fontFamily: FontRes.regular,
+                    fontSize: 14,
+                    color: imageTextColor),
               ),
             ),
           )

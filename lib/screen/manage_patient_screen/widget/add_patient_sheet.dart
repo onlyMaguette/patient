@@ -2,15 +2,16 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:patient_flutter/common/close_button_custom.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
+import 'package:patient_flutter/common/safe_area_res.dart';
 import 'package:patient_flutter/common/drop_down_menu.dart';
 import 'package:patient_flutter/common/patient_text_filed.dart';
-import 'package:patient_flutter/common/text_button_custom.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/screen/manage_patient_screen/manage_patient_screen_controller.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 
 class AddPatientSheet extends StatelessWidget {
   final ManagePatientScreenController controller;
@@ -26,99 +27,97 @@ class AddPatientSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-          color: ColorRes.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(25))),
-      padding: const EdgeInsets.only(left: 15, right: 15, top: 25, bottom: 10),
-      margin: EdgeInsets.only(top: AppBar().preferredSize.height * 2),
+    return SheetSafeArea(
+      padding: const EdgeInsets.only(top: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  screenType == 0
-                      ? S.current.addPatient
-                      : S.current.editPatient,
-                  style: MyTextStyle.montserratExtraBold(
-                      size: 20, color: ColorRes.charcoalGrey),
-                ),
-              ),
-              const CloseButtonCustom(),
-            ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: AppSheetHeader(
+              title: screenType == 0
+                  ? S.current.addPatient
+                  : S.current.editPatient,
+            ),
           ),
-          const SizedBox(
-            height: 10,
-          ),
-          Expanded(
+          Flexible(
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  InkWell(
-                    onTap: controller.pickImage,
-                    child: SizedBox(
-                      height: 120,
-                      width: 120,
-                      child: DottedBorder(
-                        borderType: BorderType.RRect,
-                        radius: const Radius.circular(30),
-                        strokeWidth: 2,
-                        dashPattern: const [5, 3],
-                        color: ColorRes.nobel,
-                        child: ClipRRect(
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(30),
-                          ),
-                          child: Stack(
-                            children: [
-                              GetBuilder(
-                                init: controller,
-                                builder: (context) {
-                                  return controller.imageFile != null
-                                      ? Image.file(
-                                          controller.imageFile!,
-                                          width: double.infinity,
-                                          height: double.infinity,
-                                          fit: BoxFit.cover,
-                                        )
-                                      : controller.networkImage != null
-                                          ? CachedNetworkImage(
-                                              imageUrl:
-                                                  '${ConstRes.itemBaseURL}${controller.networkImage}',
-                                              width: double.infinity,
-                                              height: double.infinity,
-                                              fit: BoxFit.cover,
-                                              errorWidget:
-                                                  (context, url, error) {
-                                                return Container();
-                                              },
-                                            )
-                                          : Container(
-                                              width: 140,
-                                              height: 140,
-                                              color: ColorRes.softPeach,
-                                            );
-                                },
-                              ),
-                              const Center(
-                                child: Icon(
-                                  Icons.add_circle,
-                                  color: ColorRes.nobel,
-                                  size: 35,
+                  Center(
+                    child: GestureDetector(
+                      onTap: controller.pickImage,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          DottedBorder(
+                            borderType: BorderType.RRect,
+                            radius: const Radius.circular(30),
+                            strokeWidth: 1.6,
+                            dashPattern: const [6, 4],
+                            color: ColorRes.primary.withValues(alpha: 0.5),
+                            padding: const EdgeInsets.all(4),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(26),
+                              child: SizedBox(
+                                height: 108,
+                                width: 108,
+                                child: GetBuilder(
+                                  init: controller,
+                                  builder: (_) {
+                                    return controller.imageFile != null
+                                        ? Image.file(
+                                            controller.imageFile!,
+                                            fit: BoxFit.cover,
+                                          )
+                                        : controller.networkImage != null
+                                            ? CachedNetworkImage(
+                                                imageUrl:
+                                                    '${ConstRes.itemBaseURL}${controller.networkImage}',
+                                                fit: BoxFit.cover,
+                                                errorWidget:
+                                                    (context, url, error) {
+                                                  return Container(
+                                                      color: ColorRes
+                                                          .primarySoft);
+                                                },
+                                              )
+                                            : Container(
+                                                color: ColorRes.primarySoft,
+                                                child: const Icon(
+                                                  Icons.person_rounded,
+                                                  color: ColorRes.primaryLight,
+                                                  size: 54,
+                                                ),
+                                              );
+                                  },
                                 ),
                               ),
-                            ],
+                            ),
                           ),
-                        ),
+                          Positioned(
+                            right: -4,
+                            bottom: -4,
+                            child: Container(
+                              height: 36,
+                              width: 36,
+                              decoration: BoxDecoration(
+                                gradient: StyleRes.linearGradient,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                    color: ColorRes.white, width: 3),
+                              ),
+                              child: const Icon(Icons.camera_alt_rounded,
+                                  color: ColorRes.white, size: 16),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  const SizedBox(
-                    height: 20,
-                  ),
+                  const SizedBox(height: 8),
                   GetBuilder(
                       init: controller,
                       builder: (context) {
@@ -168,13 +167,11 @@ class AddPatientSheet extends StatelessWidget {
               ),
             ),
           ),
-          SafeArea(
-            top: false,
-            child: TextButtonCustom(
-              onPressed: onContinueTap,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: AppPrimaryButton(
+              onTap: onContinueTap,
               title: screenType == 0 ? S.current.continueText : S.current.edit,
-              titleColor: ColorRes.white,
-              backgroundColor: ColorRes.darkSkyBlue,
             ),
           ),
         ],
@@ -184,18 +181,18 @@ class AddPatientSheet extends StatelessWidget {
 
   Widget _genderTab() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      margin: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      margin: const EdgeInsets.only(top: 12, bottom: 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            S.current.gender,
-            style: MyTextStyle.montserratRegular(
-                size: 15, color: ColorRes.darkJungleGreen),
-          ),
-          const SizedBox(
-            height: 10,
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 2, bottom: 8),
+            child: Text(
+              S.current.gender,
+              style: MyTextStyle.montserratSemiBold(
+                  size: 14, color: ColorRes.textPrimary),
+            ),
           ),
           GetBuilder(
             init: controller,

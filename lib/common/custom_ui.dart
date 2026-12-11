@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/common/brand.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:patient_flutter/generated/l10n.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
+import 'package:patient_flutter/utils/font_res.dart';
 import 'package:patient_flutter/utils/update_res.dart';
 
 class CustomUi {
@@ -15,22 +16,29 @@ class CustomUi {
     required IconData iconData,
   }) {
     if (!Get.isSnackbarOpen) {
+      final Color accent = positive ? ColorRes.mediumGreen : ColorRes.bittersweet;
       Get.rawSnackbar(
+        icon: Container(
+          margin: const EdgeInsets.only(left: 6),
+          height: 32,
+          width: 32,
+          decoration: BoxDecoration(color: accent.withValues(alpha: 0.22), shape: BoxShape.circle),
+          child: Icon(iconData, color: accent, size: 18),
+        ),
+        shouldIconPulse: false,
         messageText: Text(
           message ?? '',
-          style: MyTextStyle.montserratMedium(
-              color: positive ? ColorRes.white : ColorRes.lightRed, size: 14),
+          style: const TextStyle(color: ColorRes.white, fontFamily: FontRes.medium, fontSize: 14, height: 1.35),
         ),
         snackPosition: SnackPosition.BOTTOM,
-        borderRadius: 10,
-        margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        icon: Icon(
-          iconData,
-          color: positive ? ColorRes.white : ColorRes.lightRed,
-          size: 24,
-        ),
-        backgroundColor: positive ? ColorRes.havelockBlue : ColorRes.pinkLace,
-        forwardAnimationCurve: Curves.fastLinearToSlowEaseIn,
+        borderRadius: 16,
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        backgroundColor: ColorRes.ink,
+        boxShadows: [BoxShadow(color: ColorRes.ink.withValues(alpha: 0.25), blurRadius: 20, offset: const Offset(0, 8))],
+        forwardAnimationCurve: Curves.easeOutCubic,
+        reverseAnimationCurve: Curves.easeInCubic,
+        animationDuration: const Duration(milliseconds: 350),
       );
     }
   }
@@ -46,34 +54,35 @@ class CustomUi {
       context: Get.context!,
       // barrierDismissible: false,
       builder: (context) {
-        return const Center(
-          child: CircularProgressIndicator(
-            color: ColorRes.havelockBlue,
-          ),
-        );
+        return const _LoaderCard();
       },
     );
   }
 
   static Widget loaderWidget() {
     return const Center(
-      child: CircularProgressIndicator(color: ColorRes.havelockBlue),
+      child: SizedBox(
+        height: 34,
+        width: 34,
+        child: CircularProgressIndicator(color: ColorRes.primary, strokeWidth: 3, strokeCap: StrokeCap.round),
+      ),
     );
   }
 
-  static Widget userPlaceHolder({int gender = 0, double height = 100}) {
+  /// Avatar neutre (sans photo générique) : monogramme si un nom est connu,
+  /// sinon pictogramme sur fond teinté.
+  static Widget userPlaceHolder({int gender = 0, double height = 100, String? name}) {
+    if (name != null && name.trim().isNotEmpty) {
+      return AppAvatar(name: name, size: height, radius: height * 0.3);
+    }
     return Container(
       height: height,
       width: height,
-      padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: ColorRes.grey.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(10),
+        gradient: Brand.tint(ColorRes.primary),
+        borderRadius: BorderRadius.circular(height * 0.3),
       ),
-      child: Image.asset(
-        gender == 0 ? AssetRes.female : AssetRes.male,
-        color: ColorRes.grey,
-      ),
+      child: Icon(Icons.person_rounded, size: height * 0.5, color: ColorRes.white.withValues(alpha: 0.9)),
     );
   }
 
@@ -86,26 +95,25 @@ class CustomUi {
       itemBuilder: (context, index) {
         return Icon(
           Icons.star_rate_rounded,
-          color: ColorRes.mangoOrange,
+          color: ColorRes.warning,
           size: ratingSize,
         );
       },
     );
   }
 
-  static Widget doctorPlaceHolder(
-      {int? gender = 0, double height = 100, double radius = 10}) {
+  static Widget doctorPlaceHolder({int? gender = 0, double height = 100, double radius = 10, String? name}) {
+    if (name != null && name.trim().isNotEmpty) {
+      return AppAvatar(name: name, size: height, radius: radius);
+    }
     return Container(
       height: height,
       width: height,
       decoration: BoxDecoration(
-        color: ColorRes.grey.withValues(alpha: 0.5),
+        gradient: Brand.tint(ColorRes.primary),
         borderRadius: BorderRadius.circular(radius),
       ),
-      child: Image.asset(
-        gender == 0 ? AssetRes.dFemale : AssetRes.dMale,
-        color: ColorRes.grey,
-      ),
+      child: Icon(Icons.medical_services_rounded, size: height * 0.42, color: ColorRes.white.withValues(alpha: 0.9)),
     );
   }
 
@@ -128,12 +136,27 @@ class CustomUi {
     return outputDate;
   }
 
-  static Widget noData({String? title}) {
+  static Widget noData({String? title, IconData icon = Icons.inbox_rounded, double size = 150}) {
+    return AppEmptyState(message: title ?? S.current.noData, icon: icon, illustrationSize: size);
+  }
+}
+
+class _LoaderCard extends StatelessWidget {
+  const _LoaderCard();
+
+  @override
+  Widget build(BuildContext context) {
     return Center(
-      child: Text(
-        title ?? S.current.noData,
-        style: MyTextStyle.montserratMedium(
-            color: ColorRes.battleshipGrey, size: 16),
+      child: Container(
+        height: 84,
+        width: 84,
+        decoration: BoxDecoration(
+          color: ColorRes.white,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [BoxShadow(color: ColorRes.ink.withValues(alpha: 0.12), blurRadius: 30, offset: const Offset(0, 10))],
+        ),
+        padding: const EdgeInsets.all(26),
+        child: const CircularProgressIndicator(color: ColorRes.primary, strokeWidth: 3, strokeCap: StrokeCap.round),
       ),
     );
   }

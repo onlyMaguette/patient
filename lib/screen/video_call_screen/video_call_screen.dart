@@ -103,6 +103,7 @@ class VideoCallScreen extends StatelessWidget {
                         ),
                 ),
                 SafeArea(
+                  bottom: false,
                   child: Column(
                     children: [
                       TopBarNameCard(controller: controller),
@@ -115,13 +116,13 @@ class VideoCallScreen extends StatelessWidget {
                             horizontal: 15,
                           ),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(14),
                           ),
                           child: controller.isJoined
 
                               /// I am enter the meeting ///
                               ? ClipRRect(
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: BorderRadius.circular(14),
                                   child: controller.isVideo
                                       ? AgoraVideoView(
                                           controller: VideoViewController(
@@ -185,15 +186,15 @@ class BlurTextCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(30),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-        decoration: BoxDecoration(color: ColorRes.grey.withValues(alpha: 0.5)),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+        decoration: BoxDecoration(color: ColorRes.ink.withValues(alpha: 0.55)),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
           child: Text(
             name,
-            style: MyTextStyle.montserratLight(color: ColorRes.white, size: 12),
+            style: MyTextStyle.montserratMedium(color: ColorRes.white, size: 13),
           ),
         ),
       ),

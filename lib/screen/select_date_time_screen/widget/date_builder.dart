@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 import 'package:intl/intl.dart';
 import 'package:patient_flutter/screen/select_date_time_screen/select_date_time_screen_controller.dart';
 import 'package:patient_flutter/utils/color_res.dart';
@@ -23,50 +24,40 @@ class DateBuilder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    final bool selected = containerColor == ColorRes.havelockBlue;
+    final bool disabled = containerColor == ColorRes.whiteSmoke;
+    final Color fg = disabled ? ColorRes.textMuted : (selected ? ColorRes.white : ColorRes.ink);
+    return GestureDetector(
       onTap: onTap,
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      child: Card(
-        margin: const EdgeInsets.symmetric(horizontal: 1, vertical: 3),
-        elevation: elevation,
-        shadowColor: ColorRes.black.withValues(alpha: 0.50),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        child: Container(
-          decoration: BoxDecoration(
-              color: containerColor, borderRadius: BorderRadius.circular(10)),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const Row(),
-              Text(
-                DateFormat(ee, 'en').format(day).toUpperCase(),
-                style: TextStyle(
-                  fontSize: 10,
-                  letterSpacing: 0.5,
-                  fontFamily: FontRes.medium,
-                  color: containerColor == ColorRes.whiteSmoke
-                      ? ColorRes.nobel
-                      : containerColor == ColorRes.havelockBlue
-                          ? ColorRes.white
-                          : ColorRes.charcoalGrey,
-                ),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        margin: const EdgeInsets.symmetric(horizontal: 3, vertical: 4),
+        decoration: BoxDecoration(
+          gradient: selected ? StyleRes.linearGradient : null,
+          color: selected ? null : (disabled ? ColorRes.aquaHaze : ColorRes.white),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: selected || disabled ? Colors.transparent : ColorRes.border),
+          boxShadow: selected && elevation > 0 ? StyleRes.primaryShadow : null,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Row(),
+            Text(
+              DateFormat(ee, 'en').format(day).toUpperCase(),
+              style: TextStyle(
+                fontSize: 10,
+                letterSpacing: 0.5,
+                fontFamily: FontRes.semiBold,
+                color: selected ? ColorRes.white.withValues(alpha: 0.85) : (disabled ? ColorRes.textMuted : ColorRes.textSecondary),
               ),
-              Text(
-                day.day.toString(),
-                style: TextStyle(
-                  fontSize: 21,
-                  fontFamily: FontRes.semiBold,
-                  color: containerColor == ColorRes.whiteSmoke
-                      ? ColorRes.nobel
-                      : containerColor == ColorRes.havelockBlue
-                          ? ColorRes.white
-                          : ColorRes.charcoalGrey,
-                ),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              day.day.toString(),
+              style: TextStyle(fontSize: 19, fontFamily: FontRes.bold, color: fg),
+            ),
+          ],
         ),
       ),
     );

@@ -1,8 +1,13 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:patient_flutter/common/brand.dart';
+import 'package:patient_flutter/utils/app_theme.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/font_res.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 
+/// En-tête standard des écrans secondaires.
+/// Gère la zone de sécurité haute (barre d'état, encoche, caméra).
 class TopBarArea extends StatelessWidget {
   final String title;
   final Function()? onQrCodeTap;
@@ -17,76 +22,78 @@ class TopBarArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: ColorRes.whiteSmoke,
-      padding: const EdgeInsets.symmetric(vertical: 15),
-      child: SafeArea(
-        bottom: false,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Align(
-              alignment: Directionality.of(context) == TextDirection.rtl
-                  ? Alignment.centerRight
-                  : Alignment.centerLeft,
-              child: InkWell(
-                onTap: () {
-                  Get.back();
-                },
-                child: Container(
-                  margin: EdgeInsets.only(
-                      right: Directionality.of(context) == TextDirection.rtl
-                          ? 10
-                          : 0,
-                      left: Directionality.of(context) == TextDirection.rtl
-                          ? 0
-                          : 10),
-                  child: const Icon(
-                    Icons.arrow_back_rounded,
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppTheme.lightIcons,
+      child: BrandBackdrop(
+        pulse: false,
+        patternOpacity: 0.8,
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(26)),
+        child: SafeArea(
+          bottom: false,
+          child: SizedBox(
+            height: 66,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: Row(
+                children: [
+                  _HeaderButton(
+                    icon: rtl ? Icons.arrow_forward_ios_rounded : Icons.arrow_back_ios_new_rounded,
+                    onTap: () => Get.back(),
+                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   ),
-                ),
-              ),
-            ),
-            Text(
-              title,
-              style: MyTextStyle.montserratBold(
-                size: 17,
-                color: ColorRes.charcoalGrey,
-              ),
-            ),
-            Visibility(
-              visible: isQrCodeVisible,
-              child: Align(
-                alignment: Directionality.of(context) == TextDirection.rtl
-                    ? Alignment.centerLeft
-                    : Alignment.centerRight,
-                child: InkWell(
-                  onTap: onQrCodeTap,
-                  child: Container(
-                    height: 36,
-                    width: 36,
-                    margin: EdgeInsets.only(
-                        right: Directionality.of(context) == TextDirection.rtl
-                            ? 0
-                            : 10,
-                        left: Directionality.of(context) == TextDirection.rtl
-                            ? 0
-                            : 10),
-                    decoration: BoxDecoration(
-                        color: ColorRes.silver.withValues(alpha: 0.21),
-                        shape: BoxShape.circle),
-                    child: const Icon(
-                      Icons.qr_code_2,
-                      color: ColorRes.charcoalGrey,
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: Text(
+                        title,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            color: ColorRes.white, fontFamily: FontRes.bold, fontSize: 17.5, letterSpacing: -0.1),
+                      ),
                     ),
                   ),
-                ),
+                  isQrCodeVisible
+                      ? _HeaderButton(icon: Icons.qr_code_2_rounded, onTap: onQrCodeTap, highlighted: true)
+                      : const SizedBox(width: 44),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );
+  }
+}
+
+class _HeaderButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback? onTap;
+  final String? tooltip;
+  final bool highlighted;
+
+  const _HeaderButton({required this.icon, required this.onTap, this.tooltip, this.highlighted = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final child = Material(
+      color: highlighted ? ColorRes.white : ColorRes.white.withValues(alpha: 0.12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: ColorRes.white.withValues(alpha: 0.16)),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Icon(icon, size: highlighted ? 22 : 18, color: highlighted ? ColorRes.primary : ColorRes.white),
+        ),
+      ),
+    );
+    return tooltip == null ? child : Tooltip(message: tooltip!, child: child);
   }
 }

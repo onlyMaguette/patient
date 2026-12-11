@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/utils/color_res.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/common/top_bar_area.dart';
@@ -16,6 +17,7 @@ class SavedDoctorScreen extends StatelessWidget {
     final controller = Get.put(SavedDoctorScreenController());
 
     return Scaffold(
+      backgroundColor: ColorRes.background,
       body: Column(
         children: [
           TopBarArea(title: S.current.savedDoctors),
@@ -27,9 +29,9 @@ class SavedDoctorScreen extends StatelessWidget {
                     ? const AppointmentShimmer()
                     : controller.favDoctor == null ||
                             controller.favDoctor!.isEmpty
-                        ? CustomUi.noData()
+                        ? CustomUi.noData(icon: Icons.bookmark_rounded)
                         : ListView.builder(
-                            padding: EdgeInsets.zero,
+                            padding: EdgeInsets.only(top: 16, bottom: MediaQuery.paddingOf(Get.context!).bottom + 16),
                             itemCount: controller.favDoctor?.length ?? 0,
                             itemBuilder: (context, index) {
                               Doctor? doc = controller.favDoctor?[index];

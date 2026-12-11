@@ -1,11 +1,10 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:patient_flutter/common/custom_ui.dart';
+import 'package:patient_flutter/common/brand.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/doctor/fetch_doctor.dart';
 import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
 class DoctorProfileCard extends StatelessWidget {
@@ -28,33 +27,19 @@ class DoctorProfileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: cardColor
-          ? const EdgeInsets.symmetric(horizontal: 10, vertical: 5)
-          : EdgeInsets.zero,
-      decoration: cardColor
-          ? BoxDecoration(
-              color: ColorRes.whiteSmoke,
-              borderRadius: BorderRadius.circular(10))
-          : const BoxDecoration(),
-      padding: const EdgeInsets.all(10),
+          ? const EdgeInsets.symmetric(horizontal: 16, vertical: 6)
+          : const EdgeInsets.fromLTRB(20, 16, 20, 4),
+      decoration: BoxDecoration(
+          color: cardColor ? ColorRes.background : ColorRes.white,
+          border: Border.all(color: ColorRes.border),
+          boxShadow: cardColor ? null : StyleRes.cardShadow,
+          borderRadius: BorderRadius.circular(20)),
+      padding: const EdgeInsets.all(12),
       child: Column(
         children: [
           Row(
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: CachedNetworkImage(
-                  imageUrl: '${ConstRes.itemBaseURL}${doctor?.image}',
-                  height: imageHeight,
-                  width: imageHeight,
-                  fit: BoxFit.cover,
-                  errorWidget: (context, error, stackTrace) {
-                    return CustomUi.doctorPlaceHolder(
-                      height: imageHeight,
-                      gender: doctor?.gender ?? 0,
-                    );
-                  },
-                ),
-              ),
+              AppAvatar(name: doctor?.name, image: doctor?.image, size: imageHeight, radius: imageHeight * 0.3),
               const SizedBox(
                 width: 10,
               ),
@@ -64,9 +49,9 @@ class DoctorProfileCard extends StatelessWidget {
                   children: [
                     Text(
                       doctor?.name ?? S.current.unKnown,
-                      style: MyTextStyle.montserratExtraBold(
-                              size: nameSize, color: ColorRes.black)
+                      style: MyTextStyle.montserratExtraBold(size: nameSize, color: ColorRes.ink)
                           .copyWith(overflow: TextOverflow.ellipsis),
+                      maxLines: 1,
                     ),
                     SizedBox(
                       height: (nameSize - 11),
@@ -76,8 +61,9 @@ class DoctorProfileCard extends StatelessWidget {
                       children: [
                         Image.asset(
                           AssetRes.stethoscope,
-                          width: (nameSize),
-                          height: (nameSize),
+                          width: (nameSize - 3),
+                          height: (nameSize - 3),
+                          color: ColorRes.primary,
                         ),
                         const SizedBox(
                           width: 5,
@@ -85,9 +71,7 @@ class DoctorProfileCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             doctor?.designation ?? '',
-                            style: MyTextStyle.montserratRegular(
-                                size: (nameSize - 6),
-                                color: ColorRes.havelockBlue),
+                            style: MyTextStyle.montserratSemiBold(size: (nameSize - 6), color: ColorRes.primary),
                           ),
                         ),
                       ],
@@ -97,21 +81,14 @@ class DoctorProfileCard extends StatelessWidget {
                     ),
                     Text(
                       doctor?.degrees ?? '',
-                      style: MyTextStyle.montserratRegular(
-                          size: (nameSize - 7), color: ColorRes.battleshipGrey),
+                      style: MyTextStyle.montserratRegular(size: (nameSize - 7), color: ColorRes.textSecondary),
                     ),
                   ],
                 ),
               )
             ],
           ),
-          Visibility(
-            visible: isDividerVisible,
-            child: const Divider(
-              thickness: 0.5,
-              color: ColorRes.lightGrey,
-            ),
-          )
+          const SizedBox()
         ],
       ),
     );

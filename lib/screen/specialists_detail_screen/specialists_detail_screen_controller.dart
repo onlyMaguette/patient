@@ -8,11 +8,7 @@ import 'package:patient_flutter/screen/specialists_detail_screen/widget/category
 import 'package:patient_flutter/services/api_service.dart';
 
 class SpecialistsDetailScreenController extends GetxController {
-  List<String> sortByList = [
-    S.current.feesLow,
-    S.current.feesHigh,
-    S.current.rating
-  ];
+  List<String> sortByList = [S.current.feesLow, S.current.feesHigh, S.current.rating];
   List<String> genderList = [S.current.female, S.current.male, S.current.both];
   int? selectedSortBy;
   int? selectedGender;
@@ -65,6 +61,7 @@ class SpecialistsDetailScreenController extends GetxController {
   void onFilterTap({required SpecialistsDetailScreenController controller}) {
     Get.bottomSheet(
       CategoryFilterList(controller: controller),
+      isScrollControlled: true,
     ).then(
       (value) {
         doctorData = [];
@@ -76,8 +73,7 @@ class SpecialistsDetailScreenController extends GetxController {
   void fetchScrollData() {
     scrollController.addListener(
       () {
-        if (scrollController.offset ==
-            scrollController.position.maxScrollExtent) {
+        if (scrollController.offset == scrollController.position.maxScrollExtent) {
           if (!isLoading) {
             searchApiCall();
           }

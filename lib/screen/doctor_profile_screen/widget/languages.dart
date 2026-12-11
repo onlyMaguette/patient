@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/doctor/fetch_doctor.dart';
 import 'package:patient_flutter/utils/color_res.dart';
@@ -12,44 +13,37 @@ class Languages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorRes.snowDrift,
+      decoration: SectionStyle.decoration,
+      margin: SectionStyle.margin,
       width: double.infinity,
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(
-            height: 5,
-          ),
-          Text(
-            S.current.languages,
-            style: const TextStyle(
-                fontSize: 14,
-                fontFamily: FontRes.semiBold,
-                color: ColorRes.charcoalGrey,
-                letterSpacing: 1),
-          ),
-          const SizedBox(
-            height: 10,
-          ),
+          Text(S.current.languages, style: SectionStyle.title),
+          const SizedBox(height: 12),
           Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: List.generate(
               doctorData?.languagesSpoken?.split(',').length ?? 0,
               (index) {
                 return Container(
-                  margin: const EdgeInsets.all(3),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 25, vertical: 9),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
-                    color: ColorRes.softPeach,
+                    color: ColorRes.primarySoft,
                     borderRadius: BorderRadius.circular(30),
                   ),
-                  child: Text(
-                    doctorData?.languagesSpoken?.split(',')[index].toString() ??
-                        '',
-                    style: const TextStyle(
-                        color: ColorRes.tuftsBlue,
-                        fontFamily: FontRes.semiBold),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.translate_rounded, size: 14, color: ColorRes.primary),
+                      const SizedBox(width: 6),
+                      Text(
+                        doctorData?.languagesSpoken?.split(',')[index].toString().trim() ?? '',
+                        style: const TextStyle(color: ColorRes.primaryDark, fontSize: 13, fontFamily: FontRes.semiBold),
+                      ),
+                    ],
                   ),
                 );
               },

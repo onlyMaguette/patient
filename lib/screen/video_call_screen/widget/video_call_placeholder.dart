@@ -21,7 +21,7 @@ class LocalPlaceHolder extends StatelessWidget {
       fit: BoxFit.cover,
       errorBuilder: (context, error, stackTrace) {
         return Container(
-          color: ColorRes.grey,
+          color: ColorRes.primaryDark,
           alignment: Alignment.center,
           child: Text(
             name,

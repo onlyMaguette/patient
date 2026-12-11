@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
-import 'package:patient_flutter/common/close_button_custom.dart';
-import 'package:patient_flutter/common/text_button_custom.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
+import 'package:patient_flutter/common/safe_area_res.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/screen/appointment_detail_screen/appointment_detail_screen_controller.dart';
 import 'package:patient_flutter/utils/color_res.dart';
@@ -23,119 +23,84 @@ class RatingSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      children: [
-        Container(
-          padding:
-              const EdgeInsets.only(top: 30, left: 15, right: 15, bottom: 10),
-          margin: EdgeInsets.only(top: AppBar().preferredSize.height * 2),
-          decoration: const BoxDecoration(
-            color: ColorRes.white,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(25),
+    return SheetSafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppSheetHeader(
+              title: S.current.addRatings,
+              subtitle: S.current.shareYourExperienceEtc,
             ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          S.current.addRatings,
-                          style: MyTextStyle.montserratExtraBold(
-                              size: 20, color: ColorRes.charcoalGrey),
-                        ),
-                        Text(
-                          S.current.shareYourExperienceEtc,
-                          style: MyTextStyle.montserratLight(
-                              size: 16, color: ColorRes.davyGrey),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const CloseButtonCustom()
-                ],
-              ),
-              RatingBar.builder(
+            Center(
+              child: RatingBar.builder(
                 initialRating: 0,
                 minRating: 1,
                 direction: Axis.horizontal,
                 itemCount: 5,
-                itemSize: 30,
-                unratedColor: ColorRes.silverChalice,
+                itemSize: 40,
+                unratedColor: ColorRes.border,
                 glowColor: Colors.transparent,
-                itemPadding: const EdgeInsets.only(
-                    left: 1, top: 50, right: 1, bottom: 15),
+                itemPadding: const EdgeInsets.symmetric(horizontal: 4),
                 itemBuilder: (context, _) => const Icon(
-                  Icons.star,
+                  Icons.star_rounded,
                   color: ColorRes.mangoOrange,
                 ),
                 onRatingUpdate: onRatingTap,
               ),
-              Container(
-                margin: const EdgeInsets.only(
-                    left: 10, right: 10, top: 10, bottom: 20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Container(
-                      height: 120,
-                      decoration: BoxDecoration(
-                          color: ColorRes.snowDrift,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: TextField(
-                        controller: controller.ratingController,
-                        expands: true,
-                        minLines: null,
-                        maxLines: null,
-                        maxLength: 200,
-                        onChanged: controller.onRatingChange,
-                        decoration: const InputDecoration(
-                            border: InputBorder.none,
-                            contentPadding: EdgeInsets.all(15),
-                            isDense: true,
-                            counterText: ''),
-                        style: MyTextStyle.montserratMedium(
-                            size: 15, color: ColorRes.battleshipGrey),
-                        cursorColor: ColorRes.battleshipGrey,
-                        cursorHeight: 15,
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    GetBuilder(
-                      init: controller,
-                      builder: (context) {
-                        return Text(
-                          '${controller.ratingController.text.length}/$ratingLength',
-                          style: MyTextStyle.montserratRegular(
-                              size: 17, color: ColorRes.davyGrey),
-                        );
-                      },
-                    )
-                  ],
-                ),
+            ),
+            const SizedBox(height: 22),
+            Container(
+              height: 130,
+              decoration: BoxDecoration(
+                  color: ColorRes.background,
+                  border: Border.all(color: ColorRes.border),
+                  borderRadius: BorderRadius.circular(16)),
+              child: TextField(
+                controller: controller.ratingController,
+                expands: true,
+                minLines: null,
+                maxLines: null,
+                maxLength: 200,
+                onChanged: controller.onRatingChange,
+                textAlignVertical: TextAlignVertical.top,
+                decoration: const InputDecoration(
+                    filled: false,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    contentPadding: EdgeInsets.all(15),
+                    isDense: true,
+                    counterText: ''),
+                style: MyTextStyle.montserratMedium(
+                    size: 14.5, color: ColorRes.textPrimary),
+                cursorColor: ColorRes.primary,
               ),
-              const SizedBox(
-                height: 30,
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerRight,
+              child: GetBuilder(
+                init: controller,
+                builder: (_) {
+                  return Text(
+                    '${controller.ratingController.text.length}/$ratingLength',
+                    style: MyTextStyle.montserratMedium(
+                        size: 12.5, color: ColorRes.textMuted),
+                  );
+                },
               ),
-              SafeArea(
-                top: false,
-                child: TextButtonCustom(
-                    onPressed: onRatingSubmit,
-                    title: S.current.submit,
-                    titleColor: ColorRes.white,
-                    backgroundColor: ColorRes.darkSkyBlue),
-              )
-            ],
-          ),
+            ),
+            const SizedBox(height: 20),
+            AppPrimaryButton(
+              title: S.current.submit,
+              onTap: onRatingSubmit,
+            ),
+            const SizedBox(height: 4),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

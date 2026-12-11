@@ -1,13 +1,13 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
+import 'package:patient_flutter/common/safe_area_res.dart';
+import 'package:patient_flutter/utils/font_res.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/common/splash_top_bar.dart';
-import 'package:patient_flutter/common/text_button_custom.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/screen/login_screen/login_screen.dart';
 import 'package:patient_flutter/screen/registration_screen/registration_screen.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/my_text_style.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});
@@ -15,48 +15,77 @@ class AuthScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: ColorRes.white,
       body: Column(
         children: [
           const SplashTopBar(),
-          const Spacer(),
-          Text(
-              S
-                  .of(context)
-                  .appointmentOnlineDiagnosticBookingManagementMultivendorApp,
-              style: MyTextStyle.montserratBold(
-                  color: ColorRes.charcoalGrey, size: 16),
-              textAlign: TextAlign.center),
-          const Spacer(),
-          Text(
-            S.current.findDoctorsBookAppointmentEtc,
-            style: const TextStyle(color: ColorRes.charcoalGrey),
-            textAlign: TextAlign.center,
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 28, 24, 12),
+              child: FadeSlideIn(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      S.of(context).appointmentOnlineDiagnosticBookingManagementMultivendorApp,
+                      style: const TextStyle(
+                          color: ColorRes.ink,
+                          fontSize: 21,
+                          height: 1.3,
+                          fontFamily: FontRes.extraBold,
+                          letterSpacing: -0.3),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      S.current.findDoctorsBookAppointmentEtc,
+                      style: const TextStyle(color: ColorRes.textSecondary, fontSize: 14.5, height: 1.5),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          const Spacer(),
-          TextButtonCustom(
-            onPressed: () => Get.to(() => const RegistrationScreen()),
-            title: S.of(context).register,
-            titleColor: ColorRes.darkSkyBlue,
-            backgroundColor: ColorRes.darkSkyBlue.withValues(alpha: 0.20),
-          ),
-          const Spacer(),
-          RichText(
-            text: TextSpan(
-              text: S.of(context).alreadyHaveAnAccount,
-              style: MyTextStyle.montserratLight(color: ColorRes.charcoalGrey),
+          SafeBottomArea(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                TextSpan(
-                    text: S.of(context).logIn,
-                    style: MyTextStyle.montserratSemiBold(
-                        color: ColorRes.charcoalGrey),
-                    recognizer: TapGestureRecognizer()
-                      ..onTap = () {
-                        Get.to(() => const LoginScreen());
-                      }),
+                AppPrimaryButton(
+                  title: S.of(context).register,
+                  icon: Icons.person_add_alt_1_rounded,
+                  onTap: () => Get.to(() => const RegistrationScreen()),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 56,
+                  width: double.infinity,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      Get.to(() => const LoginScreen());
+                    },
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text.rich(
+                        TextSpan(
+                          text: '${S.of(context).alreadyHaveAnAccount.trim()} ',
+                          style: const TextStyle(
+                              color: ColorRes.textSecondary, fontFamily: FontRes.medium, fontSize: 14),
+                          children: [
+                            TextSpan(
+                              text: S.of(context).logIn,
+                              style:
+                                  const TextStyle(color: ColorRes.primary, fontFamily: FontRes.bold, fontSize: 14.5),
+                            ),
+                          ],
+                        ),
+                        maxLines: 1,
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
-          const Spacer(),
         ],
       ),
     );

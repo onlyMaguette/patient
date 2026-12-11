@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/doctor/fetch_doctor.dart';
@@ -19,22 +20,13 @@ class DetailPage extends StatelessWidget {
     return Column(
       children: [
         AboutDr(doctorData: controller.doctorData),
-        const SizedBox(
-          height: 10,
-        ),
         Languages(doctorData: controller.doctorData),
-        const SizedBox(
-          height: 10,
-        ),
         Expertise(
           title: S.current.services,
           showMore: controller.isServiceShowMore,
           onTap: controller.onServicesShowMoreTap,
           services: controller.doctorData?.services,
           noData: S.current.noServiceAvailable,
-        ),
-        const SizedBox(
-          height: 10,
         ),
         Expertise(
           title: S.current.expertise,
@@ -43,13 +35,7 @@ class DetailPage extends StatelessWidget {
           services: controller.doctorData?.expertise,
           noData: S.current.noExpertiseAvailable,
         ),
-        const SizedBox(
-          height: 10,
-        ),
         ServiceLocation(controller: controller),
-        const SizedBox(
-          height: 10,
-        ),
       ],
     );
   }
@@ -63,28 +49,18 @@ class AboutDr extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorRes.snowDrift,
+      decoration: SectionStyle.decoration,
+      margin: SectionStyle.margin,
       width: double.infinity,
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(
-            height: 5,
-          ),
-          Text(
-            S.current.aboutDr,
-            style: MyTextStyle.montserratSemiBold(
-                    size: 13, color: ColorRes.charcoalGrey)
-                .copyWith(letterSpacing: 0.5),
-          ),
-          const SizedBox(
-            height: 10,
-          ),
+          Text(S.current.aboutDr, style: SectionStyle.title),
+          const SizedBox(height: 10),
           Text(
             doctorData?.aboutYouself ?? '',
-            style: MyTextStyle.montserratRegular(
-                color: ColorRes.battleshipGrey, size: 15),
+            style: MyTextStyle.montserratRegular(color: ColorRes.textSecondary, size: 14.5).copyWith(height: 1.55),
           ),
         ],
       ),
@@ -111,51 +87,24 @@ class Expertise extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorRes.snowDrift,
+      decoration: SectionStyle.decoration,
+      margin: SectionStyle.margin,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(
-            height: 5,
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-            child: Text(
-              title,
-              style: MyTextStyle.montserratSemiBold(
-                      size: 14, color: ColorRes.charcoalGrey)
-                  .copyWith(letterSpacing: 1),
-            ),
-          ),
-          const SizedBox(
-            height: 10,
-          ),
+          Text(title, style: SectionStyle.title),
+          const SizedBox(height: 10),
           _textCard(noData),
-          const SizedBox(
-            height: 10,
-          ),
           Visibility(
             visible: (services?.length ?? 0) > 4 ? true : false,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: InkWell(
-                onTap: onTap,
-                child: Text(
-                  !showMore
-                      ? S.current.less
-                      : "+${(services?.length ?? 0) - 4} ${S.current.more}",
-                  style: const TextStyle(
-                      fontFamily: FontRes.semiBold,
-                      fontSize: 15,
-                      color: ColorRes.havelockBlue),
-                ),
+            child: TextButton(
+              onPressed: onTap,
+              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
+              child: Text(
+                !showMore ? S.current.less : "+${(services?.length ?? 0) - 4} ${S.current.more}",
+                style: const TextStyle(fontFamily: FontRes.bold, fontSize: 14, color: ColorRes.primary),
               ),
-            ),
-          ),
-          Visibility(
-            visible: (services?.length ?? 0) > 4 ? true : false,
-            child: const SizedBox(
-              height: 10,
             ),
           ),
         ],
@@ -165,25 +114,32 @@ class Expertise extends StatelessWidget {
 
   Widget _textCard(String noData) {
     return services == null || services!.isEmpty
-        ? CustomUi.noData(title: noData)
+        ? Padding(padding: const EdgeInsets.only(bottom: 8), child: CustomUi.noData(title: noData, size: 90))
         : ListView.builder(
             primary: false,
             shrinkWrap: true,
             physics: const ClampingScrollPhysics(),
             padding: EdgeInsets.zero,
-            itemCount:
-                showMore && (services?.length ?? 0) > 4 ? 4 : services?.length,
+            itemCount: showMore && (services?.length ?? 0) > 4 ? 4 : services?.length,
             itemBuilder: (context, index) {
               Services? service = services?[index];
-              return Container(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-                decoration: BoxDecoration(
-                  color:
-                      index % 2 == 0 ? ColorRes.whiteSmoke : ColorRes.snowDrift,
-                ),
-                child: Text(
-                  service?.title ?? '',
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(top: 1),
+                      child: Icon(Icons.check_circle_rounded, size: 18, color: ColorRes.success),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        service?.title ?? '',
+                        style: const TextStyle(fontSize: 14, height: 1.4, color: ColorRes.textPrimary),
+                      ),
+                    ),
+                  ],
                 ),
               );
             },

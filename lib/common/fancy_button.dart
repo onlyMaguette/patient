@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:patient_flutter/utils/color_res.dart';
-import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/style_res.dart';
+import 'package:flutter/material.dart';
 
 class FancyButton extends StatefulWidget {
   final VoidCallback onGalleryTap;
@@ -26,7 +26,7 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
   // late Animation<Color?> _buttonColor;
   // late Animation<double> _animateIcon;
   late Animation<double> _translateButton;
-  final Curve _curve = Curves.linear;
+  final Curve _curve = Curves.easeOutBack;
   final double _fabHeight = 38.0;
   bool isOpened = false;
 
@@ -34,7 +34,7 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
   initState() {
     isOpened = widget.isOpen;
     setState(() {});
-    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 500))
+    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 380))
       ..addListener(() {
         setState(() {});
       });
@@ -77,25 +77,22 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
 
   Widget inbox({required IconData icon, required VoidCallback onTap, required double value}) {
     return Transform(
-      transform: Matrix4.translationValues(
-        0.0,
-        _translateButton.value * value,
-        0.0,
-      ),
+      transform: Matrix4.translationValues(0.0, _translateButton.value * value, 0.0),
       child: InkWell(
         onTap: onTap,
         child: Container(
-          height: 37,
-          width: 37,
+          height: 38,
+          width: 38,
           decoration: BoxDecoration(
-            gradient: MyTextStyle.linearTopGradient,
+            gradient: StyleRes.linearGradient,
             shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(color: isOpened ? ColorRes.grey : ColorRes.transparent, blurRadius: 5, spreadRadius: 2),
-            ],
+            boxShadow: isOpened ? StyleRes.primaryShadow : null,
           ),
           margin: EdgeInsets.only(bottom: isOpened ? 10 : 0),
-          child: Icon(icon, color: ColorRes.white),
+          child: Icon(
+            icon,
+            color: ColorRes.white,
+          ),
         ),
       ),
     );
@@ -105,10 +102,10 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
     return InkWell(
       onTap: animate,
       child: Container(
-        height: 40,
-        width: 40,
-        decoration: const BoxDecoration(
-          gradient: MyTextStyle.linearTopGradient,
+        height: 38,
+        width: 38,
+        decoration: BoxDecoration(
+          color: isOpened ? ColorRes.ink : ColorRes.primarySoft,
           shape: BoxShape.circle,
         ),
         child: AnimatedSwitcher(
@@ -123,8 +120,8 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
           },
           child: !isOpened
               ? const Icon(
-                  Icons.attachment_rounded,
-                  color: ColorRes.white,
+                  Icons.add_rounded,
+                  color: ColorRes.primary,
                   key: ValueKey('icon1'),
                 )
               : const Icon(

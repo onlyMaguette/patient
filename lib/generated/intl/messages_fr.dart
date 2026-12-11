@@ -193,7 +193,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "helpAndFAQ": MessageLookupByLibrary.simpleMessage("Aide et FAQ"),
         "holdersName":
             MessageLookupByLibrary.simpleMessage("Nom du propriétaire"),
-        "home": MessageLookupByLibrary.simpleMessage("Maison"),
+        "home": MessageLookupByLibrary.simpleMessage("Accueil"),
         "hour": MessageLookupByLibrary.simpleMessage("Heure"),
         "hours": MessageLookupByLibrary.simpleMessage("Heures"),
         "howAreYouEtc": MessageLookupByLibrary.simpleMessage(
@@ -296,7 +296,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "patient": MessageLookupByLibrary.simpleMessage("Patient"),
         "patientDetail":
             MessageLookupByLibrary.simpleMessage("Détails du patient"),
-        "patients": MessageLookupByLibrary.simpleMessage("Les patients"),
+        "patients": MessageLookupByLibrary.simpleMessage("Patients"),
         "payNow": MessageLookupByLibrary.simpleMessage("Payez maintenant"),
         "payableAmount":
             MessageLookupByLibrary.simpleMessage("Montant payable"),
@@ -363,7 +363,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "rechargeWallet":
             MessageLookupByLibrary.simpleMessage("Recharger le portefeuille"),
         "refund": MessageLookupByLibrary.simpleMessage("Remboursement"),
-        "register": MessageLookupByLibrary.simpleMessage("Registre"),
+        "register": MessageLookupByLibrary.simpleMessage("S'inscrire"),
         "registration": MessageLookupByLibrary.simpleMessage("Inscription"),
         "registrationSuccessfullyDonePleaseLoginToContinue":
             MessageLookupByLibrary.simpleMessage(
@@ -449,7 +449,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "totalAmount": MessageLookupByLibrary.simpleMessage("Montant total"),
         "transactionSuccessful":
             MessageLookupByLibrary.simpleMessage("Transaction réussie"),
-        "type": MessageLookupByLibrary.simpleMessage("Taper"),
+        "type": MessageLookupByLibrary.simpleMessage("Type"),
         "unKnown": MessageLookupByLibrary.simpleMessage("Inconnu"),
         "upcoming": MessageLookupByLibrary.simpleMessage("A venir"),
         "video": MessageLookupByLibrary.simpleMessage("VIDÉO"),
@@ -478,7 +478,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "yourFullname": MessageLookupByLibrary.simpleMessage("Ton nom complet"),
         "yourPhoneNumberHasEtc": MessageLookupByLibrary.simpleMessage(
             "Votre numéro de téléphone a été vérifié"),
-        "yourProblem": MessageLookupByLibrary.simpleMessage("Ton problème"),
+        "yourProblem": MessageLookupByLibrary.simpleMessage("Votre problème"),
         "yourReview": MessageLookupByLibrary.simpleMessage("Votre avis")
       };
 }

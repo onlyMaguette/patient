@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:patient_flutter/common/app_widgets.dart';
 import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/appointment/fetch_appointment.dart';
 import 'package:patient_flutter/screen/medical_prescription_screen/medical_prescription_screen.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
+import 'package:patient_flutter/utils/style_res.dart';
 
 class MedicalPrescriptionCard extends StatelessWidget {
   final AppointmentData? appointmentData;
@@ -16,7 +18,8 @@ class MedicalPrescriptionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String? medicine = appointmentData?.prescription?.medicine;
-    return InkWell(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: () {
         medicine == null || medicine.isEmpty
             ? CustomUi.snackBar(
@@ -26,32 +29,36 @@ class MedicalPrescriptionCard extends StatelessWidget {
                 arguments: [medicine, appointmentData, appointmentData?.user]);
       },
       child: Container(
-        color: ColorRes.snowDrift,
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(15),
+        margin: SectionStyle.margin,
+        padding: const EdgeInsets.all(14),
+        decoration: SectionStyle.decoration,
         child: Row(
           children: [
+            const AppIconBadge(
+                icon: Icons.medical_information_rounded,
+                color: ColorRes.primary),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     S.current.medicalPrescription,
-                    style: MyTextStyle.montserratSemiBold(
-                        size: 15, color: ColorRes.charcoalGrey),
+                    style: SectionStyle.title,
                   ),
+                  const SizedBox(height: 2),
                   Text(
                     S.current.drHasSentYouEtc,
                     style: MyTextStyle.montserratRegular(
-                        size: 12, color: ColorRes.battleshipGrey),
+                        size: 12.5, color: ColorRes.textSecondary),
                   ),
                 ],
               ),
             ),
             const Icon(
-              Icons.arrow_forward_ios_rounded,
-              size: 18,
-              color: ColorRes.tuftsBlue,
+              Icons.chevron_right_rounded,
+              size: 24,
+              color: ColorRes.primary,
             )
           ],
         ),
