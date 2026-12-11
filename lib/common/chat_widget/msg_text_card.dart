@@ -24,13 +24,21 @@ class MsgTextCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: cardColor == ColorRes.havelockBlue ? null : cardColor,
-        gradient: cardColor == ColorRes.havelockBlue ? StyleRes.linearGradient : null,
-        border: cardColor == ColorRes.havelockBlue ? null : Border.all(color: ColorRes.border),
+        gradient:
+            cardColor == ColorRes.havelockBlue ? StyleRes.linearGradient : null,
+        border: cardColor == ColorRes.havelockBlue
+            ? null
+            : Border.all(color: ColorRes.border),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Text(
         msg,
-        style: TextStyle(color: textColor == ColorRes.davyGrey ? ColorRes.textPrimary : textColor, fontSize: 14.5, height: 1.4),
+        style: TextStyle(
+            color: textColor == ColorRes.davyGrey
+                ? ColorRes.textPrimary
+                : textColor,
+            fontSize: 14.5,
+            height: 1.4),
       ),
     );
   }

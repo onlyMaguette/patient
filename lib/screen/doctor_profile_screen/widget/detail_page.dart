@@ -60,7 +60,9 @@ class AboutDr extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             doctorData?.aboutYouself ?? '',
-            style: MyTextStyle.montserratRegular(color: ColorRes.textSecondary, size: 14.5).copyWith(height: 1.55),
+            style: MyTextStyle.montserratRegular(
+                    color: ColorRes.textSecondary, size: 14.5)
+                .copyWith(height: 1.55),
           ),
         ],
       ),
@@ -100,10 +102,16 @@ class Expertise extends StatelessWidget {
             visible: (services?.length ?? 0) > 4 ? true : false,
             child: TextButton(
               onPressed: onTap,
-              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
+              style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 4)),
               child: Text(
-                !showMore ? S.current.less : "+${(services?.length ?? 0) - 4} ${S.current.more}",
-                style: const TextStyle(fontFamily: FontRes.bold, fontSize: 14, color: ColorRes.primary),
+                !showMore
+                    ? S.current.less
+                    : "+${(services?.length ?? 0) - 4} ${S.current.more}",
+                style: const TextStyle(
+                    fontFamily: FontRes.bold,
+                    fontSize: 14,
+                    color: ColorRes.primary),
               ),
             ),
           ),
@@ -114,13 +122,16 @@ class Expertise extends StatelessWidget {
 
   Widget _textCard(String noData) {
     return services == null || services!.isEmpty
-        ? Padding(padding: const EdgeInsets.only(bottom: 8), child: CustomUi.noData(title: noData, size: 90))
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: CustomUi.noData(title: noData, size: 90))
         : ListView.builder(
             primary: false,
             shrinkWrap: true,
             physics: const ClampingScrollPhysics(),
             padding: EdgeInsets.zero,
-            itemCount: showMore && (services?.length ?? 0) > 4 ? 4 : services?.length,
+            itemCount:
+                showMore && (services?.length ?? 0) > 4 ? 4 : services?.length,
             itemBuilder: (context, index) {
               Services? service = services?[index];
               return Padding(
@@ -130,13 +141,17 @@ class Expertise extends StatelessWidget {
                   children: [
                     const Padding(
                       padding: EdgeInsets.only(top: 1),
-                      child: Icon(Icons.check_circle_rounded, size: 18, color: ColorRes.success),
+                      child: Icon(Icons.check_circle_rounded,
+                          size: 18, color: ColorRes.success),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         service?.title ?? '',
-                        style: const TextStyle(fontSize: 14, height: 1.4, color: ColorRes.textPrimary),
+                        style: const TextStyle(
+                            fontSize: 14,
+                            height: 1.4,
+                            color: ColorRes.textPrimary),
                       ),
                     ),
                   ],

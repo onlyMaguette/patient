@@ -18,7 +18,8 @@ class HomeTopArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String firstName = (userData?.fullname ?? S.current.unKnown).trim().split(' ').first;
+    final String firstName =
+        (userData?.fullname ?? S.current.unKnown).trim().split(' ').first;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: AppTheme.lightIcons,
       child: BrandBackdrop(
@@ -32,20 +33,28 @@ class HomeTopArea extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    AppAvatar(name: userData?.fullname, image: userData?.profileImage, size: 46, radius: 15),
+                    AppAvatar(
+                        name: userData?.fullname,
+                        image: userData?.profileImage,
+                        size: 46,
+                        radius: 15),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          AppEyebrow(S.current.hello, color: ColorRes.white.withValues(alpha: 0.65)),
+                          AppEyebrow(S.current.hello,
+                              color: ColorRes.white.withValues(alpha: 0.65)),
                           const SizedBox(height: 3),
                           Text(
                             firstName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                                fontFamily: FontRes.extraBold, fontSize: 21, color: ColorRes.white, letterSpacing: -0.4),
+                                fontFamily: FontRes.extraBold,
+                                fontSize: 21,
+                                color: ColorRes.white,
+                                letterSpacing: -0.4),
                           ),
                         ],
                       ),
@@ -61,7 +70,11 @@ class HomeTopArea extends StatelessWidget {
                 Text(
                   S.current.howAreYouEtc,
                   style: const TextStyle(
-                      fontFamily: FontRes.extraBold, fontSize: 25, height: 1.2, color: ColorRes.white, letterSpacing: -0.6),
+                      fontFamily: FontRes.extraBold,
+                      fontSize: 25,
+                      height: 1.2,
+                      color: ColorRes.white,
+                      letterSpacing: -0.6),
                 ),
                 const SizedBox(height: 18),
                 _SearchField(onTap: () => Get.to(() => const SearchScreen())),
@@ -79,7 +92,8 @@ class _GlassIconButton extends StatelessWidget {
   final VoidCallback onTap;
   final String? tooltip;
 
-  const _GlassIconButton({required this.icon, required this.onTap, this.tooltip});
+  const _GlassIconButton(
+      {required this.icon, required this.onTap, this.tooltip});
 
   @override
   Widget build(BuildContext context) {
@@ -94,7 +108,10 @@ class _GlassIconButton extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(15),
           onTap: onTap,
-          child: SizedBox(width: 46, height: 46, child: Icon(icon, color: ColorRes.white, size: 23)),
+          child: SizedBox(
+              width: 46,
+              height: 46,
+              child: Icon(icon, color: ColorRes.white, size: 23)),
         ),
       ),
     );
@@ -119,22 +136,29 @@ class _SearchField extends StatelessWidget {
           child: Row(
             children: [
               const SizedBox(width: 16),
-              const Icon(Icons.search_rounded, color: ColorRes.textMuted, size: 23),
+              const Icon(Icons.search_rounded,
+                  color: ColorRes.textMuted, size: 23),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   S.current.searchForDoctorEtc,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontFamily: FontRes.medium, fontSize: 14.5, color: ColorRes.textMuted),
+                  style: const TextStyle(
+                      fontFamily: FontRes.medium,
+                      fontSize: 14.5,
+                      color: ColorRes.textMuted),
                 ),
               ),
               Container(
                 margin: const EdgeInsets.all(7),
                 height: 42,
                 width: 42,
-                decoration: BoxDecoration(color: ColorRes.midnight, borderRadius: BorderRadius.circular(13)),
-                child: const Icon(Icons.tune_rounded, size: 19, color: ColorRes.white),
+                decoration: BoxDecoration(
+                    color: ColorRes.midnight,
+                    borderRadius: BorderRadius.circular(13)),
+                child: const Icon(Icons.tune_rounded,
+                    size: 19, color: ColorRes.white),
               ),
             ],
           ),

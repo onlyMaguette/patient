@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
@@ -27,23 +28,21 @@ class AppointmentTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: InkWell(
+      child: InkSurface(
         onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.only(
-                topRight: Radius.circular(topRight),
-                bottomRight: Radius.circular(bottomRight),
-                topLeft: Radius.circular(topLeft),
-                bottomLeft: Radius.circular(bottomLeft)),
-          ),
-          alignment: Alignment.center,
-          height: 45,
-          child: Text(
-            title,
-            style: MyTextStyle.montserratRegular(size: 16, color: titleColor),
-          ),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.only(
+              topRight: Radius.circular(topRight),
+              bottomRight: Radius.circular(bottomRight),
+              topLeft: Radius.circular(topLeft),
+              bottomLeft: Radius.circular(bottomLeft)),
+        ),
+        alignment: Alignment.center,
+        height: 45,
+        child: Text(
+          title,
+          style: MyTextStyle.montserratRegular(size: 16, color: titleColor),
         ),
       ),
     );

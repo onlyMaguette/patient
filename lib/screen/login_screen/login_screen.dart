@@ -33,7 +33,10 @@ class LoginScreen extends StatelessWidget {
                           Text(
                             S.of(context).logIn,
                             style: const TextStyle(
-                                fontFamily: FontRes.extraBold, fontSize: 26, color: ColorRes.ink, letterSpacing: -0.4),
+                                fontFamily: FontRes.extraBold,
+                                fontSize: 26,
+                                color: ColorRes.ink,
+                                letterSpacing: -0.4),
                           ),
                           const SizedBox(height: 18),
                           TextWithTextField(
@@ -44,7 +47,8 @@ class LoginScreen extends StatelessWidget {
                               title: S.of(context).password,
                               controller: controller.passwordController,
                               keyboardType: TextInputType.visiblePassword,
-                              onChangedPasswordVisibility: controller.onChangePassword,
+                              onChangedPasswordVisibility:
+                                  controller.onChangePassword,
                               isSuffixVisible: true,
                               obSecure: controller.isPasswordVisible,
                               passwordVisible: controller.isPasswordVisible),
@@ -55,7 +59,9 @@ class LoginScreen extends StatelessWidget {
                               child: Text(
                                 S.of(context).forgetPassword,
                                 style: const TextStyle(
-                                    fontFamily: FontRes.semiBold, fontSize: 14, color: ColorRes.primary),
+                                    fontFamily: FontRes.semiBold,
+                                    fontSize: 14,
+                                    color: ColorRes.primary),
                               ),
                             ),
                           ),

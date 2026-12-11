@@ -69,7 +69,11 @@ class AppointmentCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              AppAvatar(name: doctor?.name, image: doctor?.image, size: 56, radius: 18),
+              AppAvatar(
+                  name: doctor?.name,
+                  image: doctor?.image,
+                  size: 56,
+                  radius: 18),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

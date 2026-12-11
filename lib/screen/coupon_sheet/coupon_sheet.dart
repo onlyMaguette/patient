@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -71,88 +72,84 @@ class _CouponTile extends StatelessWidget {
       child: Material(
         color: ColorRes.white,
         borderRadius: BorderRadius.circular(18),
-        child: InkWell(
+        child: InkSurface(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(18),
-          child: Container(
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: ColorRes.border),
-            ),
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Container(
-                    width: 64,
-                    decoration:
-                        const BoxDecoration(gradient: StyleRes.headerGradient),
-                    child: const Icon(Icons.local_offer_rounded,
-                        color: ColorRes.white, size: 26),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            (coupon?.heading ?? '').toUpperCase(),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: MyTextStyle.montserratBold(
-                                size: 14.5, color: ColorRes.ink),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: ColorRes.border),
+          ),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  width: 64,
+                  decoration:
+                      const BoxDecoration(gradient: StyleRes.headerGradient),
+                  child: const Icon(Icons.local_offer_rounded,
+                      color: ColorRes.white, size: 26),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          (coupon?.heading ?? '').toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: MyTextStyle.montserratBold(
+                              size: 14.5, color: ColorRes.ink),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          '${S.current.max} $dollar${coupon?.maxDiscountAmount.toString() ?? ''}'
+                              .toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: MyTextStyle.montserratSemiBold(
+                              size: 12, color: ColorRes.success),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          coupon?.description ?? '',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: MyTextStyle.montserratRegular(
+                            size: 12.5,
+                            color: ColorRes.textSecondary,
                           ),
-                          const SizedBox(height: 3),
-                          Text(
-                            '${S.current.max} $dollar${coupon?.maxDiscountAmount.toString() ?? ''}'
-                                .toUpperCase(),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: MyTextStyle.montserratSemiBold(
-                                size: 12, color: ColorRes.success),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            coupon?.description ?? '',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: MyTextStyle.montserratRegular(
-                              size: 12.5,
-                              color: ColorRes.textSecondary,
+                        ),
+                        const SizedBox(height: 10),
+                        DottedBorder(
+                          color: ColorRes.primary,
+                          radius: const Radius.circular(10),
+                          strokeWidth: 1.4,
+                          dashPattern: const [5, 3],
+                          borderType: BorderType.RRect,
+                          padding: EdgeInsets.zero,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            decoration: BoxDecoration(
+                                color: ColorRes.primarySoft,
+                                borderRadius: BorderRadius.circular(10)),
+                            child: Text(
+                              (coupon?.coupon ?? '').toUpperCase(),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: MyTextStyle.montserratExtraBold(
+                                      size: 14, color: ColorRes.primary)
+                                  .copyWith(letterSpacing: 1),
                             ),
                           ),
-                          const SizedBox(height: 10),
-                          DottedBorder(
-                            color: ColorRes.primary,
-                            radius: const Radius.circular(10),
-                            strokeWidth: 1.4,
-                            dashPattern: const [5, 3],
-                            borderType: BorderType.RRect,
-                            padding: EdgeInsets.zero,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 6),
-                              decoration: BoxDecoration(
-                                  color: ColorRes.primarySoft,
-                                  borderRadius: BorderRadius.circular(10)),
-                              child: Text(
-                                (coupon?.coupon ?? '').toUpperCase(),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: MyTextStyle.montserratExtraBold(
-                                        size: 14, color: ColorRes.primary)
-                                    .copyWith(letterSpacing: 1),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

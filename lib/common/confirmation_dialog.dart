@@ -43,9 +43,12 @@ class ConfirmationDialog extends StatelessWidget {
             Container(
               height: 60,
               width: 60,
-              decoration: BoxDecoration(color: accent.withValues(alpha: 0.1), shape: BoxShape.circle),
+              decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.1), shape: BoxShape.circle),
               child: Icon(
-                destructive ? Icons.warning_amber_rounded : Icons.help_outline_rounded,
+                destructive
+                    ? Icons.warning_amber_rounded
+                    : Icons.help_outline_rounded,
                 color: accent,
                 size: 28,
               ),
@@ -54,21 +57,30 @@ class ConfirmationDialog extends StatelessWidget {
             Text(
               S.current.doctorIo,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: ColorRes.ink, fontSize: 19, fontFamily: FontRes.extraBold),
+              style: const TextStyle(
+                  color: ColorRes.ink,
+                  fontSize: 19,
+                  fontFamily: FontRes.extraBold),
             ),
             const SizedBox(height: 8),
             Text(
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                  color: ColorRes.textPrimary, fontSize: 15, height: 1.4, fontFamily: FontRes.medium),
+                  color: ColorRes.textPrimary,
+                  fontSize: 15,
+                  height: 1.4,
+                  fontFamily: FontRes.medium),
             ),
             if ((title2 ?? '').isNotEmpty) ...[
               const SizedBox(height: 6),
               Text(
                 title2!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: ColorRes.textSecondary, fontSize: 13.5, height: 1.45),
+                style: const TextStyle(
+                    color: ColorRes.textSecondary,
+                    fontSize: 13.5,
+                    height: 1.45),
               ),
             ],
             const SizedBox(height: 24),
@@ -87,7 +99,8 @@ class ConfirmationDialog extends StatelessWidget {
                       negativeText ?? S.current.cancel,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 14.5, fontFamily: FontRes.semiBold),
+                      style: const TextStyle(
+                          fontSize: 14.5, fontFamily: FontRes.semiBold),
                     ),
                   ),
                 ),
@@ -97,13 +110,15 @@ class ConfirmationDialog extends StatelessWidget {
                     onPressed: onPositiveBtn,
                     style: FilledButton.styleFrom(
                       minimumSize: const Size(0, 50),
-                      backgroundColor: destructive ? ColorRes.danger : ColorRes.primary,
+                      backgroundColor:
+                          destructive ? ColorRes.danger : ColorRes.primary,
                     ),
                     child: Text(
                       positiveText,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 14.5, fontFamily: FontRes.semiBold),
+                      style: const TextStyle(
+                          fontSize: 14.5, fontFamily: FontRes.semiBold),
                     ),
                   ),
                 ),

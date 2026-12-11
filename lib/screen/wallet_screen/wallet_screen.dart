@@ -63,7 +63,10 @@ class WalletScreen extends StatelessWidget {
           return controller.isLoading
               ? CustomUi.loaderWidget()
               : controller.walletData == null || controller.walletData!.isEmpty
-                  ? CustomUi.noData(title: S.current.noDataAvailable, icon: Icons.receipt_long_rounded, size: 120)
+                  ? CustomUi.noData(
+                      title: S.current.noDataAvailable,
+                      icon: Icons.receipt_long_rounded,
+                      size: 120)
                   : ListView.builder(
                       controller: controller.statementController,
                       itemCount: controller.walletData?.length ?? 0,

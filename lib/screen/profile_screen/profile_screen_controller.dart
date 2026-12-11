@@ -26,7 +26,9 @@ class ProfileScreenController extends GetxController {
 
   void onNotificationTap() {
     CustomUi.loader();
-    ApiService.instance.updateUserDetails(isNotification: isNotification ? 0 : 1).then((value) {
+    ApiService.instance
+        .updateUserDetails(isNotification: isNotification ? 0 : 1)
+        .then((value) {
       isNotification = value.data?.isNotification == 1;
       Get.back();
       update([kNotificationUpdate]);
@@ -53,10 +55,14 @@ class ProfileScreenController extends GetxController {
         await prefService.preferences?.clear();
         PrefService.userId = -1;
         PrefService.identity = '';
-        CustomUi.snackBar(iconData: Icons.logout_rounded, message: value.message, positive: true);
+        CustomUi.snackBar(
+            iconData: Icons.logout_rounded,
+            message: value.message,
+            positive: true);
         Get.offAll(() => const SplashScreen());
       } else {
-        CustomUi.snackBar(iconData: Icons.logout_rounded, message: value.message);
+        CustomUi.snackBar(
+            iconData: Icons.logout_rounded, message: value.message);
       }
     });
   }
@@ -74,11 +80,15 @@ class ProfileScreenController extends GetxController {
         PrefService.userId = -1;
         PrefService.identity = '';
         Get.back();
-        CustomUi.snackBar(message: value.message ?? '', iconData: Icons.delete_rounded, positive: true);
+        CustomUi.snackBar(
+            message: value.message ?? '',
+            iconData: Icons.delete_rounded,
+            positive: true);
         Get.offAll(() => const SplashScreen());
       } else {
         Get.back();
-        CustomUi.snackBar(message: value.message ?? '', iconData: Icons.delete_rounded);
+        CustomUi.snackBar(
+            message: value.message ?? '', iconData: Icons.delete_rounded);
       }
     });
   }

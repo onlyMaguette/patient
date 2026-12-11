@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/common/app_widgets.dart';
@@ -59,19 +60,18 @@ class PrescriptionScreen extends StatelessWidget {
                                     color: ColorRes.textMuted,
                                     size: 26),
                                 items: controller.list
-                                    .map<DropdownMenuItem<Patient?>>(
-                                        (Patient? value) =>
-                                            DropdownMenuItem<Patient>(
-                                              value: value,
-                                              child: Text(
-                                                value?.fullname ?? '',
-                                                style: MyTextStyle
-                                                    .montserratSemiBold(
-                                                        size: 14.5,
-                                                        color:
-                                                            ColorRes.ink),
-                                              ),
-                                            ))
+                                    .map<DropdownMenuItem<Patient?>>((Patient?
+                                            value) =>
+                                        DropdownMenuItem<Patient>(
+                                          value: value,
+                                          child: Text(
+                                            value?.fullname ?? '',
+                                            style:
+                                                MyTextStyle.montserratSemiBold(
+                                                    size: 14.5,
+                                                    color: ColorRes.ink),
+                                          ),
+                                        ))
                                     .toList(),
                                 underline: const SizedBox(),
                               ),
@@ -97,8 +97,7 @@ class PrescriptionScreen extends StatelessWidget {
                             child: Material(
                               color: ColorRes.white,
                               borderRadius: BorderRadius.circular(18),
-                              child: InkWell(
-                                borderRadius: BorderRadius.circular(18),
+                              child: InkSurface(
                                 onTap: () {
                                   Get.to(
                                       () => const MedicalPrescriptionScreen(),
@@ -108,66 +107,58 @@ class PrescriptionScreen extends StatelessWidget {
                                         data?.user,
                                       ]);
                                 },
-                                child: Container(
-                                  padding: const EdgeInsets.all(14),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(18),
-                                    border:
-                                        Border.all(color: ColorRes.border),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      const AppIconBadge(
-                                          icon: Icons.medication_rounded),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              data?.user?.fullname ??
-                                                  S.current.unKnown,
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                              style:
-                                                  MyTextStyle.montserratBold(
-                                                      color: ColorRes.ink,
-                                                      size: 14.5),
-                                            ),
-                                            const SizedBox(height: 2),
-                                            Text(
-                                              data?.appointment?.doctor
-                                                      ?.name ??
-                                                  '${S.current.dr} ${S.current.unKnown}',
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                              style: MyTextStyle
-                                                  .montserratSemiBold(
-                                                      size: 12.5,
-                                                      color: ColorRes.primary),
-                                            ),
-                                            const SizedBox(height: 2),
-                                            Text(
-                                              (data?.createdAt ?? createdDate)
-                                                  .dateParse(
-                                                      ddMmmYyyyEeeHhMmA),
-                                              style: MyTextStyle
-                                                  .montserratMedium(
-                                                      size: 12,
-                                                      color:
-                                                          ColorRes.textMuted),
-                                            ),
-                                          ],
-                                        ),
+                                padding: const EdgeInsets.all(14),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(18),
+                                  border: Border.all(color: ColorRes.border),
+                                ),
+                                child: Row(
+                                  children: [
+                                    const AppIconBadge(
+                                        icon: Icons.medication_rounded),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            data?.user?.fullname ??
+                                                S.current.unKnown,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: MyTextStyle.montserratBold(
+                                                color: ColorRes.ink,
+                                                size: 14.5),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            data?.appointment?.doctor?.name ??
+                                                '${S.current.dr} ${S.current.unKnown}',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style:
+                                                MyTextStyle.montserratSemiBold(
+                                                    size: 12.5,
+                                                    color: ColorRes.primary),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            (data?.createdAt ?? createdDate)
+                                                .dateParse(ddMmmYyyyEeeHhMmA),
+                                            style: MyTextStyle.montserratMedium(
+                                                size: 12,
+                                                color: ColorRes.textMuted),
+                                          ),
+                                        ],
                                       ),
-                                      const Icon(
-                                        Icons.chevron_right_rounded,
-                                        color: ColorRes.textMuted,
-                                        size: 24,
-                                      )
-                                    ],
-                                  ),
+                                    ),
+                                    const Icon(
+                                      Icons.chevron_right_rounded,
+                                      color: ColorRes.textMuted,
+                                      size: 24,
+                                    )
+                                  ],
                                 ),
                               ),
                             ),

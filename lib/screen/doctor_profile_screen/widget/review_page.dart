@@ -31,7 +31,8 @@ class ReviewPage extends StatelessWidget {
             children: [
               Text(
                 '${controller.doctorData?.rating.toString().replaceAll('0.0', '0') ?? 0}',
-                style: MyTextStyle.montserratExtraBold(size: 34, color: ColorRes.ink),
+                style: MyTextStyle.montserratExtraBold(
+                    size: 34, color: ColorRes.ink),
               ),
               const SizedBox(
                 height: 5,
@@ -43,7 +44,8 @@ class ReviewPage extends StatelessWidget {
               ),
               Text(
                 '${controller.review?.length ?? 0} ${S.current.ratings}',
-                style: MyTextStyle.montserratMedium(size: 13.5, color: ColorRes.textSecondary),
+                style: MyTextStyle.montserratMedium(
+                    size: 13.5, color: ColorRes.textSecondary),
               ),
             ],
           ),
@@ -64,7 +66,11 @@ class ReviewPage extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AppAvatar(name: review?.user?.fullname, image: review?.user?.profileImage, size: 46, radius: 15),
+                      AppAvatar(
+                          name: review?.user?.fullname,
+                          image: review?.user?.profileImage,
+                          size: 46,
+                          radius: 15),
                       const SizedBox(
                         width: 10,
                       ),
@@ -105,7 +111,8 @@ class ReviewPage extends StatelessWidget {
                             Text(
                               review?.comment ?? '',
                               style: MyTextStyle.montserratRegular(
-                                  size: 13.5, color: ColorRes.textSecondary).copyWith(height: 1.45),
+                                      size: 13.5, color: ColorRes.textSecondary)
+                                  .copyWith(height: 1.45),
                             )
                           ],
                         ),

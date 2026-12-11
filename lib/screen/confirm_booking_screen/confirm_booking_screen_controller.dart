@@ -51,7 +51,8 @@ class ConfirmBookingScreenController extends GetxController {
   void onCouponTap(CouponData? couponData) {
     Get.back();
     selectedCoupon = couponData;
-    double? couponAmount = (serviceAmount * (couponData?.percentage ?? 0)) / 100;
+    double? couponAmount =
+        (serviceAmount * (couponData?.percentage ?? 0)) / 100;
     if (couponAmount > (couponData?.maxDiscountAmount ?? 0)) {
       discountAmount = (couponData?.maxDiscountAmount ?? 0);
     } else {
@@ -114,10 +115,15 @@ class ConfirmBookingScreenController extends GetxController {
           .then((value) {
         Get.back();
         if (value.status == true) {
-          CustomUi.snackBar(iconData: Icons.done_outline, positive: true, message: value.message);
-          Get.offAll(() => const AppointmentBookedScreen(), arguments: value.data);
+          CustomUi.snackBar(
+              iconData: Icons.done_outline,
+              positive: true,
+              message: value.message);
+          Get.offAll(() => const AppointmentBookedScreen(),
+              arguments: value.data);
         } else {
-          CustomUi.snackBar(iconData: Icons.done_outline, message: value.message);
+          CustomUi.snackBar(
+              iconData: Icons.done_outline, message: value.message);
         }
       });
     } else {

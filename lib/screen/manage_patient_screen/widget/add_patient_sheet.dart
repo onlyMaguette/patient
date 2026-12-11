@@ -80,8 +80,8 @@ class AddPatientSheet extends StatelessWidget {
                                                 errorWidget:
                                                     (context, url, error) {
                                                   return Container(
-                                                      color: ColorRes
-                                                          .primarySoft);
+                                                      color:
+                                                          ColorRes.primarySoft);
                                                 },
                                               )
                                             : Container(
@@ -106,8 +106,8 @@ class AddPatientSheet extends StatelessWidget {
                               decoration: BoxDecoration(
                                 gradient: StyleRes.linearGradient,
                                 shape: BoxShape.circle,
-                                border: Border.all(
-                                    color: ColorRes.white, width: 3),
+                                border:
+                                    Border.all(color: ColorRes.white, width: 3),
                               ),
                               child: const Icon(Icons.camera_alt_rounded,
                                   color: ColorRes.white, size: 16),

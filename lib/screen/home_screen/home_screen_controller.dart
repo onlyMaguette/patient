@@ -32,7 +32,9 @@ class HomeScreenController extends GetxController {
 
   void fetchHomePageDataApiCall() async {
     isLoading = true;
-    ApiService.instance.fetchHomePageData(date: DateTime.now().formatDateTime(yyyyMMDd)).then((value) {
+    ApiService.instance
+        .fetchHomePageData(date: DateTime.now().formatDateTime(yyyyMMDd))
+        .then((value) {
       appointments = value.appointments;
       categories = value.categories;
       isLoading = false;

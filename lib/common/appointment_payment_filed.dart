@@ -42,7 +42,10 @@ class AppointmentPaymentFiled extends StatelessWidget {
               Text(
                 title,
                 style: MyTextStyle.montserratMedium(
-                    size: 14.5, color: titleColor == ColorRes.davyGrey ? ColorRes.textSecondary : titleColor),
+                    size: 14.5,
+                    color: titleColor == ColorRes.davyGrey
+                        ? ColorRes.textSecondary
+                        : titleColor),
               ),
               const SizedBox(width: 10),
               const Spacer(),
@@ -51,7 +54,9 @@ class AppointmentPaymentFiled extends StatelessWidget {
                 style: TextStyle(
                     fontFamily: FontRes.bold,
                     fontSize: 16,
-                    color: discountColor == ColorRes.tuftsBlue ? ColorRes.ink : discountColor),
+                    color: discountColor == ColorRes.tuftsBlue
+                        ? ColorRes.ink
+                        : discountColor),
               )
             ],
           ),
@@ -67,7 +72,8 @@ class AppointmentPaymentFiled extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                     color: ColorRes.successSoft,
-                    border: Border.all(color: ColorRes.success.withValues(alpha: 0.3)),
+                    border: Border.all(
+                        color: ColorRes.success.withValues(alpha: 0.3)),
                     borderRadius: BorderRadius.circular(10)),
                 child: Row(
                   children: [

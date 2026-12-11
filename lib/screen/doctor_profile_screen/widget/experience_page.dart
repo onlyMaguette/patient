@@ -37,11 +37,13 @@ class ExperiencePage extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: StyleRes.linearGradient,
-                        border: Border.all(color: ColorRes.primarySoft, width: 2),
+                        border:
+                            Border.all(color: ColorRes.primarySoft, width: 2),
                       ),
                     ),
                     if (index != count - 1)
-                      Expanded(child: Container(width: 2, color: ColorRes.iceberg)),
+                      Expanded(
+                          child: Container(width: 2, color: ColorRes.iceberg)),
                   ],
                 ),
                 const SizedBox(width: 12),
@@ -50,7 +52,9 @@ class ExperiencePage extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: 14),
                     child: Text(
                       experience?.title ?? '',
-                      style: MyTextStyle.montserratMedium(color: ColorRes.textPrimary, size: 14).copyWith(height: 1.4),
+                      style: MyTextStyle.montserratMedium(
+                              color: ColorRes.textPrimary, size: 14)
+                          .copyWith(height: 1.4),
                     ),
                   ),
                 ),

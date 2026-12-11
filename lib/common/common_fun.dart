@@ -57,7 +57,8 @@ class CommonFun {
   //   return convId = id.join('_');
   // }
 
-  static String getConversationId({required int? patient, required int? doctor}) {
+  static String getConversationId(
+      {required int? patient, required int? doctor}) {
     String patientId = setPatientId(patientId: patient);
     String doctorId = setDoctorId(doctorId: doctor);
     String convId = '${patientId}_$doctorId';

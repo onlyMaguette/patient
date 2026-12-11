@@ -39,7 +39,11 @@ class DoctorProfileCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              AppAvatar(name: doctor?.name, image: doctor?.image, size: imageHeight, radius: imageHeight * 0.3),
+              AppAvatar(
+                  name: doctor?.name,
+                  image: doctor?.image,
+                  size: imageHeight,
+                  radius: imageHeight * 0.3),
               const SizedBox(
                 width: 10,
               ),
@@ -49,7 +53,8 @@ class DoctorProfileCard extends StatelessWidget {
                   children: [
                     Text(
                       doctor?.name ?? S.current.unKnown,
-                      style: MyTextStyle.montserratExtraBold(size: nameSize, color: ColorRes.ink)
+                      style: MyTextStyle.montserratExtraBold(
+                              size: nameSize, color: ColorRes.ink)
                           .copyWith(overflow: TextOverflow.ellipsis),
                       maxLines: 1,
                     ),
@@ -71,7 +76,8 @@ class DoctorProfileCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             doctor?.designation ?? '',
-                            style: MyTextStyle.montserratSemiBold(size: (nameSize - 6), color: ColorRes.primary),
+                            style: MyTextStyle.montserratSemiBold(
+                                size: (nameSize - 6), color: ColorRes.primary),
                           ),
                         ),
                       ],
@@ -81,7 +87,8 @@ class DoctorProfileCard extends StatelessWidget {
                     ),
                     Text(
                       doctor?.degrees ?? '',
-                      style: MyTextStyle.montserratRegular(size: (nameSize - 7), color: ColorRes.textSecondary),
+                      style: MyTextStyle.montserratRegular(
+                          size: (nameSize - 7), color: ColorRes.textSecondary),
                     ),
                   ],
                 ),

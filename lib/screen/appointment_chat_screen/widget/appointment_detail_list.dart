@@ -11,7 +11,8 @@ import 'package:patient_flutter/utils/font_res.dart';
 class AppointmentDetailList extends StatelessWidget {
   final AppointmentData? appointmentData;
 
-  const AppointmentDetailList({Key? key, this.appointmentData}) : super(key: key);
+  const AppointmentDetailList({Key? key, this.appointmentData})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,14 +24,16 @@ class AppointmentDetailList extends StatelessWidget {
         child: ExpansionTile(
           title: Text(
             S.current.appointmentDetails,
-            style: const TextStyle(fontFamily: FontRes.bold, color: ColorRes.ink, fontSize: 14),
+            style: const TextStyle(
+                fontFamily: FontRes.bold, color: ColorRes.ink, fontSize: 14),
           ),
           collapsedBackgroundColor: ColorRes.white,
           iconColor: ColorRes.primary,
           collapsedIconColor: ColorRes.textMuted,
           backgroundColor: ColorRes.white,
           tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-          leading: const Icon(Icons.event_note_rounded, color: ColorRes.primary, size: 20),
+          leading: const Icon(Icons.event_note_rounded,
+              color: ColorRes.primary, size: 20),
           children: [
             AnimatedExpansion(
               expand: true,
@@ -46,7 +49,9 @@ class AppointmentDetailList extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                    decoration: BoxDecoration(color: ColorRes.primarySoft, borderRadius: BorderRadius.circular(16)),
+                    decoration: BoxDecoration(
+                        color: ColorRes.primarySoft,
+                        borderRadius: BorderRadius.circular(16)),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
@@ -56,11 +61,14 @@ class AppointmentDetailList extends StatelessWidget {
                         ),
                         BookingTopCard(
                           title: S.current.time,
-                          value: CustomUi.convert24HoursInto12Hours(appointmentData?.time),
+                          value: CustomUi.convert24HoursInto12Hours(
+                              appointmentData?.time),
                         ),
                         BookingTopCard(
                           title: S.current.type,
-                          value: appointmentData?.type == 0 ? S.current.online : S.current.clinic,
+                          value: appointmentData?.type == 0
+                              ? S.current.online
+                              : S.current.clinic,
                         ),
                       ],
                     ),

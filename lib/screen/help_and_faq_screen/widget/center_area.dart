@@ -16,7 +16,8 @@ class CenterArea extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: ListView.builder(
-        padding: EdgeInsets.fromLTRB(20, 4, 20, MediaQuery.paddingOf(context).bottom + 20),
+        padding: EdgeInsets.fromLTRB(
+            20, 4, 20, MediaQuery.paddingOf(context).bottom + 20),
         itemCount: faqs.length,
         itemBuilder: (context, index) {
           Faqs? data = faqs[index];
@@ -30,8 +31,11 @@ class CenterArea extends StatelessWidget {
                 Container(
                   height: 30,
                   width: 30,
-                  decoration: BoxDecoration(color: ColorRes.primarySoft, borderRadius: BorderRadius.circular(10)),
-                  child: const Icon(Icons.help_outline_rounded, size: 18, color: ColorRes.primary),
+                  decoration: BoxDecoration(
+                      color: ColorRes.primarySoft,
+                      borderRadius: BorderRadius.circular(10)),
+                  child: const Icon(Icons.help_outline_rounded,
+                      size: 18, color: ColorRes.primary),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -40,13 +44,16 @@ class CenterArea extends StatelessWidget {
                     children: [
                       Text(
                         data.question ?? '',
-                        style: MyTextStyle.montserratBold(size: 15, color: ColorRes.ink).copyWith(height: 1.35),
+                        style: MyTextStyle.montserratBold(
+                                size: 15, color: ColorRes.ink)
+                            .copyWith(height: 1.35),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         data.answer ?? '',
-                        style:
-                            MyTextStyle.montserratRegular(size: 14, color: ColorRes.textSecondary).copyWith(height: 1.5),
+                        style: MyTextStyle.montserratRegular(
+                                size: 14, color: ColorRes.textSecondary)
+                            .copyWith(height: 1.5),
                       ),
                     ],
                   ),

@@ -45,7 +45,8 @@ class AppointmentBookedScreen extends StatelessWidget {
                                   width: 108,
                                   height: 108,
                                   decoration: BoxDecoration(
-                                    color: ColorRes.white.withValues(alpha: 0.16),
+                                    color:
+                                        ColorRes.white.withValues(alpha: 0.16),
                                     shape: BoxShape.circle,
                                   ),
                                   alignment: Alignment.center,

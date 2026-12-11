@@ -13,7 +13,11 @@ class SearchScreenController extends GetxController {
   int? selectCategoryIndex;
   bool isLoading = false;
   Categories? catId;
-  List<String> sortByList = [S.current.feesLow, S.current.feesHigh, S.current.rating];
+  List<String> sortByList = [
+    S.current.feesLow,
+    S.current.feesHigh,
+    S.current.rating
+  ];
   List<String> genderList = [S.current.female, S.current.male, S.current.both];
   TextEditingController keywordController = TextEditingController();
   List<String> filterList = [];
@@ -67,7 +71,9 @@ class SearchScreenController extends GetxController {
   }
 
   void onFilterSheetOpen(SearchScreenController controller) {
-    Get.bottomSheet(FilterSheet(controller: controller), isScrollControlled: true).then(
+    Get.bottomSheet(FilterSheet(controller: controller),
+            isScrollControlled: true)
+        .then(
       (value) {
         doctors = [];
         searchApiCall();
@@ -109,7 +115,8 @@ class SearchScreenController extends GetxController {
   void scrollToFetchData() {
     scrollController.addListener(
       () {
-        if (scrollController.offset == scrollController.position.maxScrollExtent) {
+        if (scrollController.offset ==
+            scrollController.position.maxScrollExtent) {
           if (!isLoading) {
             searchApiCall();
           }

@@ -46,7 +46,8 @@ class TextButtonCustom extends StatelessWidget {
         padding: EdgeInsets.only(bottom: bottomMargin),
         child: LayoutBuilder(builder: (context, constraints) {
           // Largeur d'origine : écran moins 20 px de chaque côté, bornée par la place disponible.
-          final double width = math.min(constraints.maxWidth, MediaQuery.sizeOf(context).width - 40);
+          final double width = math.min(
+              constraints.maxWidth, MediaQuery.sizeOf(context).width - 40);
           return Center(
             child: Container(
               height: 56,
@@ -71,14 +72,20 @@ class TextButtonCustom extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          if (icon != null) ...[Icon(icon, size: 20, color: titleColor), const SizedBox(width: 8)],
+                          if (icon != null) ...[
+                            Icon(icon, size: 20, color: titleColor),
+                            const SizedBox(width: 8)
+                          ],
                           Flexible(
                             child: Text(
                               title,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                  color: titleColor, fontFamily: FontRes.semiBold, fontSize: 16, letterSpacing: 0.2),
+                                  color: titleColor,
+                                  fontFamily: FontRes.semiBold,
+                                  fontSize: 16,
+                                  letterSpacing: 0.2),
                             ),
                           ),
                         ],

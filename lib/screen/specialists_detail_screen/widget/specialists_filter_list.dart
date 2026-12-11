@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/screen/specialists_detail_screen/specialists_detail_screen_controller.dart';
@@ -7,12 +8,16 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class SpecialistsFilterList extends StatelessWidget {
   final SpecialistsDetailScreenController controller;
 
-  const SpecialistsFilterList({Key? key, required this.controller}) : super(key: key);
+  const SpecialistsFilterList({Key? key, required this.controller})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Visibility(
-      visible: (controller.selectedGender == null && controller.selectedSortBy == null) ? false : true,
+      visible: (controller.selectedGender == null &&
+              controller.selectedSortBy == null)
+          ? false
+          : true,
       child: Container(
         height: 40,
         margin: const EdgeInsets.fromLTRB(16, 12, 8, 6),
@@ -53,7 +58,8 @@ class SpecialistsFilterList extends StatelessWidget {
               onPressed: controller.onClearAllTap,
               child: Text(
                 S.current.clearAll,
-                style: MyTextStyle.montserratBold(size: 13.5, color: ColorRes.primary),
+                style: MyTextStyle.montserratBold(
+                    size: 13.5, color: ColorRes.primary),
               ),
             )
           ],
@@ -75,25 +81,24 @@ class SpecialistsFilterList extends StatelessWidget {
         children: [
           Text(
             title,
-            style: MyTextStyle.montserratSemiBold(color: ColorRes.primaryDark, size: 12),
+            style: MyTextStyle.montserratSemiBold(
+                color: ColorRes.primaryDark, size: 12),
           ),
           const SizedBox(
             width: 10,
           ),
-          InkWell(
+          InkSurface(
             onTap: onTap,
-            child: Container(
-              height: 25,
-              width: 25,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: ColorRes.white,
-              ),
-              child: const Icon(
-                Icons.close_rounded,
-                color: ColorRes.havelockBlue,
-                size: 15,
-              ),
+            height: 25,
+            width: 25,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: ColorRes.white,
+            ),
+            child: const Icon(
+              Icons.close_rounded,
+              color: ColorRes.havelockBlue,
+              size: 15,
             ),
           )
         ],

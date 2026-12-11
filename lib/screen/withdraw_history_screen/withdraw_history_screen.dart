@@ -29,7 +29,8 @@ class WithdrawHistoryScreen extends StatelessWidget {
                 return controller.withdrawData == null ||
                         controller.withdrawData!.isEmpty
                     ? CustomUi.noData(
-                        title: S.current.noWithdrawRequestAvailable, icon: Icons.payments_rounded)
+                        title: S.current.noWithdrawRequestAvailable,
+                        icon: Icons.payments_rounded)
                     : ListView.builder(
                         itemCount: controller.withdrawData?.length ?? 0,
                         padding: EdgeInsets.only(

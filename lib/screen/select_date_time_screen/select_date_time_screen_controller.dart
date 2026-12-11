@@ -64,7 +64,8 @@ class SelectDateTimeScreenController extends GetxController {
     selectedSlot = null;
     selectedDay = dateTime;
     initSlotList(dateTime);
-    fetchAcceptedPendingAppointmentsOfDoctorByDate(DateFormat(yyyyMMDd).format(dateTime));
+    fetchAcceptedPendingAppointmentsOfDoctorByDate(
+        DateFormat(yyyyMMDd).format(dateTime));
     year = dateTime.year;
     month = dateTime.month;
     day = dateTime.day;
@@ -74,7 +75,8 @@ class SelectDateTimeScreenController extends GetxController {
   void fetchAcceptedPendingAppointmentsOfDoctorByDate(String date) async {
     isLoadAppointment = true;
     ApiService.instance
-        .fetchAcceptedPendingAppointmentsOfDoctorByDate(doctorId: doctorData?.id ?? -1, date: date)
+        .fetchAcceptedPendingAppointmentsOfDoctorByDate(
+            doctorId: doctorData?.id ?? -1, date: date)
         .then((value) {
       isLoadAppointment = false;
 
@@ -82,7 +84,8 @@ class SelectDateTimeScreenController extends GetxController {
         acceptPendingData = value.data ?? [];
         update([kSelectTime]);
       } else {
-        CustomUi.snackBar(iconData: Icons.calendar_month_rounded, message: value.message);
+        CustomUi.snackBar(
+            iconData: Icons.calendar_month_rounded, message: value.message);
       }
     });
   }
@@ -126,7 +129,9 @@ class SelectDateTimeScreenController extends GetxController {
       for (int j = 0; j < (doctorData?.holidays?.length ?? 0); j++) {
         slotTime = [];
 
-        if ((doctorData?.holidays ?? [])[j].date!.contains(DateFormat(yyyyMMDd, 'en').format(time))) {
+        if ((doctorData?.holidays ?? [])[j]
+            .date!
+            .contains(DateFormat(yyyyMMDd, 'en').format(time))) {
           slotTime.add(Slots(id: 0, time: 'Holiday'));
           return;
         } else {
@@ -158,7 +163,9 @@ class SelectDateTimeScreenController extends GetxController {
 
   void onRescheduleTap() {
     if (selectedSlot?.time == null) {
-      CustomUi.snackBar(message: S.current.pleaseSelectAppointmentTime, iconData: CupertinoIcons.time_solid);
+      CustomUi.snackBar(
+          message: S.current.pleaseSelectAppointmentTime,
+          iconData: CupertinoIcons.time_solid);
       return;
     }
     CustomUi.loader();
@@ -172,9 +179,13 @@ class SelectDateTimeScreenController extends GetxController {
       if (value.status == true) {
         Get.back();
         Get.back();
-        CustomUi.snackBar(message: value.message ?? '', iconData: Icons.event_repeat_rounded, positive: true);
+        CustomUi.snackBar(
+            message: value.message ?? '',
+            iconData: Icons.event_repeat_rounded,
+            positive: true);
       } else {
-        CustomUi.snackBar(message: value.message ?? '', iconData: Icons.event_repeat_rounded);
+        CustomUi.snackBar(
+            message: value.message ?? '', iconData: Icons.event_repeat_rounded);
       }
     });
   }
@@ -198,7 +209,8 @@ class SelectDateTimeScreenController extends GetxController {
           patientId: selectedPatient?.id,
           documents: imageFileList,
           serviceAmount: doctorData?.consultationFee);
-      Get.to(() => const ConfirmBookingScreen(), arguments: [detail, doctorData]);
+      Get.to(() => const ConfirmBookingScreen(),
+          arguments: [detail, doctorData]);
     }
   }
 
@@ -208,7 +220,9 @@ class SelectDateTimeScreenController extends GetxController {
   }
 
   void fetchDoctorProfile() {
-    ApiService.instance.fetchDoctorProfile(doctorId: doctorData?.id).then((value) {
+    ApiService.instance
+        .fetchDoctorProfile(doctorId: doctorData?.id)
+        .then((value) {
       doctorData = value.data;
       initSlotList(selectedDay);
       rescheduleAppointment();

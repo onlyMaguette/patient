@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/utils/style_res.dart';
 import 'package:get/get.dart';
@@ -42,15 +43,19 @@ class VideoCallCard extends StatelessWidget {
                   Container(
                     height: 34,
                     width: 34,
-                    decoration: const BoxDecoration(gradient: StyleRes.linearGradient, shape: BoxShape.circle),
-                    child: const Icon(Icons.videocam_rounded, size: 18, color: ColorRes.white),
+                    decoration: const BoxDecoration(
+                        gradient: StyleRes.linearGradient,
+                        shape: BoxShape.circle),
+                    child: const Icon(Icons.videocam_rounded,
+                        size: 18, color: ColorRes.white),
                   ),
                   const SizedBox(width: 10),
                   Flexible(
                       child: RichText(
                     text: TextSpan(
                       text: S.current.video,
-                      style: MyTextStyle.montserratExtraBold(size: 14, color: ColorRes.tuftsBlue),
+                      style: MyTextStyle.montserratExtraBold(
+                          size: 14, color: ColorRes.tuftsBlue),
                       children: [
                         TextSpan(
                             text: " ${S.current.consultation}",
@@ -67,34 +72,46 @@ class VideoCallCard extends StatelessWidget {
                 ),
                 Text(
                   '${data.senderUser?.name} ${S.of(context).isAskingYouToJoinEtc} ',
-                  style: MyTextStyle.montserratRegular(size: 13.5, color: ColorRes.textPrimary).copyWith(height: 1.4),
+                  style: MyTextStyle.montserratRegular(
+                          size: 13.5, color: ColorRes.textPrimary)
+                      .copyWith(height: 1.4),
                 ),
                 const SizedBox(
                   height: 7,
                 ),
                 Text(
-                  DateFormat('dd MMM, yyyy - h:mm a', 'en')
-                      .format(DateTime.fromMillisecondsSinceEpoch(int.parse(data.videoCall?.time ?? '')).toLocal()),
-                  style: MyTextStyle.montserratSemiBold(size: 13, color: ColorRes.tuftsBlue),
+                  DateFormat('dd MMM, yyyy - h:mm a', 'en').format(
+                      DateTime.fromMillisecondsSinceEpoch(
+                              int.parse(data.videoCall?.time ?? ''))
+                          .toLocal()),
+                  style: MyTextStyle.montserratSemiBold(
+                      size: 13, color: ColorRes.tuftsBlue),
                 ),
               ],
             ),
           ),
-          InkWell(
+          InkSurface(
             onTap: () => onJoinMeeting(data),
-            child: Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                gradient: data.videoCall?.isStarted == true ? StyleRes.linearGradient : null,
-                color: data.videoCall?.isStarted == true ? null : ColorRes.aquaHaze,
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                (data.videoCall?.isStarted == true ? S.current.joinMeeting : S.current.endMeeting).toUpperCase(),
-                style: MyTextStyle.montserratBold(
-                        size: 13, color: data.videoCall?.isStarted == true ? ColorRes.white : ColorRes.textMuted)
-                    .copyWith(letterSpacing: 0.4),
-              ),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              gradient: data.videoCall?.isStarted == true
+                  ? StyleRes.linearGradient
+                  : null,
+              color:
+                  data.videoCall?.isStarted == true ? null : ColorRes.aquaHaze,
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              (data.videoCall?.isStarted == true
+                      ? S.current.joinMeeting
+                      : S.current.endMeeting)
+                  .toUpperCase(),
+              style: MyTextStyle.montserratBold(
+                      size: 13,
+                      color: data.videoCall?.isStarted == true
+                          ? ColorRes.white
+                          : ColorRes.textMuted)
+                  .copyWith(letterSpacing: 0.4),
             ),
           )
         ],

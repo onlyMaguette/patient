@@ -29,7 +29,8 @@ class Languages extends StatelessWidget {
               doctorData?.languagesSpoken?.split(',').length ?? 0,
               (index) {
                 return Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
                     color: ColorRes.primarySoft,
                     borderRadius: BorderRadius.circular(30),
@@ -37,11 +38,19 @@ class Languages extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.translate_rounded, size: 14, color: ColorRes.primary),
+                      const Icon(Icons.translate_rounded,
+                          size: 14, color: ColorRes.primary),
                       const SizedBox(width: 6),
                       Text(
-                        doctorData?.languagesSpoken?.split(',')[index].toString().trim() ?? '',
-                        style: const TextStyle(color: ColorRes.primaryDark, fontSize: 13, fontFamily: FontRes.semiBold),
+                        doctorData?.languagesSpoken
+                                ?.split(',')[index]
+                                .toString()
+                                .trim() ??
+                            '',
+                        style: const TextStyle(
+                            color: ColorRes.primaryDark,
+                            fontSize: 13,
+                            fontFamily: FontRes.semiBold),
                       ),
                     ],
                   ),

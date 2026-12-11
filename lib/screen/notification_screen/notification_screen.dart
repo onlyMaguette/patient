@@ -30,43 +30,54 @@ class NotificationScreen extends StatelessWidget {
                     : (controller.notifications?.isEmpty ?? true)
                         ? CustomUi.noData(icon: Icons.notifications_rounded)
                         : ListView.builder(
-                        controller: controller.scrollController,
-                        padding: EdgeInsets.fromLTRB(0, 16, 0, MediaQuery.paddingOf(Get.context!).bottom + 16),
-                        itemCount: controller.notifications?.length,
-                        itemBuilder: (context, index) {
-                          NotificationData? notifications =
-                              controller.notifications?[index];
-                          return Container(
-                            margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-                            padding: const EdgeInsets.all(14),
-                            decoration: SectionStyle.decoration,
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const AppIconBadge(icon: Icons.notifications_active_rounded),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        notifications?.title ?? '',
-                                        style: MyTextStyle.montserratBold(size: 14.5, color: ColorRes.ink),
+                            controller: controller.scrollController,
+                            padding: EdgeInsets.fromLTRB(0, 16, 0,
+                                MediaQuery.paddingOf(Get.context!).bottom + 16),
+                            itemCount: controller.notifications?.length,
+                            itemBuilder: (context, index) {
+                              NotificationData? notifications =
+                                  controller.notifications?[index];
+                              return Container(
+                                margin:
+                                    const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                                padding: const EdgeInsets.all(14),
+                                decoration: SectionStyle.decoration,
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const AppIconBadge(
+                                        icon:
+                                            Icons.notifications_active_rounded),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            notifications?.title ?? '',
+                                            style: MyTextStyle.montserratBold(
+                                                size: 14.5,
+                                                color: ColorRes.ink),
+                                          ),
+                                          const SizedBox(height: 5),
+                                          Text(
+                                            notifications?.description ?? '',
+                                            style:
+                                                MyTextStyle.montserratRegular(
+                                                        size: 13,
+                                                        color: ColorRes
+                                                            .textSecondary)
+                                                    .copyWith(height: 1.45),
+                                          ),
+                                        ],
                                       ),
-                                      const SizedBox(height: 5),
-                                      Text(
-                                        notifications?.description ?? '',
-                                        style: MyTextStyle.montserratRegular(size: 13, color: ColorRes.textSecondary)
-                                            .copyWith(height: 1.45),
-                                      ),
-                                    ],
-                                  ),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
+                              );
+                            },
+                          ),
               );
             },
           ),

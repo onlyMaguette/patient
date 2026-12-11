@@ -21,7 +21,9 @@ class Appointments extends StatelessWidget {
               ? CustomUi.loaderWidget()
               : controller.appointmentData == null ||
                       controller.appointmentData!.isEmpty
-                  ? CustomUi.noData(title: S.current.noAppointmentsAvailable, icon: Icons.event_available_rounded)
+                  ? CustomUi.noData(
+                      title: S.current.noAppointmentsAvailable,
+                      icon: Icons.event_available_rounded)
                   : ListView.builder(
                       itemCount: controller.appointmentData?.length ?? 0,
                       padding: const EdgeInsets.only(top: 4, bottom: 16),

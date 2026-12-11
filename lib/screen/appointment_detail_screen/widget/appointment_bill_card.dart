@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -156,19 +157,17 @@ class AppointmentBillCard extends StatelessWidget {
             ),
           ),
           if (isCompleted)
-            InkWell(
+            InkSurface(
               onTap: () => onExpandTap(!isExpand),
-              child: Container(
-                height: 44,
-                width: double.infinity,
-                color: ColorRes.background,
-                alignment: Alignment.center,
-                child: AnimatedRotation(
-                  turns: isExpand ? 0.5 : 0,
-                  duration: const Duration(milliseconds: 250),
-                  child: const Icon(Icons.keyboard_arrow_down_rounded,
-                      color: ColorRes.primary, size: 26),
-                ),
+              height: 44,
+              width: double.infinity,
+              decoration: BoxDecoration(color: ColorRes.background),
+              alignment: Alignment.center,
+              child: AnimatedRotation(
+                turns: isExpand ? 0.5 : 0,
+                duration: const Duration(milliseconds: 250),
+                child: const Icon(Icons.keyboard_arrow_down_rounded,
+                    color: ColorRes.primary, size: 26),
               ),
             ),
         ],

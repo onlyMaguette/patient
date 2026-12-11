@@ -61,8 +61,10 @@ class AppointmentChatScreen extends StatelessWidget {
                   builder: (context) {
                     return FancyButton(
                       key: controller.key,
-                      onCameraTap: () => controller.onImageTap(source: ImageSource.camera),
-                      onGalleryTap: () => controller.onImageTap(source: ImageSource.gallery),
+                      onCameraTap: () =>
+                          controller.onImageTap(source: ImageSource.camera),
+                      onGalleryTap: () =>
+                          controller.onImageTap(source: ImageSource.gallery),
                       onVideoTap: controller.onVideoTap,
                       isOpen: controller.isOpen,
                     );

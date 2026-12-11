@@ -27,7 +27,9 @@ class AuthScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      S.of(context).appointmentOnlineDiagnosticBookingManagementMultivendorApp,
+                      S
+                          .of(context)
+                          .appointmentOnlineDiagnosticBookingManagementMultivendorApp,
                       style: const TextStyle(
                           color: ColorRes.ink,
                           fontSize: 21,
@@ -38,7 +40,10 @@ class AuthScreen extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(
                       S.current.findDoctorsBookAppointmentEtc,
-                      style: const TextStyle(color: ColorRes.textSecondary, fontSize: 14.5, height: 1.5),
+                      style: const TextStyle(
+                          color: ColorRes.textSecondary,
+                          fontSize: 14.5,
+                          height: 1.5),
                     ),
                   ],
                 ),
@@ -69,12 +74,16 @@ class AuthScreen extends StatelessWidget {
                         TextSpan(
                           text: '${S.of(context).alreadyHaveAnAccount.trim()} ',
                           style: const TextStyle(
-                              color: ColorRes.textSecondary, fontFamily: FontRes.medium, fontSize: 14),
+                              color: ColorRes.textSecondary,
+                              fontFamily: FontRes.medium,
+                              fontSize: 14),
                           children: [
                             TextSpan(
                               text: S.of(context).logIn,
-                              style:
-                                  const TextStyle(color: ColorRes.primary, fontFamily: FontRes.bold, fontSize: 14.5),
+                              style: const TextStyle(
+                                  color: ColorRes.primary,
+                                  fontFamily: FontRes.bold,
+                                  fontSize: 14.5),
                             ),
                           ],
                         ),

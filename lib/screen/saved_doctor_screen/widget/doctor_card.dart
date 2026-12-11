@@ -47,7 +47,11 @@ class DoctorCard extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                AppAvatar(name: doctors?.name, image: doctors?.image, size: 64, radius: 20),
+                AppAvatar(
+                    name: doctors?.name,
+                    image: doctors?.image,
+                    size: 64,
+                    radius: 20),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
@@ -61,24 +65,38 @@ class DoctorCard extends StatelessWidget {
                               doctors?.name ?? S.current.unKnown,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontFamily: FontRes.extraBold, fontSize: 15.5, color: ColorRes.ink),
+                              style: const TextStyle(
+                                  fontFamily: FontRes.extraBold,
+                                  fontSize: 15.5,
+                                  color: ColorRes.ink),
                             ),
                           ),
-                          if (!(doctors?.rating == null || doctors?.rating == 0.0))
+                          if (!(doctors?.rating == null ||
+                              doctors?.rating == 0.0))
                             Container(
-                              margin: const EdgeInsetsDirectional.only(start: 6),
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              margin:
+                                  const EdgeInsetsDirectional.only(start: 6),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(30), color: ColorRes.warningSoft),
+                                  borderRadius: BorderRadius.circular(30),
+                                  color: ColorRes.warningSoft),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(Icons.star_rounded, color: ColorRes.warning, size: 15),
+                                  const Icon(Icons.star_rounded,
+                                      color: ColorRes.warning, size: 15),
                                   const SizedBox(width: 2),
                                   Text(
-                                    doctors?.rating?.toStringAsFixed(1).toString().replaceAll('0.0', '0') ?? '0',
+                                    doctors?.rating
+                                            ?.toStringAsFixed(1)
+                                            .toString()
+                                            .replaceAll('0.0', '0') ??
+                                        '0',
                                     style: const TextStyle(
-                                        fontFamily: FontRes.bold, fontSize: 12, color: ColorRes.ink),
+                                        fontFamily: FontRes.bold,
+                                        fontSize: 12,
+                                        color: ColorRes.ink),
                                   ),
                                 ],
                               ),
@@ -89,7 +107,10 @@ class DoctorCard extends StatelessWidget {
                       Text(
                         doctors?.designation ?? '',
                         maxLines: 1,
-                        style: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 13, color: ColorRes.primary),
+                        style: const TextStyle(
+                            fontFamily: FontRes.semiBold,
+                            fontSize: 13,
+                            color: ColorRes.primary),
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 8),
@@ -114,10 +135,13 @@ class DoctorCard extends StatelessWidget {
                               visualDensity: VisualDensity.compact,
                               icon: AnimatedSwitcher(
                                 duration: const Duration(milliseconds: 250),
-                                transitionBuilder: (Widget child, Animation<double> animation) {
-                                  return ScaleTransition(scale: animation, child: child);
+                                transitionBuilder: (Widget child,
+                                    Animation<double> animation) {
+                                  return ScaleTransition(
+                                      scale: animation, child: child);
                                 },
-                                child: const Icon(Icons.bookmark_rounded, size: 22, color: ColorRes.primary),
+                                child: const Icon(Icons.bookmark_rounded,
+                                    size: 22, color: ColorRes.primary),
                               ),
                             ),
                           )
@@ -137,13 +161,18 @@ class DoctorCard extends StatelessWidget {
   Widget _chip(IconData icon, String text) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(color: ColorRes.aquaHaze, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(
+          color: ColorRes.aquaHaze, borderRadius: BorderRadius.circular(20)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 13, color: ColorRes.textSecondary),
           const SizedBox(width: 4),
-          Text(text, style: const TextStyle(fontSize: 11.5, fontFamily: FontRes.semiBold, color: ColorRes.textSecondary)),
+          Text(text,
+              style: const TextStyle(
+                  fontSize: 11.5,
+                  fontFamily: FontRes.semiBold,
+                  color: ColorRes.textSecondary)),
         ],
       ),
     );

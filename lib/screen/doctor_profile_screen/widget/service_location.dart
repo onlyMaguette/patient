@@ -31,7 +31,10 @@ class ServiceLocation extends StatelessWidget {
   Widget _serviceLocationCard() {
     if (controller.doctorData?.serviceLocations == null ||
         controller.doctorData!.serviceLocations!.isEmpty) {
-      return CustomUi.noData(title: S.current.noServiceLocation, icon: Icons.location_on_rounded, size: 100);
+      return CustomUi.noData(
+          title: S.current.noServiceLocation,
+          icon: Icons.location_on_rounded,
+          size: 100);
     } else {
       return ListView.builder(
         padding: EdgeInsets.zero,
@@ -46,8 +49,11 @@ class ServiceLocation extends StatelessWidget {
               Container(
                 height: 38,
                 width: 38,
-                decoration: BoxDecoration(color: ColorRes.primarySoft, borderRadius: BorderRadius.circular(12)),
-                child: const Icon(Icons.local_hospital_rounded, size: 20, color: ColorRes.primary),
+                decoration: BoxDecoration(
+                    color: ColorRes.primarySoft,
+                    borderRadius: BorderRadius.circular(12)),
+                child: const Icon(Icons.local_hospital_rounded,
+                    size: 20, color: ColorRes.primary),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -55,15 +61,25 @@ class ServiceLocation extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      controller.doctorData?.serviceLocations?[index].hospitalTitle ?? '',
+                      controller.doctorData?.serviceLocations?[index]
+                              .hospitalTitle ??
+                          '',
                       style: const TextStyle(
-                          fontSize: 14.5, fontFamily: FontRes.bold, color: ColorRes.ink, overflow: TextOverflow.ellipsis),
+                          fontSize: 14.5,
+                          fontFamily: FontRes.bold,
+                          color: ColorRes.ink,
+                          overflow: TextOverflow.ellipsis),
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      controller.doctorData?.serviceLocations?[index].hospitalAddress ?? '',
+                      controller.doctorData?.serviceLocations?[index]
+                              .hospitalAddress ??
+                          '',
                       style: const TextStyle(
-                          fontSize: 13, height: 1.4, color: ColorRes.textSecondary, overflow: TextOverflow.ellipsis),
+                          fontSize: 13,
+                          height: 1.4,
+                          color: ColorRes.textSecondary,
+                          overflow: TextOverflow.ellipsis),
                       maxLines: 2,
                     ),
                   ],

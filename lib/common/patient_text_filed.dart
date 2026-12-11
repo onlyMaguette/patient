@@ -59,8 +59,13 @@ class PatientTextField extends StatelessWidget {
             height: textFieldHeight < 52 && !isExpand ? 52 : textFieldHeight,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: hasError ? ColorRes.dangerSoft.withValues(alpha: 0.6) : ColorRes.aquaHaze,
-              border: Border.all(color: hasError ? ColorRes.danger.withValues(alpha: 0.6) : Colors.transparent),
+              color: hasError
+                  ? ColorRes.dangerSoft.withValues(alpha: 0.6)
+                  : ColorRes.aquaHaze,
+              border: Border.all(
+                  color: hasError
+                      ? ColorRes.danger.withValues(alpha: 0.6)
+                      : Colors.transparent),
               borderRadius: BorderRadius.circular(14),
             ),
             alignment: Alignment.center,
@@ -70,13 +75,15 @@ class PatientTextField extends StatelessWidget {
               expands: isExpand,
               minLines: isExpand ? null : 1,
               maxLines: isExpand ? null : 1,
-              textAlignVertical: isExpand ? TextAlignVertical.top : TextAlignVertical.center,
+              textAlignVertical:
+                  isExpand ? TextAlignVertical.top : TextAlignVertical.center,
               keyboardType: textInputType,
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(
                 isDense: true,
                 filled: false,
-                contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: isExpand ? 14 : 0),
+                contentPadding: EdgeInsets.symmetric(
+                    horizontal: 16, vertical: isExpand ? 14 : 0),
                 counterText: "",
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
@@ -90,7 +97,9 @@ class PatientTextField extends StatelessWidget {
               ),
               style: TextStyle(
                   fontFamily: textFieldFontFamily,
-                  color: textFieldColor == ColorRes.charcoalGrey ? ColorRes.textPrimary : textFieldColor,
+                  color: textFieldColor == ColorRes.charcoalGrey
+                      ? ColorRes.textPrimary
+                      : textFieldColor,
                   height: isExpand ? 1.45 : null,
                   fontSize: 15),
               cursorColor: ColorRes.primary,

@@ -47,21 +47,32 @@ class HomeScreen extends StatelessWidget {
                         return _categoryTitle(
                             title: S.current.findBySpecialities,
                             onTap: () {},
-                            viewAllVisibility: (controller.categories?.length ?? 0) > 4 ? true : false);
+                            viewAllVisibility:
+                                (controller.categories?.length ?? 0) > 4
+                                    ? true
+                                    : false);
                       }),
                   GetBuilder(
                     init: controller,
                     builder: (controller) {
                       return GridView.builder(
-                        itemCount: (controller.categories?.length ?? 0) > 4 ? 4 : controller.categories?.length,
+                        itemCount: (controller.categories?.length ?? 0) > 4
+                            ? 4
+                            : controller.categories?.length,
                         shrinkWrap: true,
                         primary: false,
                         padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.3),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                mainAxisSpacing: 12,
+                                crossAxisSpacing: 12,
+                                childAspectRatio: 1.3),
                         itemBuilder: (context, index) {
                           return CategoryCard(
-                            onTap: () => controller.onSpecialistsDetailScreenNavigate(controller.categories?[index]),
+                            onTap: () =>
+                                controller.onSpecialistsDetailScreenNavigate(
+                                    controller.categories?[index]),
                             categories: controller.categories?[index],
                           );
                         },
@@ -78,8 +89,10 @@ class HomeScreen extends StatelessWidget {
                         itemCount: controller.categories?.length ?? 0,
                         itemBuilder: (context, index) {
                           return Visibility(
-                            visible: (controller.categories?[index].doctors == null ||
-                                    controller.categories![index].doctors!.isEmpty)
+                            visible: (controller.categories?[index].doctors ==
+                                        null ||
+                                    controller
+                                        .categories![index].doctors!.isEmpty)
                                 ? false
                                 : true,
                             child: Column(
@@ -88,11 +101,22 @@ class HomeScreen extends StatelessWidget {
                                   height: 10,
                                 ),
                                 _categoryTitle(
-                                    title: (controller.categories?[index].title ?? '').capitalizeFirst ?? '',
-                                    onTap: () =>
-                                        controller.onSpecialistsDetailScreenNavigate(controller.categories?[index]),
-                                    viewAllVisibility:
-                                        (controller.categories?[index].doctors?.length ?? 0) > 2 ? true : false),
+                                    title:
+                                        (controller.categories?[index].title ??
+                                                    '')
+                                                .capitalizeFirst ??
+                                            '',
+                                    onTap: () => controller
+                                        .onSpecialistsDetailScreenNavigate(
+                                            controller.categories?[index]),
+                                    viewAllVisibility: (controller
+                                                    .categories?[index]
+                                                    .doctors
+                                                    ?.length ??
+                                                0) >
+                                            2
+                                        ? true
+                                        : false),
                                 const SizedBox(
                                   height: 8,
                                 ),
@@ -101,13 +125,18 @@ class HomeScreen extends StatelessWidget {
                                   width: double.infinity,
                                   child: ListView.builder(
                                     scrollDirection: Axis.horizontal,
-                                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                                    itemCount: controller.categories?[index].doctors?.length ?? 0,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 14),
+                                    itemCount: controller.categories?[index]
+                                            .doctors?.length ??
+                                        0,
                                     itemBuilder: (context, doctorIndex) {
-                                      Doctor? d = controller.categories?[index].doctors?[doctorIndex];
+                                      Doctor? d = controller.categories?[index]
+                                          .doctors?[doctorIndex];
                                       return BestDoctorProfileCard(
                                         doctor: d,
-                                        onDoctorCardTap: controller.onDoctorCardTap,
+                                        onDoctorCardTap:
+                                            controller.onDoctorCardTap,
                                       );
                                     },
                                   ),
@@ -131,7 +160,10 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _categoryTitle({required String title, required VoidCallback onTap, bool viewAllVisibility = true}) {
+  Widget _categoryTitle(
+      {required String title,
+      required VoidCallback onTap,
+      bool viewAllVisibility = true}) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 12, 0),
       child: Row(
@@ -141,7 +173,8 @@ class HomeScreen extends StatelessWidget {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontFamily: FontRes.bold, fontSize: 17, color: ColorRes.ink),
+              style: const TextStyle(
+                  fontFamily: FontRes.bold, fontSize: 17, color: ColorRes.ink),
             ),
           ),
           Visibility(
@@ -154,7 +187,10 @@ class HomeScreen extends StatelessWidget {
               ),
               child: Text(
                 S.current.viewAll,
-                style: const TextStyle(fontFamily: FontRes.bold, fontSize: 13.5, color: ColorRes.primary),
+                style: const TextStyle(
+                    fontFamily: FontRes.bold,
+                    fontSize: 13.5,
+                    color: ColorRes.primary),
               ),
             ),
           )

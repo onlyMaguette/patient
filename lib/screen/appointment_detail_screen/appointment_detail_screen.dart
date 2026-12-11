@@ -104,9 +104,9 @@ class AppointmentDetailScreen extends StatelessWidget {
                                           style: SectionStyle.title),
                                     ),
                                     CustomUi.ratingIndicator(
-                                        rating: data?.rating?.rating
-                                                ?.toDouble() ??
-                                            0,
+                                        rating:
+                                            data?.rating?.rating?.toDouble() ??
+                                                0,
                                         ratingSize: 18),
                                   ],
                                 ),
@@ -114,8 +114,7 @@ class AppointmentDetailScreen extends StatelessWidget {
                                 Text(
                                   data?.rating?.comment ?? '',
                                   style: MyTextStyle.montserratMedium(
-                                      size: 14,
-                                      color: ColorRes.textSecondary),
+                                      size: 14, color: ColorRes.textSecondary),
                                 )
                               ],
                             ),
@@ -196,8 +195,7 @@ class AppointmentDetailScreen extends StatelessWidget {
                                   icon: Icons.event_repeat_rounded,
                                   color: ColorRes.successSoft,
                                   textColor: ColorRes.success,
-                                  onTap: () =>
-                                      controller.onRescheduleTap(data),
+                                  onTap: () => controller.onRescheduleTap(data),
                                 ),
                               ),
                               const SizedBox(width: 12),

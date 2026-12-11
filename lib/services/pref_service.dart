@@ -29,7 +29,8 @@ class PrefService {
     identity = getRegistrationData()?.identity ?? '';
   }
 
-  Future<void> saveList({required String key, required List<String> value}) async {
+  Future<void> saveList(
+      {required String key, required List<String> value}) async {
     await preferences?.setStringList(key, value);
   }
 
@@ -49,7 +50,8 @@ class PrefService {
     if (getString(key: kRegistrationUser) == null) {
       return null;
     } else {
-      return RegistrationData.fromJson(jsonDecode(getString(key: kRegistrationUser)!));
+      return RegistrationData.fromJson(
+          jsonDecode(getString(key: kRegistrationUser)!));
     }
   }
 

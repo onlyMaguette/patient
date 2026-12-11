@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/common/app_widgets.dart';
 import 'package:patient_flutter/utils/style_res.dart';
@@ -31,20 +32,25 @@ class SearchScreen extends StatelessWidget {
                     controller: controller.keywordController,
                     decoration: InputDecoration(
                       hintText: S.current.search,
-                      prefixIcon: const Icon(Icons.search_rounded, color: ColorRes.textMuted),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+                      prefixIcon: const Icon(Icons.search_rounded,
+                          color: ColorRes.textMuted),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 15),
                       enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
                           borderSide: const BorderSide(color: ColorRes.border)),
                       focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: ColorRes.primary, width: 1.4)),
+                          borderSide: const BorderSide(
+                              color: ColorRes.primary, width: 1.4)),
                       fillColor: ColorRes.white,
                     ),
-                    style: MyTextStyle.montserratMedium(size: 15, color: ColorRes.textPrimary),
+                    style: MyTextStyle.montserratMedium(
+                        size: 15, color: ColorRes.textPrimary),
                     cursorColor: ColorRes.primary,
                     onChanged: controller.onKeyWordChange,
-                    onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+                    onTapOutside: (_) =>
+                        FocusManager.instance.primaryFocus?.unfocus(),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -85,7 +91,8 @@ class SearchScreen extends StatelessWidget {
                             controller.onRemoveSortList)
                         : const SizedBox(),
                     controller.catId != null
-                        ? _addFilter(controller.catId?.title ?? '', controller.onRemoveCategory)
+                        ? _addFilter(controller.catId?.title ?? '',
+                            controller.onRemoveCategory)
                         : const SizedBox(),
                   ],
                 ),
@@ -100,7 +107,10 @@ class SearchScreen extends StatelessWidget {
                     ? CustomUi.loaderWidget()
                     : ListView.builder(
                         controller: controller.scrollController,
-                        padding: EdgeInsets.only(top: 4, bottom: MediaQuery.paddingOf(Get.context!).bottom + 16),
+                        padding: EdgeInsets.only(
+                            top: 4,
+                            bottom:
+                                MediaQuery.paddingOf(Get.context!).bottom + 16),
                         itemCount: controller.doctors.length,
                         itemBuilder: (context, index) {
                           return DoctorCard(
@@ -108,7 +118,8 @@ class SearchScreen extends StatelessWidget {
                             index: index,
                             isBookMarkVisible: false,
                             color: ColorRes.snowDrift,
-                            onTap: () => controller.onDoctorCardTap(controller.doctors[index]),
+                            onTap: () => controller
+                                .onDoctorCardTap(controller.doctors[index]),
                             onBookMarkTap: (doctorId) {},
                           );
                         },
@@ -134,25 +145,24 @@ class SearchScreen extends StatelessWidget {
         children: [
           Text(
             value,
-            style: MyTextStyle.montserratSemiBold(color: ColorRes.primaryDark, size: 12),
+            style: MyTextStyle.montserratSemiBold(
+                color: ColorRes.primaryDark, size: 12),
           ),
           const SizedBox(
             width: 10,
           ),
-          InkWell(
+          InkSurface(
             onTap: onTap,
-            child: Container(
-              height: 25,
-              width: 25,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: ColorRes.white,
-              ),
-              child: const Icon(
-                Icons.close_rounded,
-                color: ColorRes.havelockBlue,
-                size: 15,
-              ),
+            height: 25,
+            width: 25,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: ColorRes.white,
+            ),
+            child: const Icon(
+              Icons.close_rounded,
+              color: ColorRes.havelockBlue,
+              size: 15,
             ),
           )
         ],

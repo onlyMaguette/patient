@@ -34,7 +34,10 @@ class DashboardTopBarTitle extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          fontFamily: FontRes.extraBold, fontSize: 28, color: ColorRes.white, letterSpacing: -0.6),
+                          fontFamily: FontRes.extraBold,
+                          fontSize: 28,
+                          color: ColorRes.white,
+                          letterSpacing: -0.6),
                     ),
                   ),
                   const AppLogoMark(size: 36, onGradient: true),

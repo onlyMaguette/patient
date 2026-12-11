@@ -1,4 +1,3 @@
-
 import 'package:get/get.dart';
 import 'package:patient_flutter/main.dart';
 import 'package:patient_flutter/services/pref_service.dart';
@@ -100,8 +99,7 @@ class LanguagesScreenController extends GetxController {
 
   void prefData() async {
     await prefService.init();
-    selectedLanguage =
-        prefService.getString(key: kLanguage) ?? defaultLanguage;
+    selectedLanguage = prefService.getString(key: kLanguage) ?? defaultLanguage;
     value = languageCode.indexOf(selectedLanguage);
     update();
   }

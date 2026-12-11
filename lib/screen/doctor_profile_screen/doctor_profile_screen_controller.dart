@@ -47,7 +47,9 @@ class DoctorProfileScreenController extends GetxController {
 
   Future<void> getDoctorProfile() async {
     isLoading = true;
-    await ApiService.instance.fetchDoctorProfile(doctorId: doctorData?.id).then((value) {
+    await ApiService.instance
+        .fetchDoctorProfile(doctorId: doctorData?.id)
+        .then((value) {
       doctorData = value.data;
       isLoading = false;
       update();
@@ -56,7 +58,9 @@ class DoctorProfileScreenController extends GetxController {
   }
 
   void fetchDoctorReviewsApiCall() {
-    ApiService.instance.fetchDoctorReviews(doctorId: doctorData?.id, start: start).then(
+    ApiService.instance
+        .fetchDoctorReviews(doctorId: doctorData?.id, start: start)
+        .then(
       (value) {
         if (start == 0) {
           review = value.data;
@@ -72,7 +76,8 @@ class DoctorProfileScreenController extends GetxController {
   void fetchScrollData() {
     scrollController.addListener(
       () {
-        if (scrollController.offset == scrollController.position.maxScrollExtent) {
+        if (scrollController.offset ==
+            scrollController.position.maxScrollExtent) {
           fetchDoctorReviewsApiCall();
         }
       },
@@ -104,7 +109,8 @@ class DoctorProfileScreenController extends GetxController {
   void prefData() async {
     await prefService.init();
     userData = prefService.getRegistrationData();
-    isFavouriteId = userData?.favouriteDoctors?.contains('${doctorData?.id}') ?? false;
+    isFavouriteId =
+        userData?.favouriteDoctors?.contains('${doctorData?.id}') ?? false;
     update();
   }
 
@@ -124,9 +130,13 @@ class DoctorProfileScreenController extends GetxController {
       savedProfile = savedId.join(',');
     }
 
-    ApiService.instance.updateUserDetails(favouriteDoctors: savedProfile).then((value) {
+    ApiService.instance
+        .updateUserDetails(favouriteDoctors: savedProfile)
+        .then((value) {
       userData = value.data;
-      isFavouriteId = value.data?.favouriteDoctors?.contains(doctorData?.id.toString() ?? '-1') ?? false;
+      isFavouriteId = value.data?.favouriteDoctors
+              ?.contains(doctorData?.id.toString() ?? '-1') ??
+          false;
       isBackFavDoc = true;
       update();
     });
@@ -143,12 +153,14 @@ class DoctorProfileScreenController extends GetxController {
         username: doctorData?.name);
     Conversation conversation = Conversation(
         time: DateTime.now().millisecondsSinceEpoch.toString(),
-        conversationId: CommonFun.getConversationId(patient: userData?.id, doctor: doctorData?.id),
+        conversationId: CommonFun.getConversationId(
+            patient: userData?.id, doctor: doctorData?.id),
         deletedId: '',
         isDeleted: false,
         lastMsg: '',
         user: chatUser);
-    Get.to(() => MessageChatScreen(conversation: conversation, userData: userData));
+    Get.to(() =>
+        MessageChatScreen(conversation: conversation, userData: userData));
   }
 
   void onCallBtnTap() {

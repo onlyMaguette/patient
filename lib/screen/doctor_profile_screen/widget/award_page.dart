@@ -30,14 +30,18 @@ class AwardPage extends StatelessWidget {
                 height: 40,
                 width: 40,
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(color: ColorRes.warningSoft, borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(
+                    color: ColorRes.warningSoft,
+                    borderRadius: BorderRadius.circular(12)),
                 child: Image.asset(AssetRes.icAward, color: ColorRes.warning),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   awards?.title ?? '',
-                  style: MyTextStyle.montserratSemiBold(size: 14, color: ColorRes.textPrimary).copyWith(height: 1.4),
+                  style: MyTextStyle.montserratSemiBold(
+                          size: 14, color: ColorRes.textPrimary)
+                      .copyWith(height: 1.4),
                 ),
               ),
             ],

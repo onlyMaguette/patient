@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/model/global/fetch_faqs.dart';
@@ -26,27 +27,29 @@ class ListOfCategory extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         itemCount: faqs.length,
         itemBuilder: (context, index) {
-          return InkWell(
+          return InkSurface(
             onTap: () => onCategoryChange(index),
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 4),
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                gradient: selectedCategory == index ? StyleRes.linearGradient : null,
-                color: selectedCategory == index ? null : ColorRes.white,
-                border: selectedCategory == index ? null : Border.all(color: ColorRes.border),
-                boxShadow: selectedCategory == index ? StyleRes.primaryShadow : null,
-                borderRadius: BorderRadius.circular(30),
-              ),
-              child: Text(
-                faqs[index].title ?? '',
-                style: MyTextStyle.montserratSemiBold(
-                  size: 14,
-                  color: selectedCategory == index
-                      ? ColorRes.white
-                      : ColorRes.textSecondary,
-                ),
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              gradient:
+                  selectedCategory == index ? StyleRes.linearGradient : null,
+              color: selectedCategory == index ? null : ColorRes.white,
+              border: selectedCategory == index
+                  ? null
+                  : Border.all(color: ColorRes.border),
+              boxShadow:
+                  selectedCategory == index ? StyleRes.primaryShadow : null,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: Text(
+              faqs[index].title ?? '',
+              style: MyTextStyle.montserratSemiBold(
+                size: 14,
+                color: selectedCategory == index
+                    ? ColorRes.white
+                    : ColorRes.textSecondary,
               ),
             ),
           );

@@ -42,15 +42,15 @@ class DropDownMenu extends StatelessWidget {
                 : iconColor,
             size: 26),
         items: items
-            .map<DropdownMenuItem<String>>((String value) =>
-                DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(
-                    value,
-                    style: MyTextStyle.montserratSemiBold(
-                        size: 14.5, color: textColor),
-                  ),
-                ))
+            .map<DropdownMenuItem<String>>(
+                (String value) => DropdownMenuItem<String>(
+                      value: value,
+                      child: Text(
+                        value,
+                        style: MyTextStyle.montserratSemiBold(
+                            size: 14.5, color: textColor),
+                      ),
+                    ))
             .toList(),
         underline: const SizedBox(),
       ),

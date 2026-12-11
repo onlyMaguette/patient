@@ -15,7 +15,9 @@ class MessageChatTopBar extends StatelessWidget {
   final Conversation? conversation;
   final MessageChatScreenController controller;
 
-  const MessageChatTopBar({Key? key, required this.conversation, required this.controller}) : super(key: key);
+  const MessageChatTopBar(
+      {Key? key, required this.conversation, required this.controller})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,8 @@ class MessageChatTopBar extends StatelessWidget {
                   AppCircleButton(
                     icon: Icons.arrow_back_ios_new_rounded,
                     iconSize: 18,
-                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                    tooltip:
+                        MaterialLocalizations.of(context).backButtonTooltip,
                     onTap: () {
                       Get.back();
                     },
@@ -46,7 +49,11 @@ class MessageChatTopBar extends StatelessWidget {
                   const SizedBox(
                     width: 10,
                   ),
-                  AppAvatar(name: conversation?.user?.username, image: conversation?.user?.image, size: 46, radius: 15),
+                  AppAvatar(
+                      name: conversation?.user?.username,
+                      image: conversation?.user?.image,
+                      size: 46,
+                      radius: 15),
                   const SizedBox(
                     width: 10,
                   ),
@@ -68,7 +75,8 @@ class MessageChatTopBar extends StatelessWidget {
                         ),
                         Text(
                           conversation?.user?.designation ?? '',
-                          style: MyTextStyle.montserratMedium(size: 13, color: ColorRes.havelockBlue),
+                          style: MyTextStyle.montserratMedium(
+                              size: 13, color: ColorRes.havelockBlue),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         )

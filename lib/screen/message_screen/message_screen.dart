@@ -16,28 +16,28 @@ class MessageScreen extends StatelessWidget {
     return Container(
       color: ColorRes.background,
       child: Column(
-      children: [
-        DashboardTopBarTitle(title: S.current.messages),
-        GetBuilder(
-          init: controller,
-          builder: (c) => Expanded(
-            child: controller.userList.isEmpty
-                ? CustomUi.noData(icon: Icons.forum_rounded)
-                : ListView.builder(
-              itemCount: controller.userList.length,
-              padding: const EdgeInsets.fromLTRB(0, 4, 0, 16),
-              itemBuilder: (context, index) {
-                return MessageCard(
-                  conversation: controller.userList[index],
-                  userData: controller.userData,
-                  onLongPress: controller.onLongPress,
-                );
-              },
+        children: [
+          DashboardTopBarTitle(title: S.current.messages),
+          GetBuilder(
+            init: controller,
+            builder: (c) => Expanded(
+              child: controller.userList.isEmpty
+                  ? CustomUi.noData(icon: Icons.forum_rounded)
+                  : ListView.builder(
+                      itemCount: controller.userList.length,
+                      padding: const EdgeInsets.fromLTRB(0, 4, 0, 16),
+                      itemBuilder: (context, index) {
+                        return MessageCard(
+                          conversation: controller.userList[index],
+                          userData: controller.userData,
+                          onLongPress: controller.onLongPress,
+                        );
+                      },
+                    ),
             ),
-          ),
-        )
-      ],
-    ),
+          )
+        ],
+      ),
     );
   }
 }

@@ -14,7 +14,9 @@ class SplashTopBar extends StatelessWidget {
   final bool isBackArrowVisible;
   final double heightFactor;
 
-  const SplashTopBar({Key? key, this.isBackArrowVisible = false, this.heightFactor = 0.54}) : super(key: key);
+  const SplashTopBar(
+      {Key? key, this.isBackArrowVisible = false, this.heightFactor = 0.54})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,8 @@ class SplashTopBar extends StatelessWidget {
         height: height,
         width: double.infinity,
         child: BrandBackdrop(
-          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
+          borderRadius:
+              const BorderRadius.vertical(bottom: Radius.circular(36)),
           child: Stack(
             children: [
               Positioned(
@@ -42,7 +45,8 @@ class SplashTopBar extends StatelessWidget {
                         icon: Icons.arrow_back_rounded,
                         background: Colors.white.withValues(alpha: 0.14),
                         iconColor: Colors.white,
-                        tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                        tooltip:
+                            MaterialLocalizations.of(context).backButtonTooltip,
                         onTap: () => Get.back(),
                       ),
                       const SizedBox(width: 12),
@@ -52,7 +56,10 @@ class SplashTopBar extends StatelessWidget {
                     Text(
                       ConstRes.appName.toUpperCase(),
                       style: const TextStyle(
-                          fontFamily: FontRes.extraBold, fontSize: 17, color: Colors.white, letterSpacing: 1.2),
+                          fontFamily: FontRes.extraBold,
+                          fontSize: 17,
+                          color: Colors.white,
+                          letterSpacing: 1.2),
                     ),
                   ],
                 ),
@@ -61,7 +68,8 @@ class SplashTopBar extends StatelessWidget {
                 left: 0,
                 right: 0,
                 bottom: 18,
-                child: Center(child: FadeSlideIn(child: BrandHeroArt(size: artHeight))),
+                child: Center(
+                    child: FadeSlideIn(child: BrandHeroArt(size: artHeight))),
               ),
             ],
           ),

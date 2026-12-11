@@ -16,7 +16,11 @@ class MessageCard extends StatelessWidget {
   final RegistrationData? userData;
   final Function(Conversation? user) onLongPress;
 
-  const MessageCard({Key? key, required this.conversation, this.userData, required this.onLongPress})
+  const MessageCard(
+      {Key? key,
+      required this.conversation,
+      this.userData,
+      required this.onLongPress})
       : super(key: key);
 
   @override
@@ -31,7 +35,8 @@ class MessageCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           onTap: () {
             Get.to(
-              () => MessageChatScreen(userData: userData, conversation: conversation),
+              () => MessageChatScreen(
+                  userData: userData, conversation: conversation),
             );
           },
           onLongPress: () => onLongPress(conversation),
@@ -48,8 +53,13 @@ class MessageCard extends StatelessWidget {
                   ),
                   child: Container(
                     padding: const EdgeInsets.all(2),
-                    decoration: const BoxDecoration(shape: BoxShape.circle, color: ColorRes.white),
-                    child: AppAvatar(name: conversation?.user?.username, image: conversation?.user?.image, size: 54, radius: 27),
+                    decoration: const BoxDecoration(
+                        shape: BoxShape.circle, color: ColorRes.white),
+                    child: AppAvatar(
+                        name: conversation?.user?.username,
+                        image: conversation?.user?.image,
+                        size: 54,
+                        radius: 27),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -61,7 +71,8 @@ class MessageCard extends StatelessWidget {
                         conversation?.user?.username ?? S.current.unKnown,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: MyTextStyle.montserratBold(size: 15, color: ColorRes.ink),
+                        style: MyTextStyle.montserratBold(
+                            size: 15, color: ColorRes.ink),
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -69,8 +80,10 @@ class MessageCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: unread
-                            ? MyTextStyle.montserratSemiBold(size: 13.5, color: ColorRes.textPrimary)
-                            : MyTextStyle.montserratRegular(size: 13.5, color: ColorRes.textSecondary),
+                            ? MyTextStyle.montserratSemiBold(
+                                size: 13.5, color: ColorRes.textPrimary)
+                            : MyTextStyle.montserratRegular(
+                                size: 13.5, color: ColorRes.textSecondary),
                       ),
                     ],
                   ),
@@ -80,9 +93,12 @@ class MessageCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      CommonFun.timeAgo(DateTime.fromMillisecondsSinceEpoch(int.parse(conversation?.time ?? ''))),
+                      CommonFun.timeAgo(DateTime.fromMillisecondsSinceEpoch(
+                          int.parse(conversation?.time ?? ''))),
                       style: MyTextStyle.montserratMedium(
-                          size: 11.5, color: unread ? ColorRes.primary : ColorRes.textMuted),
+                          size: 11.5,
+                          color:
+                              unread ? ColorRes.primary : ColorRes.textMuted),
                     ),
                     const SizedBox(height: 6),
                     !unread
@@ -92,11 +108,15 @@ class MessageCard extends StatelessWidget {
                             constraints: const BoxConstraints(minWidth: 22),
                             padding: const EdgeInsets.symmetric(horizontal: 6),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(11), gradient: StyleRes.linearGradient),
+                                borderRadius: BorderRadius.circular(11),
+                                gradient: StyleRes.linearGradient),
                             alignment: Alignment.center,
                             child: Text(
                               conversation?.user?.msgCount?.toString() ?? '0',
-                              style: const TextStyle(fontFamily: FontRes.bold, fontSize: 11.5, color: ColorRes.white),
+                              style: const TextStyle(
+                                  fontFamily: FontRes.bold,
+                                  fontSize: 11.5,
+                                  color: ColorRes.white),
                             ),
                           )
                   ],

@@ -59,23 +59,28 @@ class DashboardScreen extends StatelessWidget {
       onItemSelected: controller.onItemSelected,
       items: [
         BottomNavyBarItem(
-          image: Icon(Icons.home_rounded, size: 25, color: _iconColor(controller, 0)),
+          image: Icon(Icons.home_rounded,
+              size: 25, color: _iconColor(controller, 0)),
           title: Text(S.current.home, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
-          image: Icon(Icons.medical_services_rounded, size: 23, color: _iconColor(controller, 1)),
+          image: Icon(Icons.medical_services_rounded,
+              size: 23, color: _iconColor(controller, 1)),
           title: Text(S.current.specialists, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
-          image: Icon(Icons.event_available_rounded, size: 24, color: _iconColor(controller, 2)),
+          image: Icon(Icons.event_available_rounded,
+              size: 24, color: _iconColor(controller, 2)),
           title: Text(S.current.appointments, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
-          image: Image.asset(AssetRes.icQuote, width: 20, color: _iconColor(controller, 3)),
+          image: Image.asset(AssetRes.icQuote,
+              width: 20, color: _iconColor(controller, 3)),
           title: Text(S.current.messages, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
-          image: Icon(Icons.person_rounded, size: 25, color: _iconColor(controller, 4)),
+          image: Icon(Icons.person_rounded,
+              size: 25, color: _iconColor(controller, 4)),
           title: Text(S.current.profile, style: bottomSheetStyle),
         ),
       ],

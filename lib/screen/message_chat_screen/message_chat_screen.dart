@@ -15,11 +15,14 @@ class MessageChatScreen extends StatelessWidget {
   final Conversation? conversation;
   final RegistrationData? userData;
 
-  const MessageChatScreen({Key? key, required this.conversation, required this.userData}) : super(key: key);
+  const MessageChatScreen(
+      {Key? key, required this.conversation, required this.userData})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final controller = MessageChatScreenController(conversation: conversation, userData: userData);
+    final controller = MessageChatScreenController(
+        conversation: conversation, userData: userData);
     return Scaffold(
       backgroundColor: ColorRes.white,
       body: GestureDetector(
@@ -49,15 +52,19 @@ class MessageChatScreen extends StatelessWidget {
                 ],
               ),
               Positioned(
-                right: Directionality.of(context) == TextDirection.rtl ? null : 6,
+                right:
+                    Directionality.of(context) == TextDirection.rtl ? null : 6,
                 bottom: 4,
-                left: Directionality.of(context) == TextDirection.rtl ? 6 : null,
+                left:
+                    Directionality.of(context) == TextDirection.rtl ? 6 : null,
                 child: SafeArea(
                   top: false,
                   child: FancyButton(
                     key: controller.key,
-                    onCameraTap: () => controller.onImageTap(source: ImageSource.camera),
-                    onGalleryTap: () => controller.onImageTap(source: ImageSource.gallery),
+                    onCameraTap: () =>
+                        controller.onImageTap(source: ImageSource.camera),
+                    onGalleryTap: () =>
+                        controller.onImageTap(source: ImageSource.gallery),
                     onVideoTap: controller.onVideoTap,
                     isOpen: controller.isOpen,
                   ),

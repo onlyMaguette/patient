@@ -11,7 +11,8 @@ import 'package:patient_flutter/utils/update_res.dart';
 
 class MyAppController extends GetxController {
   FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
-  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
   int notificationCount = 0;
 
   @override
@@ -25,11 +26,13 @@ class MyAppController extends GetxController {
   void saveTokenUpdate() async {
     await FirebaseMessaging.instance.subscribeToTopic(ConstRes.subscribeTopic);
     flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
 
     flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin>()
         ?.requestPermissions(sound: true, alert: true);
 
     const AndroidNotificationChannel channel = AndroidNotificationChannel(
@@ -40,14 +43,19 @@ class MyAppController extends GetxController {
 
     /// Required to display a heads up notification (For iOS)
     await FirebaseMessaging.instance
-        .setForegroundNotificationPresentationOptions(alert: true, badge: false, sound: true);
+        .setForegroundNotificationPresentationOptions(
+            alert: true, badge: false, sound: true);
 
-    var initializationSettingsAndroid = const AndroidInitializationSettings('@mipmap/ic_launcher');
+    var initializationSettingsAndroid =
+        const AndroidInitializationSettings('@mipmap/ic_launcher');
     var initializationSettingsIOS = const DarwinInitializationSettings(
-        requestAlertPermission: true, requestSoundPermission: true, requestBadgePermission: false);
-    var initializationSettings =
-        InitializationSettings(android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
-    flutterLocalNotificationsPlugin.initialize(settings: initializationSettings);
+        requestAlertPermission: true,
+        requestSoundPermission: true,
+        requestBadgePermission: false);
+    var initializationSettings = InitializationSettings(
+        android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
+    flutterLocalNotificationsPlugin.initialize(
+        settings: initializationSettings);
 
     FirebaseMessaging.onMessage.listen(
       (RemoteMessage message) async {
@@ -60,7 +68,8 @@ class MyAppController extends GetxController {
           return;
         }
         if (message.data[nNotificationType] == '1') {
-          if (message.data[nAppointmentId] != AppointmentChatScreenController.appointmentId) {
+          if (message.data[nAppointmentId] !=
+              AppointmentChatScreenController.appointmentId) {
             showNotification(channel: channel, notification: message.data);
           }
           return;
@@ -70,19 +79,24 @@ class MyAppController extends GetxController {
     );
 
     await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
   }
 
-  void showNotification({Map<String, dynamic>? notification, required AndroidNotificationChannel channel}) {
+  void showNotification(
+      {Map<String, dynamic>? notification,
+      required AndroidNotificationChannel channel}) {
     flutterLocalNotificationsPlugin.show(
       id: 1,
       title: notification?[nTitle],
       body: notification?[nBody],
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(channel.id, channel.name,
-            channelShowBadge: channel.showBadge, importance: channel.importance),
-        iOS: const DarwinNotificationDetails(presentSound: true, presentAlert: true, presentBadge: false),
+            channelShowBadge: channel.showBadge,
+            importance: channel.importance),
+        iOS: const DarwinNotificationDetails(
+            presentSound: true, presentAlert: true, presentBadge: false),
       ),
     );
   }

@@ -20,7 +20,8 @@ class ForgotPasswordSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            AppSheetHeader(title: S.of(context).forgotPassword, onClose: () => Get.back()),
+            AppSheetHeader(
+                title: S.of(context).forgotPassword, onClose: () => Get.back()),
             TextWithTextField(
               title: S.of(context).email,
               controller: forgotController,

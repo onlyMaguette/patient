@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/common/appointment_payment_filed.dart';
@@ -44,15 +45,22 @@ class AppointmentBookingCard extends StatelessWidget {
           Container(
             margin: const EdgeInsets.all(12),
             padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-            decoration: BoxDecoration(color: ColorRes.primarySoft, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(
+                color: ColorRes.primarySoft,
+                borderRadius: BorderRadius.circular(16)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                BookingTopCard(title: S.current.date, value: CustomUi.dateFormat(detail?.date)),
-                BookingTopCard(title: S.current.time, value: CustomUi.convert24HoursInto12Hours(detail?.time)),
+                BookingTopCard(
+                    title: S.current.date,
+                    value: CustomUi.dateFormat(detail?.date)),
+                BookingTopCard(
+                    title: S.current.time,
+                    value: CustomUi.convert24HoursInto12Hours(detail?.time)),
                 BookingTopCard(
                   title: S.current.type,
-                  value: detail?.type == 0 ? S.current.online : S.current.clinic,
+                  value:
+                      detail?.type == 0 ? S.current.online : S.current.clinic,
                 ),
               ],
             ),
@@ -102,7 +110,8 @@ class AppointmentBookingCard extends StatelessWidget {
               itemBuilder: (context, index) {
                 Taxes? tax = controller?.taxes[index];
                 return Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -111,11 +120,15 @@ class AppointmentBookingCard extends StatelessWidget {
                           RichText(
                             text: TextSpan(
                               text: '${tax?.taxTitle} ',
-                              style: MyTextStyle.montserratMedium(size: 14.5, color: ColorRes.textSecondary),
+                              style: MyTextStyle.montserratMedium(
+                                  size: 14.5, color: ColorRes.textSecondary),
                               children: <TextSpan>[
                                 TextSpan(
-                                  text: tax?.type == 0 ? '(${tax?.value ?? ''}$percentage)' : '',
-                                  style: MyTextStyle.montserratBold(color: ColorRes.primary, size: 12.5),
+                                  text: tax?.type == 0
+                                      ? '(${tax?.value ?? ''}$percentage)'
+                                      : '',
+                                  style: MyTextStyle.montserratBold(
+                                      color: ColorRes.primary, size: 12.5),
                                 ),
                               ],
                             ),
@@ -123,7 +136,8 @@ class AppointmentBookingCard extends StatelessWidget {
                           const Spacer(),
                           Text(
                             '$dollar${double.parse('${tax?.taxAmount}').numFormat}',
-                            style: MyTextStyle.montserratBold(size: 16, color: ColorRes.ink),
+                            style: MyTextStyle.montserratBold(
+                                size: 16, color: ColorRes.ink),
                           )
                         ],
                       ),
@@ -148,32 +162,30 @@ class AppointmentBookingCard extends StatelessWidget {
             visible: controller?.selectedCoupon == null,
             child: Padding(
               padding: const EdgeInsets.all(12),
-              child: InkWell(
+              child: InkSurface(
                 onTap: controller?.onApplyCouponTap,
-                borderRadius: BorderRadius.circular(14),
-                child: Container(
-                  height: 50,
-                  decoration: BoxDecoration(
-                    color: ColorRes.primarySoft,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: ColorRes.iceberg),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        AssetRes.icVoucher,
-                        width: 20,
-                      ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      Text(
-                        S.current.applyCoupon,
-                        style: MyTextStyle.montserratBold(size: 14, color: ColorRes.primary),
-                      )
-                    ],
-                  ),
+                height: 50,
+                decoration: BoxDecoration(
+                  color: ColorRes.primarySoft,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: ColorRes.iceberg),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      AssetRes.icVoucher,
+                      width: 20,
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      S.current.applyCoupon,
+                      style: MyTextStyle.montserratBold(
+                          size: 14, color: ColorRes.primary),
+                    )
+                  ],
                 ),
               ),
             ),

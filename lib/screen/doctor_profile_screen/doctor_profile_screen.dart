@@ -51,7 +51,8 @@ class DoctorProfileScreen extends StatelessWidget {
                 automaticallyImplyLeading: false,
                 titleSpacing: 0,
                 shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
+                  borderRadius:
+                      BorderRadius.vertical(bottom: Radius.circular(30)),
                 ),
                 clipBehavior: Clip.antiAlias,
                 title: Padding(
@@ -64,11 +65,20 @@ class DoctorProfileScreen extends StatelessWidget {
                       ),
                       Expanded(
                         child: LayoutBuilder(builder: (context, _) {
-                          final settings = context.dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>();
+                          final settings =
+                              context.dependOnInheritedWidgetOfExactType<
+                                  FlexibleSpaceBarSettings>();
                           double t = 1;
                           if (settings != null) {
-                            final range = settings.maxExtent - settings.minExtent;
-                            t = range <= 0 ? 1 : 1 - ((settings.currentExtent - settings.minExtent) / range).clamp(0.0, 1.0);
+                            final range =
+                                settings.maxExtent - settings.minExtent;
+                            t = range <= 0
+                                ? 1
+                                : 1 -
+                                    ((settings.currentExtent -
+                                                settings.minExtent) /
+                                            range)
+                                        .clamp(0.0, 1.0);
                           }
                           return Opacity(
                             opacity: ((t - 0.6) / 0.4).clamp(0.0, 1.0),
@@ -77,7 +87,10 @@ class DoctorProfileScreen extends StatelessWidget {
                               textAlign: TextAlign.center,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontFamily: FontRes.bold, fontSize: 17, color: ColorRes.white),
+                              style: const TextStyle(
+                                  fontFamily: FontRes.bold,
+                                  fontSize: 17,
+                                  color: ColorRes.white),
                             ),
                           );
                         }),
@@ -85,7 +98,9 @@ class DoctorProfileScreen extends StatelessWidget {
                       GetBuilder(
                         init: controller,
                         builder: (_) => _GlassButton(
-                          icon: controller.isFavouriteId ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                          icon: controller.isFavouriteId
+                              ? Icons.bookmark_rounded
+                              : Icons.bookmark_border_rounded,
                           active: controller.isFavouriteId,
                           onTap: controller.updateProfileApiCall,
                         ),
@@ -97,9 +112,10 @@ class DoctorProfileScreen extends StatelessWidget {
                   collapseMode: CollapseMode.parallax,
                   stretchModes: const [StretchMode.zoomBackground],
                   background: BrandBackdrop(
-                        pulse: false,
+                    pulse: false,
                     child: Padding(
-                      padding: EdgeInsets.only(top: topInset + 64, left: 24, right: 24, bottom: 26),
+                      padding: EdgeInsets.only(
+                          top: topInset + 64, left: 24, right: 24, bottom: 26),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
@@ -117,25 +133,34 @@ class DoctorProfileScreen extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                                fontFamily: FontRes.extraBold, fontSize: 23, color: ColorRes.white, letterSpacing: -0.5),
+                                fontFamily: FontRes.extraBold,
+                                fontSize: 23,
+                                color: ColorRes.white,
+                                letterSpacing: -0.5),
                           ),
                           const SizedBox(height: 10),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              if ((controller.doctorData?.designation ?? '').isNotEmpty)
+                              if ((controller.doctorData?.designation ?? '')
+                                  .isNotEmpty)
                                 Flexible(
                                   child: _HeaderPill(
-                                    icon: specialityIcon(controller.doctorData?.designation),
-                                    text: controller.doctorData?.designation ?? '',
+                                    icon: specialityIcon(
+                                        controller.doctorData?.designation),
+                                    text: controller.doctorData?.designation ??
+                                        '',
                                   ),
                                 ),
-                              if (!(controller.doctorData?.rating == null || controller.doctorData?.rating == 0.0)) ...[
+                              if (!(controller.doctorData?.rating == null ||
+                                  controller.doctorData?.rating == 0.0)) ...[
                                 const SizedBox(width: 8),
                                 _HeaderPill(
                                   icon: Icons.star_rounded,
                                   iconColor: const Color(0xffFFC65C),
-                                  text: controller.doctorData?.rating?.toStringAsFixed(1) ?? '',
+                                  text: controller.doctorData?.rating
+                                          ?.toStringAsFixed(1) ??
+                                      '',
                                 ),
                               ],
                             ],
@@ -165,7 +190,8 @@ class DoctorProfileScreen extends StatelessWidget {
                               ListOfCategory(
                                 categories: controller.list,
                                 onCategoryChange: controller.onCategoryChange,
-                                selectedCategoryIndex: controller.selectedCategoryIndex,
+                                selectedCategoryIndex:
+                                    controller.selectedCategoryIndex,
                               ),
                               const SizedBox(
                                 height: 14,
@@ -175,10 +201,14 @@ class DoctorProfileScreen extends StatelessWidget {
                                   : controller.selectedCategoryIndex == 1
                                       ? ReviewPage(controller: controller)
                                       : controller.selectedCategoryIndex == 2
-                                          ? EducationPage(controller: controller)
-                                          : controller.selectedCategoryIndex == 3
-                                              ? ExperiencePage(controller: controller)
-                                              : AwardPage(controller: controller)
+                                          ? EducationPage(
+                                              controller: controller)
+                                          : controller.selectedCategoryIndex ==
+                                                  3
+                                              ? ExperiencePage(
+                                                  controller: controller)
+                                              : AwardPage(
+                                                  controller: controller)
                             ],
                           ),
                         ],
@@ -198,10 +228,12 @@ class DoctorProfileScreen extends StatelessWidget {
                 init: controller,
                 builder: (_) {
                   return AppPrimaryButton(
-                    title: '${S.current.bookNow} : $dollar${(controller.doctorData?.consultationFee ?? 0).numFormat}',
+                    title:
+                        '${S.current.bookNow} : $dollar${(controller.doctorData?.consultationFee ?? 0).numFormat}',
                     icon: Icons.event_available_rounded,
                     onTap: () {
-                      Get.to(() => const SelectDateTimeScreen(addAppointment: 0),
+                      Get.to(
+                          () => const SelectDateTimeScreen(addAppointment: 0),
                           arguments: [controller.doctorData, null]);
                     },
                   );
@@ -255,7 +287,8 @@ class _GlassButton extends StatelessWidget {
   final VoidCallback onTap;
   final bool active;
 
-  const _GlassButton({required this.icon, required this.onTap, this.active = false});
+  const _GlassButton(
+      {required this.icon, required this.onTap, this.active = false});
 
   @override
   Widget build(BuildContext context) {
@@ -271,7 +304,8 @@ class _GlassButton extends StatelessWidget {
         child: SizedBox(
           width: 44,
           height: 44,
-          child: Icon(icon, size: 22, color: active ? ColorRes.primary : ColorRes.white),
+          child: Icon(icon,
+              size: 22, color: active ? ColorRes.primary : ColorRes.white),
         ),
       ),
     );
@@ -283,7 +317,10 @@ class _HeaderPill extends StatelessWidget {
   final String text;
   final Color iconColor;
 
-  const _HeaderPill({required this.icon, required this.text, this.iconColor = ColorRes.white});
+  const _HeaderPill(
+      {required this.icon,
+      required this.text,
+      this.iconColor = ColorRes.white});
 
   @override
   Widget build(BuildContext context) {
@@ -304,7 +341,10 @@ class _HeaderPill extends StatelessWidget {
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 13, color: ColorRes.white),
+              style: const TextStyle(
+                  fontFamily: FontRes.semiBold,
+                  fontSize: 13,
+                  color: ColorRes.white),
             ),
           ),
         ],

@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/utils/style_res.dart';
 import 'package:patient_flutter/common/safe_area_res.dart';
@@ -27,7 +28,9 @@ class FilterSheet extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: AppSheetHeader(title: S.current.applySearchFilters, onClose: () => Get.back()),
+              child: AppSheetHeader(
+                  title: S.current.applySearchFilters,
+                  onClose: () => Get.back()),
             ),
             const SizedBox(
               height: 10,
@@ -39,7 +42,8 @@ class FilterSheet extends StatelessWidget {
                 children: [
                   Text(
                     S.current.gender,
-                    style: MyTextStyle.montserratBold(size: 14.5, color: ColorRes.ink),
+                    style: MyTextStyle.montserratBold(
+                        size: 14.5, color: ColorRes.ink),
                   ),
                   const SizedBox(
                     height: 10,
@@ -51,34 +55,40 @@ class FilterSheet extends StatelessWidget {
                         children: List.generate(
                           controller.genderList.length,
                           (index) {
-                            return InkWell(
+                            return InkSurface(
                               onTap: () {
                                 controller.onGenderTap(index);
                               },
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 200),
-                                margin: const EdgeInsetsDirectional.only(end: 8, bottom: 8),
+                              duration: const Duration(milliseconds: 200),
+                              margin: const EdgeInsetsDirectional.only(
+                                  end: 8, bottom: 8),
+                              decoration: BoxDecoration(
+                                  gradient: (controller.selectedGender == index)
+                                      ? StyleRes.linearGradient
+                                      : null,
+                                  color: (controller.selectedGender == index)
+                                      ? null
+                                      : ColorRes.white,
+                                  border: Border.all(
+                                      color:
+                                          (controller.selectedGender == index)
+                                              ? Colors.transparent
+                                              : ColorRes.border),
+                                  borderRadius: BorderRadius.circular(30)),
+                              child: Container(
+                                padding: const EdgeInsets.all(5),
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 5),
                                 decoration: BoxDecoration(
-                                    gradient: (controller.selectedGender == index) ? StyleRes.linearGradient : null,
-                                    color: (controller.selectedGender == index) ? null : ColorRes.white,
-                                    border: Border.all(
-                                        color: (controller.selectedGender == index)
-                                            ? Colors.transparent
-                                            : ColorRes.border),
-                                    borderRadius: BorderRadius.circular(30)),
-                                child: Container(
-                                  padding: const EdgeInsets.all(5),
-                                  margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(30),
-                                  ),
-                                  child: Text(
-                                    controller.genderList[index],
-                                    style: MyTextStyle.montserratSemiBold(
-                                        size: 12,
-                                        color:
-                                            controller.selectedGender == index ? ColorRes.white : ColorRes.textPrimary),
-                                  ),
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
+                                child: Text(
+                                  controller.genderList[index],
+                                  style: MyTextStyle.montserratSemiBold(
+                                      size: 12,
+                                      color: controller.selectedGender == index
+                                          ? ColorRes.white
+                                          : ColorRes.textPrimary),
                                 ),
                               ),
                             );
@@ -100,7 +110,8 @@ class FilterSheet extends StatelessWidget {
                 children: [
                   Text(
                     S.current.category,
-                    style: MyTextStyle.montserratBold(size: 14.5, color: ColorRes.ink),
+                    style: MyTextStyle.montserratBold(
+                        size: 14.5, color: ColorRes.ink),
                   ),
                   const SizedBox(
                     height: 10,
@@ -112,36 +123,44 @@ class FilterSheet extends StatelessWidget {
                         children: List.generate(
                           controller.categories?.length ?? 0,
                           (index) {
-                            return InkWell(
+                            return InkSurface(
                               onTap: () {
-                                controller.onCategoryTap(index, controller.categories?[index]);
+                                controller.onCategoryTap(
+                                    index, controller.categories?[index]);
                               },
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 200),
-                                margin: const EdgeInsetsDirectional.only(end: 8, bottom: 8),
+                              duration: const Duration(milliseconds: 200),
+                              margin: const EdgeInsetsDirectional.only(
+                                  end: 8, bottom: 8),
+                              decoration: BoxDecoration(
+                                  gradient:
+                                      (controller.selectCategoryIndex == index)
+                                          ? StyleRes.linearGradient
+                                          : null,
+                                  color:
+                                      (controller.selectCategoryIndex == index)
+                                          ? null
+                                          : ColorRes.white,
+                                  border: Border.all(
+                                      color: (controller.selectCategoryIndex ==
+                                              index)
+                                          ? Colors.transparent
+                                          : ColorRes.border),
+                                  borderRadius: BorderRadius.circular(30)),
+                              child: Container(
+                                padding: const EdgeInsets.all(5),
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 5),
                                 decoration: BoxDecoration(
-                                    gradient:
-                                        (controller.selectCategoryIndex == index) ? StyleRes.linearGradient : null,
-                                    color: (controller.selectCategoryIndex == index) ? null : ColorRes.white,
-                                    border: Border.all(
-                                        color: (controller.selectCategoryIndex == index)
-                                            ? Colors.transparent
-                                            : ColorRes.border),
-                                    borderRadius: BorderRadius.circular(30)),
-                                child: Container(
-                                  padding: const EdgeInsets.all(5),
-                                  margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(30),
-                                  ),
-                                  child: Text(
-                                    controller.categories?[index].title ?? '',
-                                    style: MyTextStyle.montserratSemiBold(
-                                        size: 12,
-                                        color: controller.selectCategoryIndex == index
-                                            ? ColorRes.white
-                                            : ColorRes.textPrimary),
-                                  ),
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
+                                child: Text(
+                                  controller.categories?[index].title ?? '',
+                                  style: MyTextStyle.montserratSemiBold(
+                                      size: 12,
+                                      color: controller.selectCategoryIndex ==
+                                              index
+                                          ? ColorRes.white
+                                          : ColorRes.textPrimary),
                                 ),
                               ),
                             );
@@ -157,7 +176,8 @@ class FilterSheet extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
               child: Text(
                 S.current.sortBy,
-                style: MyTextStyle.montserratBold(size: 14.5, color: ColorRes.ink),
+                style:
+                    MyTextStyle.montserratBold(size: 14.5, color: ColorRes.ink),
               ),
             ),
             ListView.builder(
@@ -167,9 +187,12 @@ class FilterSheet extends StatelessWidget {
               padding: EdgeInsets.zero,
               itemBuilder: (context, index) {
                 return Container(
-                  padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
                   margin: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                  decoration: BoxDecoration(color: ColorRes.aquaHaze, borderRadius: BorderRadius.circular(14)),
+                  decoration: BoxDecoration(
+                      color: ColorRes.aquaHaze,
+                      borderRadius: BorderRadius.circular(14)),
                   child: Row(
                     children: [
                       Expanded(
@@ -189,7 +212,9 @@ class FilterSheet extends StatelessWidget {
                             radius: 30,
                             gradient: MyTextStyle.linearTopGradient,
                             child: Visibility(
-                              visible: controller.selectedSortBy == index ? true : false,
+                              visible: controller.selectedSortBy == index
+                                  ? true
+                                  : false,
                               child: Container(
                                 height: 18,
                                 width: 18,
@@ -230,7 +255,8 @@ class UnicornOutlineButton extends StatelessWidget {
     required Gradient gradient,
     required Widget child,
     required VoidCallback onPressed,
-  })  : _painter = _GradientPainter(strokeWidth: strokeWidth, radius: radius, gradient: gradient),
+  })  : _painter = _GradientPainter(
+            strokeWidth: strokeWidth, radius: radius, gradient: gradient),
         _child = child,
         _callback = onPressed,
         _radius = radius;
@@ -269,18 +295,23 @@ class _GradientPainter extends CustomPainter {
   final double strokeWidth;
   final Gradient gradient;
 
-  _GradientPainter({required this.strokeWidth, required this.radius, required this.gradient});
+  _GradientPainter(
+      {required this.strokeWidth,
+      required this.radius,
+      required this.gradient});
 
   @override
   void paint(Canvas canvas, Size size) {
     // create outer rectangle equals size
     Rect outerRect = Offset.zero & size;
-    var outerRRect = RRect.fromRectAndRadius(outerRect, Radius.circular(radius));
+    var outerRRect =
+        RRect.fromRectAndRadius(outerRect, Radius.circular(radius));
 
     // create inner rectangle smaller by strokeWidth
-    Rect innerRect =
-        Rect.fromLTWH(strokeWidth, strokeWidth, size.width - strokeWidth * 2, size.height - strokeWidth * 2);
-    var innerRRect = RRect.fromRectAndRadius(innerRect, Radius.circular(radius - strokeWidth));
+    Rect innerRect = Rect.fromLTWH(strokeWidth, strokeWidth,
+        size.width - strokeWidth * 2, size.height - strokeWidth * 2);
+    var innerRRect = RRect.fromRectAndRadius(
+        innerRect, Radius.circular(radius - strokeWidth));
 
     // apply gradient shader
     _paint.shader = gradient.createShader(outerRect);

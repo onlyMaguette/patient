@@ -43,13 +43,18 @@ class SpecialistsDetailScreen extends StatelessWidget {
                         : ListView.builder(
                             controller: controller.scrollController,
                             itemCount: controller.doctorData.length,
-                            padding: EdgeInsets.only(top: 4, bottom: MediaQuery.paddingOf(Get.context!).bottom + 16),
+                            padding: EdgeInsets.only(
+                                top: 4,
+                                bottom:
+                                    MediaQuery.paddingOf(Get.context!).bottom +
+                                        16),
                             itemBuilder: (context, index) {
                               return DoctorCard(
                                 index: index,
                                 isBookMarkVisible: false,
                                 color: ColorRes.white,
-                                onTap: () => controller.onDoctorCardTap(controller.doctorData[index]),
+                                onTap: () => controller.onDoctorCardTap(
+                                    controller.doctorData[index]),
                                 doctors: controller.doctorData[index],
                                 onBookMarkTap: (doctorId) {},
                               );

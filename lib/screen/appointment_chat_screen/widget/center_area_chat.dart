@@ -17,7 +17,11 @@ class CenterAreaChat extends StatelessWidget {
   final Function(AppointmentChat data) onJoinMeeting;
 
   const CenterAreaChat(
-      {Key? key, required this.scrollController, required this.chatData, this.user, required this.onJoinMeeting})
+      {Key? key,
+      required this.scrollController,
+      required this.chatData,
+      this.user,
+      required this.onJoinMeeting})
       : super(key: key);
 
   @override
@@ -55,7 +59,10 @@ class CenterAreaChat extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         data.msgType == FirebaseRes.text
-            ? MsgTextCard(msg: data.msg ?? '', cardColor: ColorRes.havelockBlue, textColor: ColorRes.white)
+            ? MsgTextCard(
+                msg: data.msg ?? '',
+                cardColor: ColorRes.havelockBlue,
+                textColor: ColorRes.white)
             : data.msgType == FirebaseRes.image
                 ? ChatImageCard(
                     imageUrl: data.image,
@@ -88,7 +95,10 @@ class CenterAreaChat extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         data.msgType == FirebaseRes.text
-            ? MsgTextCard(msg: data.msg ?? '', cardColor: ColorRes.whiteSmoke, textColor: ColorRes.textPrimary)
+            ? MsgTextCard(
+                msg: data.msg ?? '',
+                cardColor: ColorRes.whiteSmoke,
+                textColor: ColorRes.textPrimary)
             : data.msgType == FirebaseRes.image
                 ? ChatImageCard(
                     imageUrl: data.image,
@@ -119,7 +129,8 @@ class CenterAreaChat extends StatelessWidget {
 
 class MyBehavior extends ScrollBehavior {
   @override
-  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) {
+  Widget buildOverscrollIndicator(
+      BuildContext context, Widget child, ScrollableDetails details) {
     return child;
   }
 }

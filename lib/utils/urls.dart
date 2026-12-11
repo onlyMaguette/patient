@@ -4,39 +4,60 @@ class Urls {
   ///------------------------ Urls ------------------------///
 
   static const String registration = '${ConstRes.baseUrl}registerUser';
-  static const String updateUserDetails = '${ConstRes.baseUrl}updateUserDetails';
-  static const String fetchNotification = '${ConstRes.baseUrl}fetchNotification';
-  static const String fetchHomePageData = '${ConstRes.baseUrl}fetchHomePageData';
+  static const String updateUserDetails =
+      '${ConstRes.baseUrl}updateUserDetails';
+  static const String fetchNotification =
+      '${ConstRes.baseUrl}fetchNotification';
+  static const String fetchHomePageData =
+      '${ConstRes.baseUrl}fetchHomePageData';
   static const String searchDoctor = '${ConstRes.baseUrl}searchDoctor';
   static const String fetchPatients = '${ConstRes.baseUrl}fetchPatients';
   static const String addPatient = '${ConstRes.baseUrl}addPatient';
   static const String editPatient = '${ConstRes.baseUrl}editPatient';
   static const String deletePatient = '${ConstRes.baseUrl}deletePatient';
-  static const String fetchDoctorProfile = '${ConstRes.baseUrl}fetchDoctorProfile';
-  static const String fetchDoctorReviews = '${ConstRes.baseUrl}fetchDoctorReviews';
-  static const String fetchFavoriteDoctors = '${ConstRes.baseUrl}fetchFavoriteDoctors';
+  static const String fetchDoctorProfile =
+      '${ConstRes.baseUrl}fetchDoctorProfile';
+  static const String fetchDoctorReviews =
+      '${ConstRes.baseUrl}fetchDoctorReviews';
+  static const String fetchFavoriteDoctors =
+      '${ConstRes.baseUrl}fetchFavoriteDoctors';
   static const String fetchCoupons = '${ConstRes.baseUrl}fetchCoupons';
-  static const String fetchMyUserDetails = '${ConstRes.baseUrl}fetchMyUserDetails';
-  static const String addMoneyToUserWallet = '${ConstRes.baseUrl}addMoneyToUserWallet';
+  static const String fetchMyUserDetails =
+      '${ConstRes.baseUrl}fetchMyUserDetails';
+  static const String addMoneyToUserWallet =
+      '${ConstRes.baseUrl}addMoneyToUserWallet';
   static const String addAppointment = '${ConstRes.baseUrl}addAppointment';
-  static const String fetchUserWithdrawRequests = '${ConstRes.baseUrl}fetchUserWithdrawRequests';
-  static const String fetchWalletStatement = '${ConstRes.baseUrl}fetchWalletStatement';
-  static const String submitUserWithdrawRequest = '${ConstRes.baseUrl}submitUserWithdrawRequest';
-  static const String fetchAppointmentDetails = '${ConstRes.baseUrl}fetchAppointmentDetails';
-  static const String fetchMyPrescriptions = '${ConstRes.baseUrl}fetchMyPrescriptions';
-  static const String fetchMyAppointments = '${ConstRes.baseUrl}fetchMyAppointments';
+  static const String fetchUserWithdrawRequests =
+      '${ConstRes.baseUrl}fetchUserWithdrawRequests';
+  static const String fetchWalletStatement =
+      '${ConstRes.baseUrl}fetchWalletStatement';
+  static const String submitUserWithdrawRequest =
+      '${ConstRes.baseUrl}submitUserWithdrawRequest';
+  static const String fetchAppointmentDetails =
+      '${ConstRes.baseUrl}fetchAppointmentDetails';
+  static const String fetchMyPrescriptions =
+      '${ConstRes.baseUrl}fetchMyPrescriptions';
+  static const String fetchMyAppointments =
+      '${ConstRes.baseUrl}fetchMyAppointments';
   static const String addRating = '${ConstRes.baseUrl}addRating';
-  static const String rescheduleAppointment = '${ConstRes.baseUrl}rescheduleAppointment';
-  static const String cancelAppointment = '${ConstRes.baseUrl}cancelAppointment';
+  static const String rescheduleAppointment =
+      '${ConstRes.baseUrl}rescheduleAppointment';
+  static const String cancelAppointment =
+      '${ConstRes.baseUrl}cancelAppointment';
   static const String logOut = '${ConstRes.baseUrl}logOut';
-  static const String deleteUserAccount = '${ConstRes.baseUrl}deleteUserAccount';
+  static const String deleteUserAccount =
+      '${ConstRes.baseUrl}deleteUserAccount';
   static const String fetchAcceptedPendingAppointmentsOfDoctorByDate =
       '${ConstRes.baseUrl}fetchAcceptedPendingAppointmentsOfDoctorByDate';
-  static const String fetchGlobalSettings = '${ConstRes.base}api/fetchGlobalSettings';
+  static const String fetchGlobalSettings =
+      '${ConstRes.base}api/fetchGlobalSettings';
   static const String fetchFaqCats = '${ConstRes.base}api/fetchFaqCats';
-  static const String uploadFileGivePath = '${ConstRes.base}api/uploadFileGivePath';
-  static const String generateAgoraToken = '${ConstRes.base}api/generateAgoraToken';
-  static const String pushNotificationToSingleUser = '${ConstRes.base}api/pushNotificationToSingleUser';
+  static const String uploadFileGivePath =
+      '${ConstRes.base}api/uploadFileGivePath';
+  static const String generateAgoraToken =
+      '${ConstRes.base}api/generateAgoraToken';
+  static const String pushNotificationToSingleUser =
+      '${ConstRes.base}api/pushNotificationToSingleUser';
 }
 
 ///------------------------ Params ------------------------///

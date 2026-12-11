@@ -24,7 +24,8 @@ class ProfileCard extends StatelessWidget {
       title: title,
       leading: icon,
       textColor: textColor,
-      iconColor: textColor == ColorRes.charcoalGrey ? ColorRes.tuftsBlue : textColor,
+      iconColor:
+          textColor == ColorRes.charcoalGrey ? ColorRes.tuftsBlue : textColor,
     );
   }
 }

@@ -16,7 +16,8 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class VideoCallScreen extends StatelessWidget {
   final AppointmentChat appointmentChat;
 
-  const VideoCallScreen({Key? key, required this.appointmentChat}) : super(key: key);
+  const VideoCallScreen({Key? key, required this.appointmentChat})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -36,21 +37,28 @@ class VideoCallScreen extends StatelessWidget {
                   child: controller.remoteUserId != null
                       ? Stack(
                           children: [
-                            controller.isRemoteMutedVideo || controller.type == 1
+                            controller.isRemoteMutedVideo ||
+                                    controller.type == 1
 
                                 /// If remote user mute video and left the meeting ///
                                 ? RemotePlaceHolder(
-                                    image: '${appointmentChat.senderUser?.image}',
-                                    name: appointmentChat.videoCall?.patientImage?[0] ?? '',
+                                    image:
+                                        '${appointmentChat.senderUser?.image}',
+                                    name: appointmentChat
+                                            .videoCall?.patientImage?[0] ??
+                                        '',
                                     widget: const SizedBox())
 
                                 /// If Remote User enter ///
                                 : AgoraVideoView(
                                     controller: VideoViewController.remote(
                                       rtcEngine: controller.agoraEngine,
-                                      canvas: VideoCanvas(uid: controller.remoteUserId),
-                                      connection:
-                                          RtcConnection(channelId: appointmentChat.videoCall?.channelId ?? ''),
+                                      canvas: VideoCanvas(
+                                          uid: controller.remoteUserId),
+                                      connection: RtcConnection(
+                                          channelId: appointmentChat
+                                                  .videoCall?.channelId ??
+                                              ''),
                                     ),
                                   ),
 
@@ -65,9 +73,11 @@ class VideoCallScreen extends StatelessWidget {
                                           '${ConstRes.itemBaseURL}${appointmentChat.senderUser?.image}',
                                           width: 100,
                                           height: 100,
-                                          errorBuilder: (context, error, stackTrace) {
+                                          errorBuilder:
+                                              (context, error, stackTrace) {
                                             return BlurImageTextCard(
-                                                name: appointmentChat.senderUser?.name
+                                                name: appointmentChat
+                                                        .senderUser?.name
                                                         ?.replaceAll('Dr.', '')
                                                         .trim()[0] ??
                                                     '');
@@ -96,9 +106,11 @@ class VideoCallScreen extends StatelessWidget {
                       /// If remote user not enter the meeting ///
                       : RemotePlaceHolder(
                           image: '${appointmentChat.senderUser?.image}',
-                          name: appointmentChat.videoCall?.patientImage?[0] ?? '',
+                          name:
+                              appointmentChat.videoCall?.patientImage?[0] ?? '',
                           widget: BlurTextCard(
-                            name: '${S.current.waitingFor} ${appointmentChat.senderUser?.name ?? ''}',
+                            name:
+                                '${S.current.waitingFor} ${appointmentChat.senderUser?.name ?? ''}',
                           ),
                         ),
                 ),
@@ -131,14 +143,20 @@ class VideoCallScreen extends StatelessWidget {
                                           ),
                                         )
                                       : LocalPlaceHolder(
-                                          image: '${appointmentChat.videoCall?.patientImage}',
-                                          name: appointmentChat.videoCall?.patientName?[0] ?? ''),
+                                          image:
+                                              '${appointmentChat.videoCall?.patientImage}',
+                                          name: appointmentChat
+                                                  .videoCall?.patientName?[0] ??
+                                              ''),
                                 )
 
                               /// I am not enter the meeting ///
                               : LocalPlaceHolder(
-                                  image: '${appointmentChat.videoCall?.patientImage}',
-                                  name: appointmentChat.videoCall?.patientName?[0] ?? ''),
+                                  image:
+                                      '${appointmentChat.videoCall?.patientImage}',
+                                  name: appointmentChat
+                                          .videoCall?.patientName?[0] ??
+                                      ''),
                         ),
                       ),
                       const Spacer(),
@@ -165,7 +183,8 @@ class BlurImageTextCard extends StatelessWidget {
     return Container(
       height: 100,
       width: 100,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: ColorRes.grey.withValues(alpha: 0.5)),
+      decoration: BoxDecoration(
+          shape: BoxShape.circle, color: ColorRes.grey.withValues(alpha: 0.5)),
       alignment: Alignment.center,
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
@@ -194,7 +213,8 @@ class BlurTextCard extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
           child: Text(
             name,
-            style: MyTextStyle.montserratMedium(color: ColorRes.white, size: 13),
+            style:
+                MyTextStyle.montserratMedium(color: ColorRes.white, size: 13),
           ),
         ),
       ),

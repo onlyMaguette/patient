@@ -31,7 +31,11 @@ class SavedDoctorScreen extends StatelessWidget {
                             controller.favDoctor!.isEmpty
                         ? CustomUi.noData(icon: Icons.bookmark_rounded)
                         : ListView.builder(
-                            padding: EdgeInsets.only(top: 16, bottom: MediaQuery.paddingOf(Get.context!).bottom + 16),
+                            padding: EdgeInsets.only(
+                                top: 16,
+                                bottom:
+                                    MediaQuery.paddingOf(Get.context!).bottom +
+                                        16),
                             itemCount: controller.favDoctor?.length ?? 0,
                             itemBuilder: (context, index) {
                               Doctor? doc = controller.favDoctor?[index];

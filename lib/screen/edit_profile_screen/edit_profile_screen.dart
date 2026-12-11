@@ -59,7 +59,12 @@ class EditProfileScreen extends StatelessWidget {
                                             width: 116,
                                             fit: BoxFit.cover,
                                           )
-                                        : AppAvatar(name: controller.userData?.fullname, image: controller.userData?.profileImage, size: 116, radius: 28),
+                                        : AppAvatar(
+                                            name: controller.userData?.fullname,
+                                            image: controller
+                                                .userData?.profileImage,
+                                            size: 116,
+                                            radius: 28),
                                   ),
                                 ),
                               ),

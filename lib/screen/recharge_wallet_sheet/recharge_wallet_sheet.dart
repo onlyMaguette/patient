@@ -104,9 +104,8 @@ class RechargeWalletSheet extends StatelessWidget {
                                       gradient: selected
                                           ? StyleRes.linearGradient
                                           : null,
-                                      color: selected
-                                          ? null
-                                          : ColorRes.background,
+                                      color:
+                                          selected ? null : ColorRes.background,
                                       border: Border.all(
                                           color: selected
                                               ? Colors.transparent

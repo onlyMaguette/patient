@@ -35,8 +35,7 @@ class ManagePatientScreen extends StatelessWidget {
                   border: Border.all(color: ColorRes.iceberg),
                 ),
                 child: _userCard(
-                    controller.userData?.fullname ?? S.current.unKnown,
-                    mySelf,
+                    controller.userData?.fullname ?? S.current.unKnown, mySelf,
                     isSelf: true),
               );
             },
@@ -132,8 +131,8 @@ class ManagePatientScreen extends StatelessWidget {
                 fullName ?? '',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: MyTextStyle.montserratBold(
-                    size: 14.5, color: ColorRes.ink),
+                style:
+                    MyTextStyle.montserratBold(size: 14.5, color: ColorRes.ink),
               ),
               const SizedBox(height: 2),
               Text(

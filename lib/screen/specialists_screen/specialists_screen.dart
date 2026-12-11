@@ -16,40 +16,40 @@ class SpecialistsScreen extends StatelessWidget {
     return Container(
       color: ColorRes.background,
       child: Column(
-      children: [
-        DashboardTopBarTitle(
-          title: S.current.specialists,
-        ),
-        GetBuilder(
-          init: controller,
-          builder: (context) {
-            return Expanded(
-              child: GridView.builder(
-                itemCount: controller.categories?.length,
-                padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 1.45,
+        children: [
+          DashboardTopBarTitle(
+            title: S.current.specialists,
+          ),
+          GetBuilder(
+            init: controller,
+            builder: (context) {
+              return Expanded(
+                child: GridView.builder(
+                  itemCount: controller.categories?.length,
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: 1.45,
+                  ),
+                  itemBuilder: (context, index) {
+                    return CategoryCard(
+                      categories: controller.categories?[index],
+                      onTap: () {
+                        Get.to(
+                          () => const SpecialistsDetailScreen(),
+                          arguments: controller.categories?[index],
+                        );
+                      },
+                    );
+                  },
                 ),
-                itemBuilder: (context, index) {
-                  return CategoryCard(
-                    categories: controller.categories?[index],
-                    onTap: () {
-                      Get.to(
-                        () => const SpecialistsDetailScreen(),
-                        arguments: controller.categories?[index],
-                      );
-                    },
-                  );
-                },
-              ),
-            );
-          },
-        ),
-      ],
-    ),
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 }

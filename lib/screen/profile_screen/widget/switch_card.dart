@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/font_res.dart';
@@ -77,36 +78,33 @@ class SwitchCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          InkWell(
-            borderRadius: BorderRadius.circular(30),
+          InkSurface(
             onTap: onTap,
-            child: AnimatedContainer(
-              height: 30,
-              width: 52,
-              padding: const EdgeInsets.symmetric(horizontal: 3),
-              alignment: alignment,
+            height: 30,
+            width: 52,
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            alignment: alignment,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(30),
+              gradient: enable
+                  ? StyleRes.linearGradient
+                  : const LinearGradient(
+                      colors: [ColorRes.border, ColorRes.border]),
+            ),
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeOutCubic,
+            child: Container(
+              height: 24,
+              width: 24,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(30),
-                gradient: enable
-                    ? StyleRes.linearGradient
-                    : const LinearGradient(
-                        colors: [ColorRes.border, ColorRes.border]),
-              ),
-              duration: const Duration(milliseconds: 250),
-              curve: Curves.easeOutCubic,
-              child: Container(
-                height: 24,
-                width: 24,
-                decoration: BoxDecoration(
-                  color: ColorRes.white,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                        color: ColorRes.ink.withValues(alpha: 0.15),
-                        blurRadius: 4,
-                        offset: const Offset(0, 1))
-                  ],
-                ),
+                color: ColorRes.white,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                      color: ColorRes.ink.withValues(alpha: 0.15),
+                      blurRadius: 4,
+                      offset: const Offset(0, 1))
+                ],
               ),
             ),
           ),

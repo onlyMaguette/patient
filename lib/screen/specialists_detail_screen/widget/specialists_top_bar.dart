@@ -39,7 +39,8 @@ class SpecialistsTopBar extends StatelessWidget {
                     icon: Icons.arrow_back_rounded,
                     background: ColorRes.white.withValues(alpha: 0.18),
                     iconColor: ColorRes.white,
-                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                    tooltip:
+                        MaterialLocalizations.of(context).backButtonTooltip,
                     onTap: onCloseBtnTap,
                   ),
                   Expanded(
@@ -48,7 +49,10 @@ class SpecialistsTopBar extends StatelessWidget {
                       textAlign: TextAlign.center,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontFamily: FontRes.bold, fontSize: 17.5, color: ColorRes.white),
+                      style: const TextStyle(
+                          fontFamily: FontRes.bold,
+                          fontSize: 17.5,
+                          color: ColorRes.white),
                     ),
                   ),
                   AppCircleButton(

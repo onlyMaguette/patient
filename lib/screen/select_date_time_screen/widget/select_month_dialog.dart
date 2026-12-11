@@ -1,3 +1,4 @@
+import 'package:patient_flutter/common/ink_surface.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/font_res.dart';
@@ -141,31 +142,30 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                     physics: const NeverScrollableScrollPhysics(),
                     children: List.generate(
                       months.length,
-                      (index) => InkWell(
+                      (index) => InkSurface(
                         onTap: () {
                           selectedIndex = index;
                           setState(() {});
                         },
-                        borderRadius: BorderRadius.circular(14),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          decoration: BoxDecoration(
-                            gradient: selectedIndex == index
-                                ? StyleRes.linearGradient
-                                : null,
-                            color: selectedIndex == index ? null : ColorRes.whiteSmoke,
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Center(
-                            child: Text(
-                              months[index],
-                              style: TextStyle(
-                                color: selectedIndex == index
-                                    ? ColorRes.white
-                                    : ColorRes.textSecondary,
-                                fontFamily: FontRes.semiBold,
-                                fontSize: 14,
-                              ),
+                        duration: const Duration(milliseconds: 200),
+                        decoration: BoxDecoration(
+                          gradient: selectedIndex == index
+                              ? StyleRes.linearGradient
+                              : null,
+                          color: selectedIndex == index
+                              ? null
+                              : ColorRes.whiteSmoke,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Center(
+                          child: Text(
+                            months[index],
+                            style: TextStyle(
+                              color: selectedIndex == index
+                                  ? ColorRes.white
+                                  : ColorRes.textSecondary,
+                              fontFamily: FontRes.semiBold,
+                              fontSize: 14,
                             ),
                           ),
                         ),
@@ -183,7 +183,8 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                             Get.back();
                           },
                           style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(0, 50), foregroundColor: ColorRes.textSecondary),
+                              minimumSize: const Size(0, 50),
+                              foregroundColor: ColorRes.textSecondary),
                           child: Text(S.of(context).cancel),
                         ),
                       ),
@@ -194,7 +195,8 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                             widget.onDoneClick(selectedIndex + 1, year);
                             Get.back();
                           },
-                          style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
+                          style: FilledButton.styleFrom(
+                              minimumSize: const Size(0, 50)),
                           child: Text(S.of(context).done),
                         ),
                       ),
