@@ -13,6 +13,14 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <!-- Ajoutées par le plugin open_filex mais inutiles : l'ordonnance PDF est enregistrée
+         dans le dossier privé de l'appli (getApplicationSupportDirectory) et les photos/vidéos
+         sont choisies via le sélecteur système (image_picker). On les retire pour respecter
+         le règlement Google Play sur les autorisations photos et vidéos. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" tools:node="remove" />
+
     <!-- Partage d'écran Agora (full-screen-sharing) non utilisé par l'appli : on retire
          l'autorisation et le service de projection multimédia qu'il ajoute, pour ne pas
          avoir à les déclarer dans la Play Console. -->
@@ -20,11 +28,22 @@
         android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
         tools:node="remove" />
 
+    <!-- Aucune publicité : on retire l'identifiant publicitaire ajouté par les SDK Google
+         (Firebase Analytics / services Play). Déclaration Play Console « Identifiant
+         publicitaire » : Non. -->
+    <uses-permission
+        android:name="com.google.android.gms.permission.AD_ID"
+        tools:node="remove" />
+
     <application
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:label="Patient"
         android:requestLegacyExternalStorage="true">
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
+
         <service
             android:name="io.agora.rtc2.extensions.MediaProjectionMgr$LocalScreenSharingService"
             tools:node="remove" />
